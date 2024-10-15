@@ -1,0 +1,5 @@
+- Challenge: The picture and the location combines make a challenge
+- Location: coordinates of a challenge
+- Picture: visual representation of a location
+- Round: a set of challenges
+- Guess: a pinpoint location made by the player on the map

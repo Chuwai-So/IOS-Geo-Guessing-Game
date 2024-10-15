@@ -1,0 +1,169 @@
+{
+  "main": {
+    "id": "0fdac56384a295b5",
+    "type": "split",
+    "children": [
+      {
+        "id": "e53433834c8f961f",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "9502c2323d255d6f",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "artefacts/README.md",
+                "mode": "source",
+                "source": false
+              }
+            }
+          },
+          {
+            "id": "1c5648832fe8d013",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "artefacts/Data Dictionary.md",
+                "mode": "source",
+                "source": false
+              }
+            }
+          }
+        ],
+        "currentTab": 1
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "4fec453e88ea6cf4",
+    "type": "split",
+    "children": [
+      {
+        "id": "0a667f4ca0526d5c",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "c1100e23039264eb",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical"
+              }
+            }
+          },
+          {
+            "id": "5a33d99d135deefa",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              }
+            }
+          },
+          {
+            "id": "4f653b783094f151",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {}
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "c4b72bb86cc12d32",
+    "type": "split",
+    "children": [
+      {
+        "id": "940ba541395229c7",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "ac6ea5ea3b6eab91",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "artefacts/Data Dictionary.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              }
+            }
+          },
+          {
+            "id": "f51cd1c6fbe1c263",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "artefacts/Data Dictionary.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              }
+            }
+          },
+          {
+            "id": "4ab23cebaa311832",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true
+              }
+            }
+          },
+          {
+            "id": "0aa668a3b745a115",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "artefacts/Data Dictionary.md"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false
+    }
+  },
+  "active": "1c5648832fe8d013",
+  "lastOpenFiles": [
+    "artefacts/README.md",
+    "artefacts/Data Dictionary.md",
+    "Untitled",
+    "artefacts"
+  ]
+}
