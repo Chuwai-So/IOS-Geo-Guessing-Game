@@ -52,7 +52,7 @@ struct ImagePicker: UIViewControllerRepresentable {
 
     }
 }
-struct CameraView: View {
+struct AddChallengeView: View {
     @State private var image = UIImage()
     @State private var showSheetCamera = false
 
