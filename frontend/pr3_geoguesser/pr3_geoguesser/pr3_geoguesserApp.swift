@@ -11,7 +11,7 @@ import SwiftUI
 struct pr3_geoguesserApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            HomeView()
         }
     }
 }
