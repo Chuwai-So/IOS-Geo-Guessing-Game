@@ -14,7 +14,7 @@ struct LogoView: View {
         image
             .resizable()
             .scaledToFit()
-            .frame(width: 170, alignment: .center)
+            .frame(width: 230, alignment: .center)
             .clipShape(Circle())
             .overlay{
                 Circle().stroke(.blue, lineWidth: 4)
