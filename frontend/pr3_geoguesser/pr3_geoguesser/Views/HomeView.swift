@@ -10,49 +10,64 @@ struct HomeView: View {
     
     var body: some View {
         NavigationView {
-            VStack {
-                Spacer().frame(width: 20, height: 250)
-                
-                LogoView(image: Image("wopagangnamstyle"))
-                
-                Spacer().frame(width: 20, height: 100)
-                
-                NavigationLink(destination: GameView()) {
-                    Text("Play Game")
-                }
-                .buttonStyle(UIGameButton(backgroundColor: redColor))
-                .padding(.bottom, 5.0)
-                
-                NavigationLink(destination: GameView()) {
-                    Text("Leaderboard")
-                }
-                .buttonStyle(UIGameButton(backgroundColor: orangeColor))
-                .padding(.bottom, 5.0)
-                
-                NavigationLink(destination: AddChallengeView()) {
-                    Text("Upload New")
-                }
-                .buttonStyle(UIGameButton(backgroundColor: orangeColor))
-                .padding(.bottom, 5.0)
-                
-                Spacer()
-                
-                NavigationLink(destination: LoginView()) {
-                    Text("Log In").bold().textCase(.uppercase)
-                        .foregroundColor(.white)
-                }
-                .padding(.bottom, 20.0)
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(
+            ZStack {
+                // Background gradient
                 LinearGradient(
                     gradient: Gradient(colors: [purpleColor, aquaColor]),
                     startPoint: .top,
                     endPoint: .bottom
                 )
                 .opacity(1)
-            )
-            .edgesIgnoringSafeArea(.all)
+                .edgesIgnoringSafeArea(.all)
+                
+                VStack {
+                    Spacer().frame(height: 150)
+                    
+                    LogoView(image: Image("wopagangnamstyle"))
+                    
+                    Spacer().frame(height: 100)
+                    
+                    NavigationLink(destination: GameView()) {
+                        Text("Play Game")
+                    }
+                    .buttonStyle(UIGameButton(backgroundColor: redColor))
+                    .padding(.bottom, 5.0)
+                    
+                    NavigationLink(destination: GameView()) {
+                        Text("Leaderboard")
+                    }
+                    .buttonStyle(UIGameButton(backgroundColor: orangeColor))
+                    .padding(.bottom, 5.0)
+                    
+                    NavigationLink(destination: AddChallengeView()) {
+                        Text("Upload New")
+                    }
+                    .buttonStyle(UIGameButton(backgroundColor: orangeColor))
+                    .padding(.bottom, 5.0)
+                    
+                    Spacer().frame(height: 150)
+                    
+                    NavigationLink(destination: LoginView()) {
+                        Text("Log In").bold().textCase(.uppercase)
+                            .foregroundColor(.white)
+                    }
+                    .padding(.bottom, 1.0)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                
+                NavigationLink(destination: GameView() ){
+                    VStack {
+                        HStack {
+                            Spacer()
+                            ProfileSettingsImage(image: Image("emoemoji"))
+                                .padding(.top, 10.0)
+                                .padding(.trailing, 20)
+                        }
+                        Spacer()
+                    }
+                }
+               
+            }
         }
     }
 }
