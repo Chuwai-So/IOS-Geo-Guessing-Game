@@ -12,22 +12,25 @@ struct HomeView: View {
             VStack {
                 LogoView(image: Image("wopagangnamstyle"))
                 
-                Spacer().frame(width: 20, height: 50)
+                Spacer().frame(width: 20, height: 100)
                 
                 NavigationLink(destination: GameView()) {
                     Text("Play Game")
                 }
                 .buttonStyle(UIGameButton())
+                .padding(.bottom, 5.0)
                 
                 NavigationLink(destination: GameView()) {
                     Text("Leaderboard")
                 }
                 .buttonStyle(UIGameButton())
+                .padding(.bottom, 5.0)
                 
                 NavigationLink(destination: AddChallengeView()) {
                     Text("Upload New")
                 }
                 .buttonStyle(UIGameButton())
+                .padding(.bottom, 5.0)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(
