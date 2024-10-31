@@ -13,6 +13,18 @@ struct HomeView: View {
                 .opacity(1)
                 .edgesIgnoringSafeArea(.all)
                 
+                NavigationLink(destination: GameView() ){
+                    VStack {
+                        HStack {
+                            Spacer()
+                            ProfileSettingsImage(image: Image("emoemoji"))
+                                .padding(.top, 10.0)
+                                .padding(.trailing, 20)
+                        }
+                        Spacer()
+                    }
+                }
+                
                 VStack {
                     Spacer().frame(height: 150)
                     
@@ -48,18 +60,6 @@ struct HomeView: View {
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 
-                NavigationLink(destination: GameView() ){
-                    VStack {
-                        HStack {
-                            Spacer()
-                            ProfileSettingsImage(image: Image("emoemoji"))
-                                .padding(.top, 10.0)
-                                .padding(.trailing, 20)
-                        }
-                        Spacer()
-                    }
-                }
-               
             }
         }
     }
