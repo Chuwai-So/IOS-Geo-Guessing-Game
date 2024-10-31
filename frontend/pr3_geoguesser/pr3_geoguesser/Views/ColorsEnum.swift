@@ -1,0 +1,9 @@
+import SwiftUI
+
+struct ColorsEnum {
+    static let darkBlueColor = Color(red: 79 / 255, green: 157 / 255, blue: 245 / 255)
+    static let aquaColor = Color(red: 1 / 255, green: 220 / 255, blue: 222 / 255)
+    static let purpleColor = Color(red: 107 / 255, green: 134 / 255, blue: 254 / 255)
+    static let orangeColor = Color(red: 252 / 255, green: 186 / 255, blue: 53 / 255)
+    static let redColor = Color(red: 255 / 255, green: 107 / 255, blue: 89 / 255)
+}

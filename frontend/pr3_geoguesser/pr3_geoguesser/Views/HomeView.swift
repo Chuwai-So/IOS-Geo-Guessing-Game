@@ -2,18 +2,11 @@ import SwiftUI
 
 struct HomeView: View {
     
-    let darkBlueColor = Color(red: 79 / 255, green: 157 / 255, blue: 245 / 255)
-    let aquaColor = Color(red: 1 / 255, green: 220 / 255, blue: 222 / 255)
-    let purpleColor = Color(red: 107 / 255, green: 134 / 255, blue: 254 / 255)
-    let orangeColor = Color(red: 252 / 255, green: 186 / 255, blue: 53 / 255)
-    let redColor = Color(red: 255 / 255, green: 107 / 255, blue: 89 / 255)
-    
     var body: some View {
         NavigationView {
             ZStack {
-                // Background gradient
                 LinearGradient(
-                    gradient: Gradient(colors: [purpleColor, aquaColor]),
+                    gradient: Gradient(colors: [ColorsEnum.purpleColor, ColorsEnum.aquaColor]),
                     startPoint: .top,
                     endPoint: .bottom
                 )
@@ -30,19 +23,19 @@ struct HomeView: View {
                     NavigationLink(destination: GameView()) {
                         Text("Play Game")
                     }
-                    .buttonStyle(UIGameButton(backgroundColor: redColor))
+                    .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.redColor))
                     .padding(.bottom, 5.0)
                     
                     NavigationLink(destination: GameView()) {
                         Text("Leaderboard")
                     }
-                    .buttonStyle(UIGameButton(backgroundColor: orangeColor))
+                    .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor))
                     .padding(.bottom, 5.0)
                     
                     NavigationLink(destination: AddChallengeView()) {
                         Text("Upload New")
                     }
-                    .buttonStyle(UIGameButton(backgroundColor: orangeColor))
+                    .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor))
                     .padding(.bottom, 5.0)
                     
                     Spacer().frame(height: 150)
