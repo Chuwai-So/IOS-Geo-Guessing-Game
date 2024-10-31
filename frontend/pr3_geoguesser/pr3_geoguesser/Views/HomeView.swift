@@ -10,6 +10,8 @@ struct HomeView: View {
     var body: some View {
         NavigationView {
             VStack {
+                Spacer().frame(width: 20, height: 250)
+                
                 LogoView(image: Image("wopagangnamstyle"))
                 
                 Spacer().frame(width: 20, height: 100)
@@ -31,6 +33,14 @@ struct HomeView: View {
                 }
                 .buttonStyle(UIGameButton())
                 .padding(.bottom, 5.0)
+                
+                Spacer()
+                
+                NavigationLink(destination: LoginView()) {
+                    Text("Log In").bold().textCase(.uppercase)
+                        .foregroundColor(.white)
+                }
+                .padding(.bottom, 20.0)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(
