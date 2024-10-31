@@ -25,6 +25,10 @@ struct HomeView: View {
                 }
                 .buttonStyle(UIGameButton())
                 
+        VStack {
+            LogoView(image: Image("wopagangnamstyle"))
+            Button("Play Game") {
+                print("pressed play game button")
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(

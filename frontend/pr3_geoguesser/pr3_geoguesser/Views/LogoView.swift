@@ -8,11 +8,22 @@
 import SwiftUI
 
 struct LogoView: View {
+    var image: Image
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        image
+            .resizable()
+            .scaledToFit()
+            .frame(width: 170, alignment: .center)
+            .clipShape(Circle())
+            .overlay{
+                Circle().stroke(.blue, lineWidth: 4)
+            }
+            .shadow(radius: 7)
+            
     }
 }
 
 #Preview {
-    LogoView()
+    LogoView(image: Image("wopagangnamstyle"))
 }
