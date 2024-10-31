@@ -60,11 +60,12 @@ struct AddChallengeView: View {
             VStack {
                     Image(uiImage: self.image)
                   .resizable()
+                  .scaledToFit()
                   .cornerRadius(25)
                   .frame(width: 400, height: 400)
                   .background(Color.black.opacity(0.2))
-                  .aspectRatio(contentMode: .fill)
-                  .clipShape(Circle())
+                  
+                  
             
                 
                 Text("Take Photo with Camera")
