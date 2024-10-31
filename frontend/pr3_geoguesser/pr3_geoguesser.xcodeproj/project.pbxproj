@@ -29,9 +29,22 @@
 		82F011702CD0F6C900726353 /* pr3_geoguesserUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = pr3_geoguesserUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		EB7F22262CD384E1008F8624 /* Exceptions for "pr3_geoguesser" folder in "pr3_geoguesser" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				"pr3-geoguesser-Info.plist",
+			);
+			target = 82F011542CD0F6C800726353 /* pr3_geoguesser */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		82F011572CD0F6C800726353 /* pr3_geoguesser */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				EB7F22262CD384E1008F8624 /* Exceptions for "pr3_geoguesser" folder in "pr3_geoguesser" target */,
+			);
 			path = pr3_geoguesser;
 			sourceTree = "<group>";
 		};
@@ -394,6 +407,8 @@
 				DEVELOPMENT_ASSET_PATHS = "\"pr3_geoguesser/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "pr3-geoguesser-Info.plist";
+				INFOPLIST_KEY_NSCameraUsageDescription = "The app needs access to the camera.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -431,6 +446,8 @@
 				DEVELOPMENT_ASSET_PATHS = "\"pr3_geoguesser/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "pr3-geoguesser-Info.plist";
+				INFOPLIST_KEY_NSCameraUsageDescription = "The app needs access to the camera.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
