@@ -6,6 +6,7 @@ struct HomeView: View {
     let aquaColor = Color(red: 1 / 255, green: 220 / 255, blue: 222 / 255)
     let purpleColor = Color(red: 107 / 255, green: 134 / 255, blue: 254 / 255)
     let orangeColor = Color(red: 252 / 255, green: 186 / 255, blue: 53 / 255)
+    let redColor = Color(red: 255 / 255, green: 107 / 255, blue: 89 / 255)
     
     var body: some View {
         NavigationView {
@@ -19,19 +20,19 @@ struct HomeView: View {
                 NavigationLink(destination: GameView()) {
                     Text("Play Game")
                 }
-                .buttonStyle(UIGameButton())
+                .buttonStyle(UIGameButton(backgroundColor: redColor))
                 .padding(.bottom, 5.0)
                 
                 NavigationLink(destination: GameView()) {
                     Text("Leaderboard")
                 }
-                .buttonStyle(UIGameButton())
+                .buttonStyle(UIGameButton(backgroundColor: orangeColor))
                 .padding(.bottom, 5.0)
                 
                 NavigationLink(destination: AddChallengeView()) {
                     Text("Upload New")
                 }
-                .buttonStyle(UIGameButton())
+                .buttonStyle(UIGameButton(backgroundColor: orangeColor))
                 .padding(.bottom, 5.0)
                 
                 Spacer()
@@ -58,19 +59,19 @@ struct HomeView: View {
 
 struct UIGameButton: ButtonStyle {
     
-    let orangeColor = Color(red: 252 / 255, green: 186 / 255, blue: 53 / 255)
+    let backgroundColor: Color
     
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .padding()
             .frame(width: 250, height: 45)
-            .background(orangeColor)
+            .background(backgroundColor)
             .foregroundColor(.white)
             .cornerRadius(10)
             .scaleEffect(configuration.isPressed ? 1.2 : 1)
             .animation(.easeOut(duration: 0.2), value: configuration.isPressed)
-            .bold()
             .textCase(.uppercase)
+            .fontWeight(.heavy)
     }
 }
 
