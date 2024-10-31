@@ -12,6 +12,8 @@ struct HomeView: View {
             VStack {
                 LogoView(image: Image("wopagangnamstyle"))
                 
+                Spacer().frame(width: 20, height: 50)
+                
                 NavigationLink(destination: GameView()) {
                     Text("Play Game")
                 }
