@@ -10,6 +10,8 @@ struct HomeView: View {
     var body: some View {
         NavigationView {
             VStack {
+                LogoView(image: Image("wopagangnamstyle"))
+                
                 NavigationLink(destination: GameView()) {
                     Text("Play Game")
                 }
@@ -24,11 +26,6 @@ struct HomeView: View {
                     Text("Upload New")
                 }
                 .buttonStyle(UIGameButton())
-                
-        VStack {
-            LogoView(image: Image("wopagangnamstyle"))
-            Button("Play Game") {
-                print("pressed play game button")
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(
@@ -38,27 +35,27 @@ struct HomeView: View {
                     endPoint: .bottom
                 )
                 .opacity(1)
-                .edgesIgnoringSafeArea(.all)
             )
+            .edgesIgnoringSafeArea(.all)
         }
     }
+}
+
+struct UIGameButton: ButtonStyle {
     
-    struct UIGameButton: ButtonStyle {
-        
-        let orangeColor = Color(red: 252 / 255, green: 186 / 255, blue: 53 / 255)
-        
-        func makeBody(configuration: Configuration) -> some View {
-            configuration.label
-                .padding()
-                .frame(width: 250, height: 45)
-                .background(orangeColor)
-                .foregroundStyle(.white)
-                .cornerRadius(10)
-                .scaleEffect(configuration.isPressed ? 1.2 : 1)
-                .animation(.easeOut(duration: 0.2), value: configuration.isPressed)
-                .bold()
-                .textCase(.uppercase)
-        }
+    let orangeColor = Color(red: 252 / 255, green: 186 / 255, blue: 53 / 255)
+    
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .padding()
+            .frame(width: 250, height: 45)
+            .background(orangeColor)
+            .foregroundColor(.white)
+            .cornerRadius(10)
+            .scaleEffect(configuration.isPressed ? 1.2 : 1)
+            .animation(.easeOut(duration: 0.2), value: configuration.isPressed)
+            .bold()
+            .textCase(.uppercase)
     }
 }
 
