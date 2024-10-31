@@ -59,17 +59,17 @@ struct AddChallengeView: View {
                     .scaledToFit()
                     .padding()
 
-                // Change Text to Button with orange background color
+                
                 Button(action: {
-                    showSheetCamera = true // Show camera when tapped
+                    showSheetCamera = true
                 }) {
                     Text("Take Photo with Camera")
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                         .frame(height: 50)
-                        .background(orangeColor) // Use orangeColor for button background
+                        .background(orangeColor)
                         .cornerRadius(16)
-                        .foregroundColor(.white) // Set text color to white
+                        .foregroundColor(.white)
                 }
                 .padding(.horizontal, 20)
             }
