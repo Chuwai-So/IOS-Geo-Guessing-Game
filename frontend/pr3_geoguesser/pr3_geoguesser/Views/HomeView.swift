@@ -20,7 +20,7 @@ struct HomeView: View {
                 }
                 .buttonStyle(UIGameButton())
                 
-                NavigationLink(destination: GameView()) {
+                NavigationLink(destination: AddChallengeView()) {
                     Text("Upload New")
                 }
                 .buttonStyle(UIGameButton())
