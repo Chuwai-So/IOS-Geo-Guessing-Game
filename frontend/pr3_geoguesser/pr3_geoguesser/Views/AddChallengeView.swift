@@ -5,6 +5,7 @@ struct ImagePicker: UIViewControllerRepresentable {
     @Environment(\.presentationMode) private var presentationMode
     var sourceType: UIImagePickerController.SourceType = .photoLibrary
     @Binding var selectedImage: UIImage
+    @Binding var buttonText: String // Binding for the button text
 
     func makeUIViewController(context: UIViewControllerRepresentableContext<ImagePicker>) -> UIImagePickerController {
         let imagePicker = UIImagePickerController()
@@ -30,6 +31,7 @@ struct ImagePicker: UIViewControllerRepresentable {
         func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
             if let image = info[UIImagePickerController.InfoKey.originalImage] as? UIImage {
                 parent.selectedImage = image
+                parent.buttonText = "Retake Photo" // Update the button text when a photo is taken
             }
             parent.presentationMode.wrappedValue.dismiss()
         }
@@ -43,6 +45,8 @@ let orangeColor = Color(red: 252 / 255, green: 186 / 255, blue: 53 / 255)
 struct AddChallengeView: View {
     @State private var image = UIImage()
     @State private var showSheetCamera = false
+    @State private var buttonText: String = "Take Photo with Camera"
+    @State private var showSaveButton: Bool = false // State variable to control the save button visibility
 
     var body: some View {
         ZStack {
@@ -59,11 +63,10 @@ struct AddChallengeView: View {
                     .scaledToFit()
                     .padding()
 
-                
                 Button(action: {
                     showSheetCamera = true
                 }) {
-                    Text("Take Photo with Camera")
+                    Text(buttonText)
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                         .frame(height: 50)
@@ -72,11 +75,35 @@ struct AddChallengeView: View {
                         .foregroundColor(.white)
                 }
                 .padding(.horizontal, 20)
+
+                // Show the Save Photo button only if an image has been taken
+                if !image.isEmpty { // Check if the image is not empty
+                    Button(action: {
+                        // Save photo logic goes here
+                        print("Photo saved") // Placeholder for save logic
+                    }) {
+                        Text("Save Photo")
+                            .font(.headline)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 50)
+                            .background(orangeColor)
+                            .cornerRadius(16)
+                            .foregroundColor(.white)
+                    }
+                    .padding(.horizontal, 20)
+                }
             }
             .padding(.horizontal, 20)
         }
         .sheet(isPresented: $showSheetCamera) {
-            ImagePicker(sourceType: .camera, selectedImage: self.$image)
+            ImagePicker(sourceType: .camera, selectedImage: self.$image, buttonText: self.$buttonText)
         }
+    }
+}
+
+extension UIImage {
+    // Computed property to check if the image is empty (not selected)
+    var isEmpty: Bool {
+        return self.size.width == 0 && self.size.height == 0
     }
 }
