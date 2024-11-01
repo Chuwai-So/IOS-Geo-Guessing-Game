@@ -116,7 +116,6 @@ struct GameView: View {
                     }
                 }
             }
-            .navigationBarBackButtonHidden(true)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(LinearGradient(
                 gradient: Gradient(colors: [ColorsEnum.purpleColor, ColorsEnum.aquaColor]),
@@ -126,6 +125,7 @@ struct GameView: View {
                 .opacity(1)
                 .edgesIgnoringSafeArea(.all))
         }
+        .navigationBarBackButtonHidden(true)
     }
     
     func startCountdown() {
