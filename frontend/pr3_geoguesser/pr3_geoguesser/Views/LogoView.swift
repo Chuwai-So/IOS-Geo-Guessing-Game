@@ -25,5 +25,5 @@ struct LogoView: View {
 }
 
 #Preview {
-    LogoView(image: Image("wopagangnamstyle"))
+    LogoView(image: Image("Image"))
 }

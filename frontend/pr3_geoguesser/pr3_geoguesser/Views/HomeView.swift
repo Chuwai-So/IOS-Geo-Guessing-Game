@@ -25,7 +25,7 @@ struct HomeView: View {
                     
                     Spacer().frame(height: 150)
                     
-                    LogoView(image: Image("wopagangnamstyle")).scaleEffect(1.7)
+                    LogoView(image: Image("Image")).scaleEffect(1.7)
                     
                     Spacer().frame(height: 100)
                     
