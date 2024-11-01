@@ -58,6 +58,7 @@ struct HomeView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
+        .navigationBarBackButtonHidden(true)
     }
 }
 
