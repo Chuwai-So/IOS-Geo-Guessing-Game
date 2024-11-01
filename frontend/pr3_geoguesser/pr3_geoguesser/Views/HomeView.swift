@@ -16,7 +16,7 @@ struct HomeView: View {
                 VStack {
                     HStack {
                         Spacer()
-                        NavigationLink(destination: GameView()) {
+                        NavigationLink(destination: ProfileSettingsView()) {
                             ProfileSettingsImage(image: Image("emoemoji"))
                                 .padding(.top, 10.0)
                                 .padding(.trailing, 20)
@@ -35,7 +35,7 @@ struct HomeView: View {
                     .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.redColor))
                     .padding(.bottom, 5.0)
                     
-                    NavigationLink(destination: GameView()) {
+                    NavigationLink(destination: LeaderboardView()) {
                         Text("Leaderboard")
                     }
                     .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor))
