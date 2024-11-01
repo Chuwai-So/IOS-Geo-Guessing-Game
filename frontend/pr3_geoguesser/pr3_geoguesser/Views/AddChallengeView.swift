@@ -1,4 +1,6 @@
 import SwiftUI
+import ImageIO
+import Photos
 
 // Image picker struct (unchanged)
 struct ImagePicker: UIViewControllerRepresentable {
@@ -79,8 +81,7 @@ struct AddChallengeView: View {
                 // Show the Save Photo button only if an image has been taken
                 if !image.isEmpty { // Check if the image is not empty
                     Button(action: {
-                        // Save photo logic goes here
-                        print("Photo saved") // Placeholder for save logic
+                        printGPSCoordinates(from: image) // Print GPS coordinates when saving photo
                     }) {
                         Text("Save Photo")
                             .font(.headline)
@@ -99,11 +100,15 @@ struct AddChallengeView: View {
             ImagePicker(sourceType: .camera, selectedImage: self.$image, buttonText: self.$buttonText)
         }
     }
-}
+    
 
-extension UIImage {
-    // Computed property to check if the image is empty (not selected)
-    var isEmpty: Bool {
-        return self.size.width == 0 && self.size.height == 0
+    private func printGPSCoordinates(from image: UIImage) {
+        guard let imageData = image.jpegData(compressionQuality: 1.0) else {
+            print("No image data available")
+            return
+        }
+
+       
     }
+
 }
