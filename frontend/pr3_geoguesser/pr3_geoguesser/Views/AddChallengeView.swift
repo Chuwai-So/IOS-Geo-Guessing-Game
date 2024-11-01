@@ -44,12 +44,19 @@ let aquaColor = Color(red: 1 / 255, green: 220 / 255, blue: 222 / 255)
 let purpleColor = Color(red: 107 / 255, green: 134 / 255, blue: 254 / 255)
 let orangeColor = Color(red: 252 / 255, green: 186 / 255, blue: 53 / 255)
 
+extension UIImage {
+    // Computed property to check if the image is empty (not selected)
+    var isEmpty: Bool {
+        return self.size.width == 0 && self.size.height == 0
+    }
+}
+
 struct AddChallengeView: View {
     @State private var image = UIImage()
     @State private var showSheetCamera = false
     @State private var buttonText: String = "Take Photo with Camera"
     @State private var showSaveButton: Bool = false // State variable to control the save button visibility
-
+    
     var body: some View {
         ZStack {
             LinearGradient(
@@ -58,13 +65,13 @@ struct AddChallengeView: View {
                 endPoint: .bottom
             )
             .ignoresSafeArea() // This will make the background cover the entire screen
-
+            
             VStack(spacing: 20) {
                 Image(uiImage: self.image)
                     .resizable()
                     .scaledToFit()
                     .padding()
-
+                
                 Button(action: {
                     showSheetCamera = true
                 }) {
@@ -77,11 +84,11 @@ struct AddChallengeView: View {
                         .foregroundColor(.white)
                 }
                 .padding(.horizontal, 20)
-
+                
                 // Show the Save Photo button only if an image has been taken
                 if !image.isEmpty { // Check if the image is not empty
                     Button(action: {
-                        printGPSCoordinates(from: image) // Print GPS coordinates when saving photo
+                        print("Saved") // Print GPS coordinates when saving photo
                     }) {
                         Text("Save Photo")
                             .font(.headline)
@@ -100,15 +107,4 @@ struct AddChallengeView: View {
             ImagePicker(sourceType: .camera, selectedImage: self.$image, buttonText: self.$buttonText)
         }
     }
-    
-
-    private func printGPSCoordinates(from image: UIImage) {
-        guard let imageData = image.jpegData(compressionQuality: 1.0) else {
-            print("No image data available")
-            return
-        }
-
-       
-    }
-
 }
