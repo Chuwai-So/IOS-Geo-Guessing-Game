@@ -35,7 +35,7 @@ struct HomeView: View {
                     .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.redColor))
                     .padding(.bottom, 5.0)
                     
-                    NavigationLink(destination: GameView()) {
+                    NavigationLink(destination: LeaderboardView()) {
                         Text("Leaderboard")
                     }
                     .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor))
