@@ -18,10 +18,12 @@ struct ProfileSettingsView: View {
                     // Profile Picture
                     VStack {
                         ProfileSettingsImage(image: Image("emoemoji"))
-                            .frame(width: 200)
+                            .frame(width: 400)
                             .clipShape(Circle())
-                            .scaleEffect(3)
-                        Spacer().frame(height: 80)
+                            .scaleEffect(4)
+                        
+                        Spacer().frame(height: 130)
+                        
                         Button(action: {
                             // Add action to change profile picture
                         }) {
@@ -29,58 +31,85 @@ struct ProfileSettingsView: View {
                         }
                         .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor))
                     }
+                    .frame(height: 280)
                     
-                    Spacer().frame(height: 60)
+                    Spacer().frame(height: 50)
                     
-                    
-                    HStack {
-                        Text("High Score:")
-                            .font(.headline)
-                            .foregroundColor(.white)
-                        Spacer()
-                        Text("12345") // Replace with dynamic value if needed
-                            .foregroundColor(.white)
-                    
-                    }
-                    .padding(.horizontal, 40)
-                    
-                    // Username
-                    HStack {
-                        Text("Username")
-                            .font(.headline)
-                            .foregroundColor(.white)
-                        Spacer()
-                        
-                        Button(action: {
-                            // Add action to change username
-                        }) {
-                            Text("Change")
+                    VStack {
+                        // High Score
+                        HStack {
+                            Text("High Score:")
+                                .font(.headline)
+                                .fontWeight(.heavy)
+                                .foregroundColor(.white)
+                            Spacer()
+                            Text("12345") // Replace with dynamic value
+                                .foregroundColor(.white)
                         }
-                        .frame(width: 80)
+                        .frame(height: 80)
+                        .padding(.horizontal, 40)
                         
-                        
-                        
+                        // Username
+                        HStack {
+                            Text("BigPapa") // replace with dynamic value
+                                .font(.headline)
+                                .fontWeight(.heavy)
+                                .foregroundColor(.white)
+                            Spacer()
+                            Button(action: {
+                                // Add action to change username
+                            }) {
+                                Text("Change")
+                            }
+                            .buttonStyle(UISettingsButton(backgroundColor: .blue))
+                            .frame(width: 80)
+                        }
+                        .padding(.horizontal, 40)
                     }
-                    .padding(.horizontal, 40)
-                   
-                    // Change Password Button
-                    Button(action: {
-                        // Add action to change password
-                    }) {
-                        Text("Change Password")
-                    }
-                    .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.redColor))
-                    .padding(.top, 30)
+                    .frame(width: 350)
                     
                     Spacer()
+                    
+                    // Buttons at the bottom
+                    VStack(spacing: 15) {
+                        NavigationLink(destination: HomeView()) {
+                            Text("Back Home")
+                        }
+                        .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor))
+                        
+                        Button(action: {
+                            // Add action to change password
+                        }) {
+                            Text("Change Password")
+                        }
+                        .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.redColor))
+                    }
+                    .padding(.bottom, 30)
                 }
-                
             }
         }
+        .navigationBarBackButtonHidden(true)
     }
 }
 
-
+struct UISettingsButton: ButtonStyle {
+    
+    let backgroundColor: Color
+    
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .padding()
+            .frame(width: 120, height: 30)
+            .background(backgroundColor)
+            .foregroundColor(.white)
+            .cornerRadius(10)
+            .scaleEffect(configuration.isPressed ? 1.2 : 1)
+            .animation(.easeOut(duration: 0.2), value: configuration.isPressed)
+            .textCase(.uppercase)
+            .fontWeight(.semibold)
+            .fontWidth(.standard)
+    }
+}
 
 #Preview {
     ProfileSettingsView()
