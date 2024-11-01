@@ -7,7 +7,7 @@ struct GameView: View {
         span: MKCoordinateSpan(latitudeDelta: 0.05, longitudeDelta: 0.05)
     )
     
-    @State private var countdown: Int = 1
+    @State private var countdown: Int = 3
     @State private var showChallenge: Bool = false
     @State private var showMap: Bool = false
     @State private var showChallengeResult: Bool = false
