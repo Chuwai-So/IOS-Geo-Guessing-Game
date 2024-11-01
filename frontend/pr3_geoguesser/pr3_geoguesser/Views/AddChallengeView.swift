@@ -1,6 +1,7 @@
 import SwiftUI
 import ImageIO
 import Photos
+import AVFoundation // Import AVFoundation for camera access
 
 // Image picker struct (unchanged)
 struct ImagePicker: UIViewControllerRepresentable {
@@ -56,6 +57,7 @@ struct AddChallengeView: View {
     @State private var showSheetCamera = false
     @State private var buttonText: String = "Take Photo with Camera"
     @State private var showSaveButton: Bool = false // State variable to control the save button visibility
+    @State private var showAlert = false // State variable for alert when camera access is denied
     
     var body: some View {
         ZStack {
@@ -73,7 +75,13 @@ struct AddChallengeView: View {
                     .padding()
                 
                 Button(action: {
-                    showSheetCamera = true
+                    requestCameraAccess { granted in
+                        if granted {
+                            showSheetCamera = true // Open the camera if access is granted
+                        } else {
+                            showAlert = true // Show alert if access is denied
+                        }
+                    }
                 }) {
                     Text(buttonText)
                         .font(.headline)
@@ -106,5 +114,30 @@ struct AddChallengeView: View {
         .sheet(isPresented: $showSheetCamera) {
             ImagePicker(sourceType: .camera, selectedImage: self.$image, buttonText: self.$buttonText)
         }
+        .alert(isPresented: $showAlert) {
+            Alert(title: Text("Camera Access Denied"),
+                  message: Text("Please enable camera access in Settings."),
+                  primaryButton: .default(Text("Settings")) {
+                    // Open app settings
+                    if let url = URL(string: UIApplication.openSettingsURLString) {
+                        UIApplication.shared.open(url)
+                    }
+                  },
+                  secondaryButton: .cancel())
+        }
+    }
+}
+
+// Function to request camera access
+func requestCameraAccess(completion: @escaping (Bool) -> Void) {
+    switch AVCaptureDevice.authorizationStatus(for: .video) {
+    case .authorized:
+        completion(true) // Access granted
+    case .notDetermined:
+        AVCaptureDevice.requestAccess(for: .video) { granted in
+            completion(granted) // Access granted or denied
+        }
+    default:
+        completion(false) // Access denied or restricted
     }
 }
