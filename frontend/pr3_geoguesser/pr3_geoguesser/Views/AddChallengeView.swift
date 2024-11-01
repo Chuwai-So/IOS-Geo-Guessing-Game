@@ -52,10 +52,6 @@ struct ImagePicker: UIViewControllerRepresentable {
     }
 }
 
-let aquaColor = Color(red: 1 / 255, green: 220 / 255, blue: 222 / 255)
-let purpleColor = Color(red: 107 / 255, green: 134 / 255, blue: 254 / 255)
-let orangeColor = Color(red: 252 / 255, green: 186 / 255, blue: 53 / 255)
-
 extension UIImage {
     // Computed property to check if the image is empty (not selected)
     var isEmpty: Bool {
@@ -92,7 +88,7 @@ struct AddChallengeView: View {
     var body: some View {
         ZStack {
             LinearGradient(
-                gradient: Gradient(colors: [purpleColor, aquaColor]),
+                gradient: Gradient(colors: [ColorsEnum.purpleColor, ColorsEnum.aquaColor]),
                 startPoint: .top,
                 endPoint: .bottom
             )
@@ -117,7 +113,7 @@ struct AddChallengeView: View {
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                         .frame(height: 50)
-                        .background(orangeColor)
+                        .background(ColorsEnum.orangeColor)
                         .cornerRadius(16)
                         .foregroundColor(.white)
                 }
@@ -137,7 +133,7 @@ struct AddChallengeView: View {
                             .font(.headline)
                             .frame(maxWidth: .infinity)
                             .frame(height: 50)
-                            .background(orangeColor)
+                            .background(ColorsEnum.orangeColor)
                             .cornerRadius(16)
                             .foregroundColor(.white)
                     }
