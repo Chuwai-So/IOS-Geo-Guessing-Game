@@ -52,6 +52,7 @@ struct ImagePicker: UIViewControllerRepresentable {
     }
 }
 
+
 extension UIImage {
     // Computed property to check if the image is empty (not selected)
     var isEmpty: Bool {
