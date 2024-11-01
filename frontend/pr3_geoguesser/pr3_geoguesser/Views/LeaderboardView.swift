@@ -39,12 +39,6 @@ struct LeaderboardView: View {
                     }
                 }
                 .listStyle(PlainListStyle())
-                
-                NavigationLink(destination: HomeView()) {
-                    Text("Back To Menu")
-                }
-                .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor))
-                .padding(.bottom, 20)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(LinearGradient(
