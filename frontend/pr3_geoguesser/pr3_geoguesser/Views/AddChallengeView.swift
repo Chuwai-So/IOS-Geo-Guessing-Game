@@ -2,13 +2,15 @@ import SwiftUI
 import ImageIO
 import Photos
 import AVFoundation // Import AVFoundation for camera access
+import CoreLocation // Import Core Location for location access
 
-// Image picker struct (unchanged)
+// Image picker struct (updated to include location handling)
 struct ImagePicker: UIViewControllerRepresentable {
     @Environment(\.presentationMode) private var presentationMode
     var sourceType: UIImagePickerController.SourceType = .photoLibrary
     @Binding var selectedImage: UIImage
     @Binding var buttonText: String // Binding for the button text
+    var onLocationCaptured: (CLLocation?) -> Void // Closure to return the captured location
 
     func makeUIViewController(context: UIViewControllerRepresentableContext<ImagePicker>) -> UIImagePickerController {
         let imagePicker = UIImagePickerController()
@@ -35,6 +37,15 @@ struct ImagePicker: UIViewControllerRepresentable {
             if let image = info[UIImagePickerController.InfoKey.originalImage] as? UIImage {
                 parent.selectedImage = image
                 parent.buttonText = "Retake Photo" // Update the button text when a photo is taken
+                
+                // Capture the location when the image is taken
+                let location = LocationManager.shared.currentLocation
+                parent.onLocationCaptured(location) // Send the captured location back
+                if let location = location {
+                    print("Photo taken at location: \(location.coordinate.latitude), \(location.coordinate.longitude)")
+                } else {
+                    print("Location not available")
+                }
             }
             parent.presentationMode.wrappedValue.dismiss()
         }
@@ -52,13 +63,32 @@ extension UIImage {
     }
 }
 
+// LocationManager class to manage location updates
+class LocationManager: NSObject, CLLocationManagerDelegate {
+    static let shared = LocationManager()
+    private let locationManager = CLLocationManager()
+    var currentLocation: CLLocation? // Current location
+    
+    override init() {
+        super.init()
+        locationManager.delegate = self
+        locationManager.requestWhenInUseAuthorization()
+        locationManager.startUpdatingLocation()
+    }
+
+    func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        currentLocation = locations.last // Get the latest location
+    }
+}
+
 struct AddChallengeView: View {
     @State private var image = UIImage()
     @State private var showSheetCamera = false
     @State private var buttonText: String = "Take Photo with Camera"
     @State private var showSaveButton: Bool = false // State variable to control the save button visibility
     @State private var showAlert = false // State variable for alert when camera access is denied
-    
+    @State private var location: CLLocation? // Store the captured location
+
     var body: some View {
         ZStack {
             LinearGradient(
@@ -96,7 +126,12 @@ struct AddChallengeView: View {
                 // Show the Save Photo button only if an image has been taken
                 if !image.isEmpty { // Check if the image is not empty
                     Button(action: {
-                        print("Saved") // Print GPS coordinates when saving photo
+                        // Print location when saving photo
+                        if let location = location {
+                            print("Saved with location: \(location.coordinate.latitude), \(location.coordinate.longitude)")
+                        } else {
+                            print("No location available to save with the photo.")
+                        }
                     }) {
                         Text("Save Photo")
                             .font(.headline)
@@ -112,7 +147,9 @@ struct AddChallengeView: View {
             .padding(.horizontal, 20)
         }
         .sheet(isPresented: $showSheetCamera) {
-            ImagePicker(sourceType: .camera, selectedImage: self.$image, buttonText: self.$buttonText)
+            ImagePicker(sourceType: .camera, selectedImage: self.$image, buttonText: self.$buttonText) { location in
+                self.location = location // Capture the location when the image is taken
+            }
         }
         .alert(isPresented: $showAlert) {
             Alert(title: Text("Camera Access Denied"),
