@@ -7,9 +7,10 @@ struct GameView: View {
         span: MKCoordinateSpan(latitudeDelta: 0.05, longitudeDelta: 0.05)
     )
     
-    @State private var countdown: Int = 3
+    @State private var countdown: Int = 1
     @State private var showChallenge: Bool = false
     @State private var showMap: Bool = false
+    @State private var showChallengeResult: Bool = false
     
     var body: some View {
         ZStack {
@@ -36,7 +37,38 @@ struct GameView: View {
                     }
                 }
             } else if showMap {
-                Map(coordinateRegion: $region).edgesIgnoringSafeArea(.all)
+                ZStack {
+                    Map(coordinateRegion: $region).edgesIgnoringSafeArea(.all)
+                    
+                    if showChallengeResult {
+                        Color.black.opacity(0.7)
+                            .edgesIgnoringSafeArea(.all)
+                        
+                        Text("RESULT:")
+                            .font(.system(size: 40))
+                            .padding()
+                            .foregroundColor(.white)
+                            .textCase(.uppercase)
+                            .bold()
+                    }
+                    
+                    VStack {
+                        Spacer()
+                        Button(action: {
+                            showChallengeResult = true
+                        }) {
+                            Text("user clicks map")
+                                .font(.system(size: 20))
+                                .padding()
+                                .frame(width: 250, height: 50)
+                                .background(ColorsEnum.redColor)
+                                .foregroundColor(.white)
+                                .cornerRadius(40)
+                                .textCase(.uppercase)
+                                .bold()
+                        }
+                    }
+                }
             } else {
                 
                 if countdown > 0 {
