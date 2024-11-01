@@ -52,7 +52,6 @@ struct ImagePicker: UIViewControllerRepresentable {
     }
 }
 
-
 extension UIImage {
     // Computed property to check if the image is empty (not selected)
     var isEmpty: Bool {
@@ -85,6 +84,7 @@ struct AddChallengeView: View {
     @State private var showSaveButton: Bool = false // State variable to control the save button visibility
     @State private var showAlert = false // State variable for alert when camera access is denied
     @State private var location: CLLocation? // Store the captured location
+    @State private var navigateToNextView = false // State variable to control navigation
 
     var body: some View {
         ZStack {
@@ -129,6 +129,8 @@ struct AddChallengeView: View {
                         } else {
                             print("No location available to save with the photo.")
                         }
+                        // Set the state variable to trigger navigation
+                        navigateToNextView = true
                     }) {
                         Text("Save Photo")
                             .font(.headline)
@@ -139,6 +141,11 @@ struct AddChallengeView: View {
                             .foregroundColor(.white)
                     }
                     .padding(.horizontal, 20)
+                    .background(
+                        NavigationLink(destination: ChallengeRequestView(), isActive: $navigateToNextView) {
+                            EmptyView() // Use an empty view to handle the navigation link
+                        }
+                    )
                 }
             }
             .padding(.horizontal, 20)
@@ -159,6 +166,15 @@ struct AddChallengeView: View {
                   },
                   secondaryButton: .cancel())
         }
+    }
+}
+
+// A simple view to navigate to after saving the photo
+struct NewView: View {
+    var body: some View {
+        Text("Photo Saved Successfully!")
+            .font(.largeTitle)
+            .padding()
     }
 }
 
