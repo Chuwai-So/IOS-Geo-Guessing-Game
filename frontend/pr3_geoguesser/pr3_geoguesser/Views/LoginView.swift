@@ -22,10 +22,12 @@ struct LoginView: View {
                 Spacer()
                 
                 // Title
-                Text("Welcome Back!")
+                Text("VenloGuesser")
                     .font(.largeTitle)
                     .fontWeight(.bold)
                     .foregroundColor(.white)
+                
+                LogoView(image: Image("Image"))
                 
                 // Apple ID Sign-In Button
                 SignInWithAppleButton(
@@ -130,7 +132,7 @@ struct Login: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .padding()
-            .frame(width: 280, height: 45)
+            .frame(width: 320, height: 45)
             .background(backgroundColor)
             .foregroundColor(.white)
             .cornerRadius(10)
@@ -142,3 +144,4 @@ struct Login: ButtonStyle {
 #Preview {
     LoginView()
 }
+
