@@ -4,6 +4,9 @@ import AuthenticationServices
 struct LoginView: View {
     @State private var email: String = ""
     @State private var password: String = ""
+    @State private var appleUserID: String?
+    @State private var appleUserName: String?
+    @State private var loginStatus: String = ""
     
     var body: some View {
         ZStack {
@@ -19,32 +22,35 @@ struct LoginView: View {
                 Spacer()
                 
                 // Title
-                Text("VenloGuesser")
+                Text("Welcome Back!")
                     .font(.largeTitle)
                     .fontWeight(.bold)
                     .foregroundColor(.white)
-                
-                LogoView(image: Image("Image"))
                 
                 // Apple ID Sign-In Button
                 SignInWithAppleButton(
                     .signIn,
                     onRequest: { request in
+                        // Request full name and email from the user
                         request.requestedScopes = [.fullName, .email]
                     },
                     onCompletion: { result in
-                        // Handle Apple ID login result
                         switch result {
                         case .success(let authResults):
-                            print("Authorization successful: \(authResults)")
+                            handleAppleSignIn(authResults)
                         case .failure(let error):
-                            print("Authorization failed: \(error.localizedDescription)")
+                            loginStatus = "Apple ID login failed: \(error.localizedDescription)"
                         }
                     }
                 )
                 .signInWithAppleButtonStyle(.white)
                 .frame(width: 280, height: 45)
                 .cornerRadius(10)
+                
+                // Display login status
+                Text(loginStatus)
+                    .foregroundColor(.white)
+                    .font(.subheadline)
                 
                 // Or separator
                 Text("or")
@@ -58,7 +64,8 @@ struct LoginView: View {
                         .background(Color.white.opacity(0.2))
                         .cornerRadius(10)
                         .foregroundColor(.white)
-                       
+                       // .keyboardType(.emailAddress)
+                        //.autocapitalization(.none)
                     
                     SecureField("Password", text: $password)
                         .padding()
@@ -67,10 +74,7 @@ struct LoginView: View {
                         .foregroundColor(.white)
                     
                     // Login Button
-                    
-                    //add authentication feature
                     Button(action: {
-                       
                         // Handle email and password login action
                         print("Logging in with email and password")
                     }) {
@@ -91,6 +95,33 @@ struct LoginView: View {
             }
         }
     }
+    
+    // Handle Apple ID authentication response
+    private func handleAppleSignIn(_ authResults: ASAuthorization) {
+        switch authResults.credential {
+        case let appleIDCredential as ASAuthorizationAppleIDCredential:
+            let userID = appleIDCredential.user
+            let fullName = appleIDCredential.fullName
+            let email = appleIDCredential.email
+            
+            // Save user ID for subsequent logins
+            self.appleUserID = userID
+            self.appleUserName = "\(fullName?.givenName ?? "") \(fullName?.familyName ?? "")"
+            self.loginStatus = "Logged in as \(self.appleUserName ?? "User")"
+            
+            // Save user details securely (e.g., in Keychain or encrypted storage)
+            saveAppleUserDetails(userID: userID, fullName: fullName, email: email)
+            
+        default:
+            loginStatus = "Unexpected authorization type."
+        }
+    }
+    
+    // Save Apple ID user details securely
+    private func saveAppleUserDetails(userID: String, fullName: PersonNameComponents?, email: String?) {
+        // Implement secure storage, such as Keychain, to store user ID and email
+        print("Apple ID: \(userID), Name: \(fullName?.formatted() ?? "N/A"), Email: \(email ?? "N/A")")
+    }
 }
 
 struct Login: ButtonStyle {
@@ -99,7 +130,7 @@ struct Login: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .padding()
-            .frame(width: 320, height: 45)
+            .frame(width: 280, height: 45)
             .background(backgroundColor)
             .foregroundColor(.white)
             .cornerRadius(10)
