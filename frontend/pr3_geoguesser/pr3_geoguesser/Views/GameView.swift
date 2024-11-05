@@ -14,6 +14,10 @@ struct GameView: View {
     @State private var selectedLocation: CLLocationCoordinate2D?
     @State private var hpScore: Int = 70
     
+    let challangesArray =
+    [Challenge(id: 1, image_url: "", isApproved: true, latitude: "", longitude: "", userId: 1),
+     Challenge(id: 2, image_url: "", isApproved: true, latitude: "", longitude: "", userId: 2)]
+    
     var body: some View {
         NavigationView {
             ZStack {
