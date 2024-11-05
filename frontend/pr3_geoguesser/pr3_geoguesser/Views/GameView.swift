@@ -1,23 +1,6 @@
 import SwiftUI
 import MapKit
 
-struct CustomMapView: UIViewRepresentable {
-    @Binding var region: MKCoordinateRegion
-
-    func makeUIView(context: Context) -> MKMapView {
-        let mapView = MKMapView()
-        
-        mapView.setRegion(region, animated: true)
-        mapView.pointOfInterestFilter = .excludingAll
-
-        return mapView
-    }
-
-    func updateUIView(_ uiView: MKMapView, context: Context) {
-        uiView.setRegion(region, animated: true)
-    }
-}
-
 struct GameView: View {
     @State private var region = MKCoordinateRegion(
         center: CLLocationCoordinate2D(latitude: 51.3704, longitude: 6.1724),
@@ -28,6 +11,7 @@ struct GameView: View {
     @State private var showChallenge: Bool = false
     @State private var showMap: Bool = false
     @State private var showChallengeResult: Bool = false
+    @State private var selectedLocation: CLLocationCoordinate2D?  // Store the selected coordinates
     
     var body: some View {
         NavigationView {
@@ -56,7 +40,18 @@ struct GameView: View {
                     }
                 } else if showMap {
                     ZStack {
-                        CustomMapView(region: $region).edgesIgnoringSafeArea(.all)
+                        CustomMapView(region: $region, selectedLocation: $selectedLocation)
+                            .edgesIgnoringSafeArea(.all)
+                        
+                        if let location = selectedLocation {
+                            VStack {
+                                Text("Selected Location: \(location.latitude), \(location.longitude)")
+                                    .padding()
+                                    .background(Color.white)
+                                    .cornerRadius(8)
+                                    .padding()
+                            }
+                        }
                         
                         if showChallengeResult {
                             Color.black.opacity(0.7)
@@ -90,7 +85,6 @@ struct GameView: View {
                             Spacer()
                             
                             if showChallengeResult == false {
-                                
                                 Button(action: {
                                     showChallengeResult = true
                                     countdown = 3
@@ -121,7 +115,6 @@ struct GameView: View {
                         }
                     }
                 } else {
-                    
                     if countdown > 0 {
                         Text("\(countdown)")
                             .font(.system(size: 100))
@@ -153,6 +146,65 @@ struct GameView: View {
                 timer.invalidate()
                 showChallenge = true
             }
+        }
+    }
+}
+
+
+// Custom Map without POI and with pin point
+// wrapper around (UIKit) MKMapView to enable interactions
+struct CustomMapView: UIViewRepresentable {
+    @Binding var region: MKCoordinateRegion // control maps center
+    @Binding var selectedLocation: CLLocationCoordinate2D? // stores coordinates of pinpoint
+
+    //initialize map view with region set and POIs deleted
+    func makeUIView(context: Context) -> MKMapView {
+        let mapView = MKMapView()
+        mapView.setRegion(region, animated: true)
+        mapView.pointOfInterestFilter = .excludingAll
+
+        // Add tap recognizer
+        let tapGesture = UITapGestureRecognizer(target: context.coordinator, action: #selector(context.coordinator.handleTap)) // calls handle tap method when clicked
+        mapView.addGestureRecognizer(tapGesture)
+
+        return mapView
+    }
+
+    func updateUIView(_ uiView: MKMapView, context: Context) {
+        uiView.setRegion(region, animated: true)
+        // updates mapView if new data
+    }
+    
+    func makeCoordinator() -> Coordinator {
+        Coordinator(self) // returns coordinator instance for self (CustomMapView)
+    }
+    
+    // Coordinator class to handle tap events
+    class Coordinator: NSObject {
+        var parent: CustomMapView
+        
+        init(_ parent: CustomMapView) {
+            self.parent = parent
+        }
+        //parent stores reference to CustomMapView to enable modificaton of selectedLocation
+        
+        // called when user taps map -> conerts the clicked location into coordinates
+        @objc func handleTap(gestureRecognizer: UITapGestureRecognizer) {
+            let mapView = gestureRecognizer.view as! MKMapView
+            let locationInView = gestureRecognizer.location(in: mapView)
+            let coordinate = mapView.convert(locationInView, toCoordinateFrom: mapView)
+            
+            // Clear existing annotations
+            mapView.removeAnnotations(mapView.annotations)
+            
+            // Add a new annotation (pinpoint, so that only one is shown at a time)
+            let annotation = MKPointAnnotation()
+            annotation.coordinate = coordinate
+            mapView.addAnnotation(annotation)
+            
+            // Store the selected location
+            parent.selectedLocation = coordinate
+            print(CustomMapView.self.self.self)
         }
     }
 }
