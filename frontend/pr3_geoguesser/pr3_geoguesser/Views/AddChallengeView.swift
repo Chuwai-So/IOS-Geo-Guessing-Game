@@ -38,7 +38,7 @@ struct ImagePicker: UIViewControllerRepresentable {
                 parent.selectedImage = image
                 parent.buttonText = "Retake Photo" // Update the button text when a photo is taken
                 
-                // Capture the location when the image is taken
+                // Capture the location right before the image is taken
                 let location = LocationManager.shared.currentLocation
                 parent.onLocationCaptured(location) // Send the captured location back
                 if let location = location {
@@ -64,12 +64,12 @@ class LocationManager: NSObject, CLLocationManagerDelegate {
     static let shared = LocationManager()
     private let locationManager = CLLocationManager()
     var currentLocation: CLLocation? // Current location
-    
+
     override init() {
         super.init()
         locationManager.delegate = self
         locationManager.requestWhenInUseAuthorization()
-        locationManager.startUpdatingLocation()
+        locationManager.startUpdatingLocation() // Start updating location
     }
 
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
@@ -104,7 +104,13 @@ struct AddChallengeView: View {
                 Button(action: {
                     requestCameraAccess { granted in
                         if granted {
-                            showSheetCamera = true // Open the camera if access is granted
+                            // Capture the latest location just before showing the camera
+                            let currentLocation = LocationManager.shared.currentLocation
+                            if currentLocation != nil {
+                                showSheetCamera = true // Open the camera if location is available
+                            } else {
+                                print("Waiting for location to be available.")
+                            }
                         } else {
                             showAlert = true // Show alert if access is denied
                         }
@@ -166,15 +172,6 @@ struct AddChallengeView: View {
                   },
                   secondaryButton: .cancel())
         }
-    }
-}
-
-// A simple view to navigate to after saving the photo
-struct NewView: View {
-    var body: some View {
-        Text("Photo Saved Successfully!")
-            .font(.largeTitle)
-            .padding()
     }
 }
 
