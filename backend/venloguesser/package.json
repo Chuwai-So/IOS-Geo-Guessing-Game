@@ -55,7 +55,7 @@
     "@loopback/rest": "^14.0.7",
     "@loopback/rest-explorer": "^7.0.7",
     "@loopback/service-proxy": "^7.0.7",
-    "loopback-connector-postgresql": "^5.5.2",
+    "loopback-connector-postgresql": "^7.1.6",
     "tslib": "^2.0.0"
   },
   "devDependencies": {

@@ -1,11 +1,10 @@
-struct User : Codable, Identifiable {
+    struct User{
     var id: Int
-    var firstname: String
-    var lastname: String
-    var highscore: Int
-    
-    var fullName: String {
-            return "\(firstname) \(lastname)"
-        }
+    var email: String
+    var userName: String
+    var password: String
+    var highest_score: Int
+    var isAdmin: Bool
+    var userChallenges: [Challenge] = []
 }
 
