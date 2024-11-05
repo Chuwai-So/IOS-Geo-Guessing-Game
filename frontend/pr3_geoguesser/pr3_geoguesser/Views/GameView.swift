@@ -142,12 +142,12 @@ struct GameView: View {
                                     .fill(.black)
                                     .frame(width: 150, height: 30)
                                 RoundedRectangle(cornerRadius: 20)
-                                    .fill(.brown).opacity(0.5)
-                                    .frame(width: 139, height: 20)
+                                    .fill(.red).opacity(0.3)
+                                    .frame(width: 140, height: 20)
                                     .padding(.leading, 5)
                                 RoundedRectangle(cornerRadius: 15)
                                     .fill(LinearGradient(
-                                        gradient: Gradient(colors: [ColorsEnum.orangeColor, .brown]),
+                                        gradient: Gradient(colors: [ColorsEnum.redColor, ColorsEnum.darkRedColor]),
                                         startPoint: .top,
                                         endPoint: .bottom
                                     ))
