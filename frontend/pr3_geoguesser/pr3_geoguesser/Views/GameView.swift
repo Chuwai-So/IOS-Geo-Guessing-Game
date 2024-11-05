@@ -1,6 +1,23 @@
 import SwiftUI
 import MapKit
 
+struct CustomMapView: UIViewRepresentable {
+    @Binding var region: MKCoordinateRegion
+
+    func makeUIView(context: Context) -> MKMapView {
+        let mapView = MKMapView()
+        
+        mapView.setRegion(region, animated: true)
+        mapView.pointOfInterestFilter = .excludingAll
+
+        return mapView
+    }
+
+    func updateUIView(_ uiView: MKMapView, context: Context) {
+        uiView.setRegion(region, animated: true)
+    }
+}
+
 struct GameView: View {
     @State private var region = MKCoordinateRegion(
         center: CLLocationCoordinate2D(latitude: 51.3704, longitude: 6.1724),
@@ -39,7 +56,7 @@ struct GameView: View {
                     }
                 } else if showMap {
                     ZStack {
-                        Map(coordinateRegion: $region).edgesIgnoringSafeArea(.all)
+                        CustomMapView(region: $region).edgesIgnoringSafeArea(.all)
                         
                         if showChallengeResult {
                             Color.black.opacity(0.7)
