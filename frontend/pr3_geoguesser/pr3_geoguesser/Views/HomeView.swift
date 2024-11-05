@@ -16,16 +16,19 @@ struct HomeView: View {
                 VStack {
                     HStack {
                         Spacer()
-                        NavigationLink(destination: ProfileSettingsView()) {
+                        NavigationLink(destination: ProfileSettingsView())
+                        {
                             ProfileSettingsImage(uiImage: UIImage(named: "emoemoji"))
+                                .frame(height: 30)
                                 .padding(.top, 10.0)
                                 .padding(.trailing, 20)
                         }
+                        
                     }
                     
-                    Spacer().frame(height: 150)
+                    Spacer().frame(height: 50)
                     
-                    LogoView(image: Image("Image")).scaleEffect(1.7)
+                    LogoView(image: Image("Image")).scaleEffect(1)
                     
                     Spacer().frame(height: 100)
                     
