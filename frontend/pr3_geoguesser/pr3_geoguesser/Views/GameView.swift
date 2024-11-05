@@ -64,6 +64,7 @@ struct GameView: View {
                                     showChallengeResult = false
                                     showMap = false
                                     showChallenge = false
+                                    selectedLocation = nil
                                 }) {
                                     Text("NEXT CHALLENGE")
                                         .font(.system(size: 15))
