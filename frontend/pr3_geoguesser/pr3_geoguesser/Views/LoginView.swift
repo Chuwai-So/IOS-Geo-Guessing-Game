@@ -9,91 +9,97 @@ struct LoginView: View {
     @State private var loginStatus: String = ""
     
     var body: some View {
-        ZStack {
-            // Background Gradient
-            LinearGradient(
-                gradient: Gradient(colors: [ColorsEnum.purpleColor, ColorsEnum.aquaColor]),
-                startPoint: .top,
-                endPoint: .bottom
-            )
-            .edgesIgnoringSafeArea(.all)
-            
-            VStack(spacing: 30) {
-                Spacer()
+        NavigationView {
+            ZStack {
+                // Background Gradient
+                LinearGradient(
+                    gradient: Gradient(colors: [ColorsEnum.purpleColor, ColorsEnum.aquaColor]),
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+                .edgesIgnoringSafeArea(.all)
                 
-                // Title
-                Text("VenloGuesser")
-                    .font(.largeTitle)
-                    .fontWeight(.bold)
-                    .foregroundColor(.white)
-                
-                LogoView(image: Image("Image"))
-                
-                // Apple ID Sign-In Button
-                SignInWithAppleButton(
-                    .signIn,
-                    onRequest: { request in
-                        // Request full name and email from the user
-                        request.requestedScopes = [.fullName, .email]
-                    },
-                    onCompletion: { result in
-                        switch result {
-                        case .success(let authResults):
-                            handleAppleSignIn(authResults)
-                        case .failure(let error):
-                            loginStatus = "Apple ID login failed: \(error.localizedDescription)"
+                VStack(spacing: 30) {
+                    Spacer()
+                    
+                    // Title
+                    Text("VenloGuesser")
+                        .font(.largeTitle)
+                        .fontWeight(.bold)
+                        .foregroundColor(.white)
+                    
+                    LogoView(image: Image("Image"))
+                    
+                    // Apple ID Sign-In Button
+                    SignInWithAppleButton(
+                        .signIn,
+                        onRequest: { request in
+                            request.requestedScopes = [.fullName, .email]
+                        },
+                        onCompletion: { result in
+                            switch result {
+                            case .success(let authResults):
+                                handleAppleSignIn(authResults)
+                            case .failure(let error):
+                                loginStatus = "Apple ID login failed: \(error.localizedDescription)"
+                            }
+                        }
+                    )
+                    .signInWithAppleButtonStyle(.white)
+                    .frame(width: 280, height: 45)
+                    .cornerRadius(10)
+                    
+                    // Display login status
+                    Text(loginStatus)
+                        .foregroundColor(.white)
+                        .font(.subheadline)
+                    
+                    // Or separator
+                    Text("or")
+                        .foregroundColor(.white)
+                        .fontWeight(.medium)
+                    
+                    // Email & Password Login Fields
+                    VStack(spacing: 15) {
+                        TextField("Email", text: $email)
+                            .padding()
+                            .background(Color.white.opacity(0.2))
+                            .cornerRadius(10)
+                            .foregroundColor(.white)
+                        
+                        SecureField("Password", text: $password)
+                            .padding()
+                            .background(Color.white.opacity(0.2))
+                            .cornerRadius(10)
+                            .foregroundColor(.white)
+                        
+                        // Login Button
+                        Button(action: {
+                            print("Logging in with email and password")
+                        }) {
+                            Text("Login")
+                        }
+                        .buttonStyle(Login(backgroundColor: ColorsEnum.orangeColor))
+                        .padding(.top, 10)
+                    }
+                    .padding(.horizontal, 40)
+                    
+                    Spacer()
+                    
+                    // Bottom text with navigation link
+                    HStack {
+                        Text("Don't have an account?")
+                            .foregroundColor(.white)
+                            .font(.footnote)
+                        
+                        NavigationLink(destination: RegisterView()) {
+                            Text("Sign Up")
+                                .foregroundColor(.black) // Set color to black
+                                .font(.footnote)
                         }
                     }
-                )
-                .signInWithAppleButtonStyle(.white)
-                .frame(width: 280, height: 45)
-                .cornerRadius(10)
-                
-                // Display login status
-                Text(loginStatus)
-                    .foregroundColor(.white)
-                    .font(.subheadline)
-                
-                // Or separator
-                Text("or")
-                    .foregroundColor(.white)
-                    .fontWeight(.medium)
-                
-                // Email & Password Login Fields
-                VStack(spacing: 15) {
-                    TextField("Email", text: $email)
-                        .padding()
-                        .background(Color.white.opacity(0.2))
-                        .cornerRadius(10)
-                        .foregroundColor(.white)
-                       // .keyboardType(.emailAddress)
-                        //.autocapitalization(.none)
-                    
-                    SecureField("Password", text: $password)
-                        .padding()
-                        .background(Color.white.opacity(0.2))
-                        .cornerRadius(10)
-                        .foregroundColor(.white)
-                    
-                    // Login Button
-                    Button(action: {
-                        // Handle email and password login action
-                        print("Logging in with email and password")
-                    }) {
-                        Text("Login")
-                    }
-                    .buttonStyle(Login(backgroundColor: ColorsEnum.orangeColor))
-                    .padding(.top, 10)
-                }
-                .padding(.horizontal, 40)
-                
-                Spacer()
-                
-                // Bottom text
-                Text("Don't have an account? Sign Up")
-                    .foregroundColor(.white)
-                    .font(.footnote)
                     .padding(.bottom, 30)
+                }
             }
         }
     }
@@ -106,12 +112,10 @@ struct LoginView: View {
             let fullName = appleIDCredential.fullName
             let email = appleIDCredential.email
             
-            // Save user ID for subsequent logins
             self.appleUserID = userID
             self.appleUserName = "\(fullName?.givenName ?? "") \(fullName?.familyName ?? "")"
             self.loginStatus = "Logged in as \(self.appleUserName ?? "User")"
             
-            // Save user details securely (e.g., in Keychain or encrypted storage)
             saveAppleUserDetails(userID: userID, fullName: fullName, email: email)
             
         default:
@@ -119,9 +123,7 @@ struct LoginView: View {
         }
     }
     
-    // Save Apple ID user details securely
     private func saveAppleUserDetails(userID: String, fullName: PersonNameComponents?, email: String?) {
-        // Implement secure storage, such as Keychain, to store user ID and email
         print("Apple ID: \(userID), Name: \(fullName?.formatted() ?? "N/A"), Email: \(email ?? "N/A")")
     }
 }
@@ -140,8 +142,6 @@ struct Login: ButtonStyle {
             .animation(.easeOut(duration: 0.2), value: configuration.isPressed)
     }
 }
-
 #Preview {
     LoginView()
 }
-
