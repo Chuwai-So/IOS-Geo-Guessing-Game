@@ -6,7 +6,7 @@ const config = {
   connector: 'postgresql',
   url: '',
   host: '',
-  port: 0,
+  port: 5432,
   user: '',
   password: '',
   database: ''
