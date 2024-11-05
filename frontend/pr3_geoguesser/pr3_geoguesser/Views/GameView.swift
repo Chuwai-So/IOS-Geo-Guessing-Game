@@ -12,13 +12,13 @@ struct GameView: View {
     @State private var showMap: Bool = false
     @State private var showChallengeResult: Bool = false
     @State private var selectedLocation: CLLocationCoordinate2D?
+    @State private var hpScore: Int = 70
     
     var body: some View {
         NavigationView {
             ZStack {
                 if showChallenge {
                     Image("dummy-image").resizable().scaledToFit()
-                    
                     VStack {
                         Spacer()
                         HStack {
@@ -126,6 +126,38 @@ struct GameView: View {
                             }
                     }
                 }
+                //hp-score
+                HStack {
+                    VStack {
+                        HStack {
+                            ZStack {
+                                Image(systemName: "heart.fill")
+                                    .resizable()
+                                    .scaledToFit()
+                                    .frame(width: 35, height: 35)
+                                    .foregroundColor(.black)
+                            }
+                            ZStack(alignment: .leading) {
+                                RoundedRectangle(cornerRadius: 20)
+                                    .fill(.black)
+                                    .frame(width: 150, height: 30)
+                                RoundedRectangle(cornerRadius: 15)
+                                    .fill(LinearGradient(
+                                        gradient: Gradient(colors: [ColorsEnum.orangeColor, .brown]),
+                                        startPoint: .top,
+                                        endPoint: .bottom
+                                    ))
+                                    .padding(.leading, 5)
+                                    .frame(width: CGFloat(hpScore) / CGFloat(100) * 150, height: 20)
+                            }
+                            .padding(.leading, -1)
+                        }
+                        .padding(20)
+                        Spacer()
+                    }
+                    Spacer()
+                }
+                
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(LinearGradient(
