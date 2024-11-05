@@ -58,10 +58,12 @@ struct ProfileSettingsView: View {
                             Spacer()
                             Button(action: {
                                 // Add action to change username
+                                
+                                print("username changed")
                             }) {
                                 Text("Change")
                             }
-                            .buttonStyle(UISettingsButton(backgroundColor: .blue))
+                            .buttonStyle(UISettingsButton(backgroundColor: ColorsEnum.coolWhiteColor))
                             .frame(width: 80)
                         }
                         .padding(.horizontal, 40)
@@ -72,17 +74,19 @@ struct ProfileSettingsView: View {
                     
                     // Buttons at the bottom
                     VStack(spacing: 15) {
-                        NavigationLink(destination: HomeView()) {
-                            Text("Back Home")
-                        }
-                        .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor))
+                        
                         
                         Button(action: {
-                            // Add action to change password
+                            print("password changed")
                         }) {
                             Text("Change Password")
                         }
                         .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.redColor))
+                        
+                        NavigationLink(destination: HomeView()) {
+                            Text("Back Home")
+                        }
+                        .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.coolWhiteColor))//.border(.black)
                     }
                     .padding(.bottom, 30)
                 }
