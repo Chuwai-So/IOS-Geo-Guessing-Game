@@ -17,7 +17,7 @@ struct HomeView: View {
                     HStack {
                         Spacer()
                         NavigationLink(destination: ProfileSettingsView()) {
-                            ProfileSettingsImage(image: Image("emoemoji"))
+                            ProfileSettingsImage(uiImage: UIImage(named: "emoemoji"))
                                 .padding(.top, 10.0)
                                 .padding(.trailing, 20)
                         }
