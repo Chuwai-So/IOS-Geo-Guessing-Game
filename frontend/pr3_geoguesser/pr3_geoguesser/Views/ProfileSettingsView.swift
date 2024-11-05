@@ -21,6 +21,7 @@ struct ProfileSettingsView: View {
                             .frame(width: 400)
                             .clipShape(Circle())
                             .scaleEffect(4)
+                            .shadow(radius: 15)
                         
                         Spacer().frame(height: 130)
                         
@@ -81,7 +82,7 @@ struct ProfileSettingsView: View {
                         }) {
                             Text("Change Password")
                         }
-                        .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.redColor))
+                        .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.redColor)).opacity(0.9)
                         
                         NavigationLink(destination: HomeView()) {
                             Text("Back Home")
