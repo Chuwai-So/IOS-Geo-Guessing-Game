@@ -31,7 +31,7 @@ struct ChallengeRequestView: View {
                         .foregroundColor(.white)
                     
                     
-                    NavigationLink(destination: GameView()) {
+                    NavigationLink(destination: HomeView()) {
                         Text("Go back to Home")
                     }
                     .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.redColor))
