@@ -9,9 +9,39 @@ import SwiftUI
 
 struct ChallengeRequestView: View {
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        NavigationView {
+            ZStack {
+                LinearGradient(
+                    gradient: Gradient(colors: [ColorsEnum.purpleColor, ColorsEnum.aquaColor]),
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+                .opacity(1)
+                .edgesIgnoringSafeArea(.all)
+                
+        
+                
+                VStack {
+                    Text("Challange request was send. You will recieve a message, when your challange gets accepted or denied.")
+                    .font(.headline)
+                        .padding(.top, 10.0)
+                        .padding(.bottom, 100.0)
+                        .padding(.leading, 20.0)
+                        .padding(.trailing, 20.0)
+                        .foregroundColor(.white)
+                    
+                    
+                    NavigationLink(destination: GameView()) {
+                        Text("Go back to Home")
+                    }
+                    .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.redColor))
+                    .padding(.bottom, 5.0)
+                }
+            }
+        }
     }
 }
+
 
 #Preview {
     ChallengeRequestView()
