@@ -14,8 +14,7 @@ struct ItemView: View {
 
     var body: some View {
         VStack {
-            // Display the image if available, otherwise show a placeholder as dummy.
-            // -> needs to be deleted if real data is available
+            // Display the image if available, otherwise show a placeholder
             if let image = image {
                 Image(uiImage: image)
                     .resizable()
@@ -30,13 +29,11 @@ struct ItemView: View {
                     .foregroundColor(.gray)
                     .cornerRadius(10)
             }
-            
-            // Location Text
+
             Text(location)
                 .font(.headline)
                 .padding()
 
-            // Accept and Deny Buttons
             HStack {
                 Button(action: onAccept) {
                     Text("Accept")
@@ -64,48 +61,43 @@ struct ItemView: View {
 }
 
 struct AdminMenuView: View {
-    
     @ObservedObject var viewModel: ProfileViewModel
-    
-    // Sample data with actual images
+
     var applications: [Application] = [
         Application(image: UIImage(named: "image1"), location: "New York"),
         Application(image: UIImage(named: "image2"), location: "San Francisco"),
         Application(image: UIImage(named: "image3"), location: "Los Angeles")
     ]
-    
+
     var body: some View {
         NavigationView {
             ZStack {
-                // Gradient Background
                 LinearGradient(
                     gradient: Gradient(colors: [ColorsEnum.purpleColor, ColorsEnum.aquaColor]),
                     startPoint: .top,
                     endPoint: .bottom
                 )
-                .opacity(1)
                 .edgesIgnoringSafeArea(.all)
                 
-                // Content
                 ScrollView {
                     VStack(spacing: 20) {
-                        // Button at the top to navigate to NewView
-                        NavigationLink(destination: AdminAddChallengeView()) {
+                        // Button to Add Challenge
+                        NavigationLink(destination: AdminAddChallengeView().navigationBarBackButtonHidden(false)) {
                             Text("Add Challenge")
                                 .font(.headline)
                                 .foregroundColor(.white)
                         }
                         .padding(.top)
                         .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor))
-                        
-                        NavigationLink(destination: HomeView(viewModel: viewModel)) {
+
+                        // Home Button with Back Button Hidden
+                        NavigationLink(destination: HomeView(viewModel: viewModel).navigationBarBackButtonHidden(true)) {
                             Text("Home")
                                 .font(.headline)
                                 .foregroundColor(.white)
                         }
-                        
                         .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor))
-                        
+
                         if applications.isEmpty {
                             Text("No applications at the moment")
                                 .font(.headline)
@@ -129,8 +121,8 @@ struct AdminMenuView: View {
                     .padding()
                 }
             }
+            .navigationBarBackButtonHidden(true) 
         }
-        .navigationBarBackButtonHidden(true)
     }
 }
 
