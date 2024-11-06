@@ -1,11 +1,11 @@
 import Foundation
 
-class UserService {
+class UserServiceImpl : UserServiceProtocol{
     
     let basicURL : String = "https://prj3-2024-ios-09-td0g.onrender.com"
     
     func getUsers() async throws -> [User] {
-        return try await UserService.getUsers(urlString: basicURL)
+        return try await UserServiceImpl.getUsers(urlString: basicURL)
     }
     
     static func getUsers(urlString: String) async throws -> [User] {

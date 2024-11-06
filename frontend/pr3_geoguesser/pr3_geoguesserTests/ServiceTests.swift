@@ -12,7 +12,7 @@ class ServiceTest: XCTestCase {
 
     func testGetUsers() async throws {
         // Given
-        let userService = UserService()
+        let userService = Factory.createUserService()
         
         // When
         do {
