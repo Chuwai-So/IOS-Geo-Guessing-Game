@@ -16,16 +16,19 @@ struct HomeView: View {
                 VStack {
                     HStack {
                         Spacer()
-                        NavigationLink(destination: ProfileSettingsView()) {
-                            ProfileSettingsImage(image: Image("emoemoji"))
+                        NavigationLink(destination: ProfileSettingsView())
+                        {
+                            ProfileSettingsImage(uiImage: UIImage(named: "emoemoji"))
+                                .frame(height: 30)
                                 .padding(.top, 10.0)
                                 .padding(.trailing, 20)
                         }
+                        
                     }
                     
-                    Spacer().frame(height: 150)
+                    Spacer().frame(height: 50)
                     
-                    LogoView(image: Image("Image")).scaleEffect(1.7)
+                    LogoView(image: Image("Image")).scaleEffect(1)
                     
                     Spacer().frame(height: 100)
                     
@@ -48,12 +51,23 @@ struct HomeView: View {
                     .padding(.bottom, 5.0)
                     
                     Spacer().frame(height: 150)
-                    
-                    NavigationLink(destination: LoginView()) {
-                        Text("Log In").bold().textCase(.uppercase)
-                            .foregroundColor(.white)
+                    HStack {
+                        
+                        
+                        NavigationLink(destination: LoginView()) {
+                            Text("Log In").bold().textCase(.uppercase)
+                                .foregroundColor(.white)
+                        }
+                        .padding(.bottom, 1.0)
+                        .padding(.horizontal , 10)
+                        
+                        NavigationLink(destination: AdminMenuView()) {
+                            Text("Admin").bold().textCase(.uppercase)
+                                .foregroundColor(.white)
+                        }
+                        .padding(.bottom, 1.0)
+                        .padding(.horizontal , 10)
                     }
-                    .padding(.bottom, 1.0)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             }

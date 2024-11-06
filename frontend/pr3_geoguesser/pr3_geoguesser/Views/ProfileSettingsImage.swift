@@ -1,29 +1,24 @@
-//
-//  ProfileView.swift
-//  pr3_geoguesser
-//
-//  Created by Felix Görtz on 31.10.24.
-//
-
+  
 import SwiftUI
 
 struct ProfileSettingsImage: View {
-    var image: Image
+    var uiImage: UIImage?
+    var placeholderImage: Image = Image("emoemoji")
+    var frameSize: CGFloat = 50  // Adjusted for larger size in ProfileSettingsView
     
     var body: some View {
+        let image = uiImage.map { Image(uiImage: $0) } ?? placeholderImage
+        
         image
             .resizable()
-            .scaledToFit()
-            .frame(width: 50, alignment: .center)
+            .scaledToFill()
+            .frame(width: frameSize, height: frameSize)
             .clipShape(Circle())
-            .overlay{
-                Circle().stroke(.black, lineWidth: 4)
-            }
+            .overlay(Circle().stroke(Color.black, lineWidth: 4))
             .shadow(radius: 7)
-            
     }
 }
 
 #Preview {
-    ProfileSettingsImage(image: Image("emoemoji"))
+    ProfileSettingsImage(uiImage: nil) // Preview with placeholder
 }
