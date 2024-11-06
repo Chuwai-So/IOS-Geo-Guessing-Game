@@ -25,8 +25,8 @@ struct ChallengeRequestView: View {
                 
                 
                 VStack {
-                    Text("Challange request was send. You will recieve a message, when your challange gets accepted or denied.")
-                        .font(.headline)
+                    Text("Challenge request was send. You will recieve a message, when your challenge gets accepted or denied.")
+                    .font(.headline)
                         .padding(.top, 10.0)
                         .padding(.bottom, 100.0)
                         .padding(.leading, 20.0)
