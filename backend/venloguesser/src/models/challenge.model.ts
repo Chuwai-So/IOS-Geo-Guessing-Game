@@ -28,6 +28,18 @@ export class Challenge extends Entity {
   })
   location: string;
 
+  @property({
+    type: 'number',
+    required: true,
+  })
+  longitude: number;
+
+  @property({
+    type: 'number',
+    required: true,
+  })
+ latitude: number;
+
   @belongsTo(() => User)
   userId: number;
 
