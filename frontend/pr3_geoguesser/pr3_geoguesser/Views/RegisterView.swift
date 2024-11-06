@@ -102,7 +102,7 @@ struct RegisterView: View {
                 email: email,
                 userName: username,
                 password: password,
-                highest_score: 0,
+                highestScore: 0,
                 isAdmin: false,
                 userChallenges: [],
                 pfpUrl: "" // Replace with actual profile URL if necessary

@@ -31,4 +31,26 @@ class ServiceTest: XCTestCase {
             XCTFail("getUsers() threw an error: \(error)")
         }
     }
+    
+    func testInsertUser() async throws {
+        
+        let newUser = User(
+            id: 0,
+            email: "userEmail",
+            userName: "Louis",
+            password: "password",
+            highestScore: 0,
+            isAdmin: false,
+            userChallenges: [],
+            pfpUrl: ""
+        )
+        
+        let renderUrl = "https://prj3-2024-ios-09-td0g.onrender.com/"
+        
+        do {
+            let user = try await UserService.insertUser(user: newUser,urlString: renderUrl)
+            
+            XCTAssertNotNil(user, "User ID should not be nil")
+        }
+    }
 }
