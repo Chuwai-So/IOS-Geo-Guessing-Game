@@ -12,7 +12,7 @@ struct GameView: View {
     @State private var showMap: Bool = false
     @State private var showChallengeResult: Bool = false
     @State private var selectedLocation: CLLocationCoordinate2D?
-    @State private var hpScore: Int = 90
+    @State private var hpScore: Int = 100
     
     let challengesArray =
     [Challenge(id: 1, image_url: "dummy-image", isApproved: true, latitude: "51.37040224113833", longitude: "6.169028816556566", userId: 1),
@@ -72,12 +72,16 @@ struct GameView: View {
                                         .bold()
                                     
                                     Button(action: {
-                                        showChallengeResult = false
-                                        showMap = false
-                                        showChallenge = false
-                                        selectedLocation = nil
-                                        currentChallenge = challengesArray.randomElement()
-                                        hpScore = hpScore - 10
+                                        if hpScore > 0 {
+                                            showChallengeResult = false
+                                            showMap = false
+                                            showChallenge = false
+                                            selectedLocation = nil
+                                            currentChallenge = challengesArray.randomElement()
+                                            hpScore = hpScore - 10
+                                        } else {
+                                            //pop up: no more hp left!
+                                        }
                                     }) {
                                         Text("NEXT CHALLENGE")
                                             .font(.system(size: 15))
@@ -167,7 +171,7 @@ struct GameView: View {
                                         endPoint: .bottom
                                     ))
                                     .padding(.leading, 5)
-                                    .frame(width: CGFloat(hpScore) / CGFloat(100) * 150, height: 20)
+                                    .frame(width: CGFloat(hpScore) / CGFloat(100) * 145, height: 20)
                             }
                             .padding(.leading, -1)
                         }
