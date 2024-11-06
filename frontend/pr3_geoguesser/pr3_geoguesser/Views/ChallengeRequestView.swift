@@ -8,6 +8,9 @@
 import SwiftUI
 
 struct ChallengeRequestView: View {
+    
+    @ObservedObject var viewModel: ProfileViewModel
+    
     var body: some View {
         NavigationView {
             ZStack {
@@ -31,7 +34,8 @@ struct ChallengeRequestView: View {
                         .foregroundColor(.white)
                     
                     
-                    NavigationLink(destination: HomeView()) {
+                    NavigationLink(destination: HomeView(viewModel: viewModel)) {
+
                         Text("Go back to Home")
                     }
                     .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.redColor))
@@ -44,5 +48,5 @@ struct ChallengeRequestView: View {
 
 
 #Preview {
-    ChallengeRequestView()
+    ChallengeRequestView(viewModel: ProfileViewModel())
 }

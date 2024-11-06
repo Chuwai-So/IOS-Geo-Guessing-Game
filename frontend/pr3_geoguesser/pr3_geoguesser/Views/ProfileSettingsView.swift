@@ -101,7 +101,9 @@ import SwiftUI
 import PhotosUI
 
 struct ProfileSettingsView: View {
-    @State private var profileImage: UIImage? = UIImage(named: "emoemoji")
+    
+    @ObservedObject var viewModel: ProfileViewModel
+  //  @State private var profileImage: UIImage? = UIImage(named: "emoemoji")
     @State private var showImagePicker: Bool = false
     @State private var sourceType: UIImagePickerController.SourceType = .photoLibrary
     
@@ -120,7 +122,7 @@ struct ProfileSettingsView: View {
                     
                     // Profile Picture
                     VStack {
-                        ProfileSettingsImage(uiImage: profileImage, frameSize: 150)
+                        ProfileSettingsImage(uiImage: viewModel.profileImage, frameSize: 150)
                         
                         Spacer().frame(height: 130)
                         
@@ -179,7 +181,8 @@ struct ProfileSettingsView: View {
                         }
                         .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.redColor)).opacity(0.9)
                         
-                        NavigationLink(destination: HomeView()) {
+                        NavigationLink(destination: HomeView(viewModel: viewModel)) {
+
                             Text("Back Home")
                         }
                         .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.coolWhiteColor))
@@ -188,7 +191,7 @@ struct ProfileSettingsView: View {
                 }
             }
             .sheet(isPresented: $showImagePicker) {
-                ProfileImagePicker(sourceType: sourceType, selectedImage: $profileImage)
+                ProfileImagePicker(sourceType: sourceType, selectedImage: $viewModel.profileImage)
             }
         }
         .navigationBarBackButtonHidden(true)
@@ -275,5 +278,5 @@ struct UISettingsButton: ButtonStyle {
 }
 
 #Preview {
-    ProfileSettingsView()
+    ProfileSettingsView(viewModel: ProfileViewModel())
 }
