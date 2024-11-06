@@ -196,25 +196,22 @@ class VenloBorderMapView: UIViewController, MKMapViewDelegate {
     
 
     func mapView(_ mapView: MKMapView, rendererFor overlay: MKOverlay) -> MKOverlayRenderer {
-        if let polygonOverlay = overlay as? MKPolygon {
-            if polygonOverlay == cityPolygon {
-                // Render the city polygon boundary
+            if let polygonOverlay = overlay as? MKPolygon {
                 let renderer = MKPolygonRenderer(polygon: polygonOverlay)
-                renderer.fillColor = UIColor.clear
-                renderer.strokeColor = UIColor.red
-                renderer.lineWidth = 5
-                return renderer
-            } else {
-                // Render the outer polygon (mask)
-                let renderer = MKPolygonRenderer(polygon: polygonOverlay)
-                renderer.fillColor = UIColor.clear
-                renderer.strokeColor = UIColor.clear
-                renderer.lineWidth = 0
+                if polygonOverlay == cityPolygon {
+                    // Render the inner city polygon (hole)
+                    renderer.fillColor = UIColor.clear
+                    renderer.strokeColor = UIColor.red
+                    renderer.lineWidth = 5
+                } else {
+                    // Render the outer polygon
+                    renderer.fillColor = UIColor.clear
+                    renderer.strokeColor = UIColor.clear
+                }
                 return renderer
             }
+            return MKOverlayRenderer(overlay: overlay)
         }
-        return MKOverlayRenderer(overlay: overlay)
-    }
 }
 
 #Preview{
