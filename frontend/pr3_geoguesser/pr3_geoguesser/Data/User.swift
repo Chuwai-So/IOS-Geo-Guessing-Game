@@ -6,5 +6,6 @@
     var highest_score: Int
     var isAdmin: Bool
     var userChallenges: [Challenge] = []
+    var pfpUrl: String
 }
 

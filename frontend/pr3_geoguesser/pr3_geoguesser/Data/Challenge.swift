@@ -8,7 +8,8 @@ struct Challenge{
     var id: Int
     var image_url: String
     var isApproved: Bool
-    var location: String
+    var longitudinal: Double
+    var latitudinal: Double
     var userId: Int
     
 }
