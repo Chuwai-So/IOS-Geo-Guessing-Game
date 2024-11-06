@@ -1,4 +1,4 @@
-    struct User{
+struct User : Decodable, Identifiable {
     var id: Int
     var email: String
     var userName: String

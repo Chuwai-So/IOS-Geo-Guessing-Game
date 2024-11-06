@@ -12,13 +12,17 @@ struct GameView: View {
     @State private var showMap: Bool = false
     @State private var showChallengeResult: Bool = false
     @State private var selectedLocation: CLLocationCoordinate2D?
+    @State private var hpScore: Int = 70
+    
+    let challangesArray =
+    [Challenge(id: 1, image_url: "", isApproved: true, latitude: "", longitude: "", userId: 1),
+     Challenge(id: 2, image_url: "", isApproved: true, latitude: "", longitude: "", userId: 2)]
     
     var body: some View {
         NavigationView {
             ZStack {
                 if showChallenge {
                     Image("dummy-image").resizable().scaledToFit()
-                    
                     VStack {
                         Spacer()
                         HStack {
@@ -64,6 +68,7 @@ struct GameView: View {
                                     showChallengeResult = false
                                     showMap = false
                                     showChallenge = false
+                                    selectedLocation = nil
                                 }) {
                                     Text("NEXT CHALLENGE")
                                         .font(.system(size: 15))
@@ -125,6 +130,42 @@ struct GameView: View {
                             }
                     }
                 }
+                //hp-score
+                HStack {
+                    VStack {
+                        HStack {
+                            ZStack {
+                                Image(systemName: "heart.fill")
+                                    .resizable()
+                                    .scaledToFit()
+                                    .frame(width: 35, height: 35)
+                                    .foregroundColor(.black)
+                            }
+                            ZStack(alignment: .leading) {
+                                RoundedRectangle(cornerRadius: 20)
+                                    .fill(.black)
+                                    .frame(width: 150, height: 30)
+                                RoundedRectangle(cornerRadius: 20)
+                                    .fill(.red).opacity(0.3)
+                                    .frame(width: 140, height: 20)
+                                    .padding(.leading, 5)
+                                RoundedRectangle(cornerRadius: 15)
+                                    .fill(LinearGradient(
+                                        gradient: Gradient(colors: [ColorsEnum.redColor, ColorsEnum.darkRedColor]),
+                                        startPoint: .top,
+                                        endPoint: .bottom
+                                    ))
+                                    .padding(.leading, 5)
+                                    .frame(width: CGFloat(hpScore) / CGFloat(100) * 150, height: 20)
+                            }
+                            .padding(.leading, -1)
+                        }
+                        .padding(20)
+                        Spacer()
+                    }
+                    Spacer()
+                }
+                
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(LinearGradient(
