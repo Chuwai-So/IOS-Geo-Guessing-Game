@@ -13,6 +13,7 @@ struct GameView: View {
     @State private var showChallengeResult: Bool = false
     @State private var selectedLocation: CLLocationCoordinate2D?
     @State private var hpScore: Int = 100
+    @State private var challengeScore: Int = 0
     
     let challengesArray =
     [Challenge(id: 1, image_url: "dummy-image", isApproved: true, latitude: "51.37040224113833", longitude: "6.169028816556566", userId: 1),
@@ -78,9 +79,11 @@ struct GameView: View {
                                             showChallenge = false
                                             selectedLocation = nil
                                             currentChallenge = challengesArray.randomElement()
+                                            challengeScore = challengeScore + 1
                                             hpScore = hpScore - 10
                                         } else {
                                             //pop up: no more hp left!
+                                            print("FINAL SCORE: " + String(challengeScore))
                                         }
                                     }) {
                                         Text("NEXT CHALLENGE")
