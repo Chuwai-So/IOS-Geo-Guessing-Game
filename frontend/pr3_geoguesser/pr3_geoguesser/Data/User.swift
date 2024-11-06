@@ -1,5 +1,5 @@
-struct User : Codable, Identifiable {
-    var id: Int
+struct User : Codable{
+    var id: Int?
     var email: String
     var userName: String
     var password: String

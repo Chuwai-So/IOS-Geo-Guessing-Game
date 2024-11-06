@@ -16,9 +16,12 @@ class ChallengeService {
         
         let (data, response) = try await URLSession.shared.data(from: url)
         
-        guard let response = response as? HTTPURLResponse,
-              200..<300 ~= response.statusCode else {
-            throw RequestError.httpError
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw RequestError.httpError(statusCode: -1) // Default to a value like -1 if casting fails
+        }
+
+        guard 200..<300 ~= httpResponse.statusCode else {
+            throw RequestError.httpError(statusCode: httpResponse.statusCode)
         }
         
         let challenges = try JSONDecoder().decode([Challenge].self, from: data)

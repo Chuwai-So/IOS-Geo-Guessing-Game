@@ -33,9 +33,10 @@ class ServiceTest: XCTestCase {
     }
     
     func testInsertUser() async throws {
+        let userService = Factory.createUserService()
         
         let newUser = User(
-            id: 0,
+            id: nil,
             email: "userEmail",
             userName: "Louis",
             password: "password",
@@ -45,11 +46,8 @@ class ServiceTest: XCTestCase {
             pfpUrl: ""
         )
         
-        let renderUrl = "https://prj3-2024-ios-09-td0g.onrender.com/"
-        
         do {
-            let user = try await UserService.insertUser(user: newUser,urlString: renderUrl)
-            
+            let user = try await userService.insertUser(user: newUser)
             XCTAssertNotNil(user, "User ID should not be nil")
         }
     }

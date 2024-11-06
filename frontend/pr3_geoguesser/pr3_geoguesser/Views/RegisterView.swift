@@ -110,7 +110,7 @@ struct RegisterView: View {
             
             do {
                 // Attempt to insert the user
-                let createdUser = try await UserService.insertUser(user: newUser, urlString: "https://prj3-2024-ios-09-td0g.onrender.com/")
+                let createdUser = try await Factory.createUserService().insertUser(user: newUser)
                 registrationMessage = "User \(createdUser.userName) registered successfully!"
             } catch {
                 registrationMessage = "Registration failed: \(error.localizedDescription)"

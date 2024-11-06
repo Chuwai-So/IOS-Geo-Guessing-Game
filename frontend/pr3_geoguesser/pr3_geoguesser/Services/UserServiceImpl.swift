@@ -16,9 +16,12 @@ class UserServiceImpl : UserServiceProtocol{
         
         let (data, response) = try await URLSession.shared.data(from: url)
         
-        guard let response = response as? HTTPURLResponse,
-              200..<300 ~= response.statusCode else {
-            throw RequestError.httpError
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw RequestError.httpError(statusCode: -1) // Default to a value like -1 if casting fails
+        }
+
+        guard 200..<300 ~= httpResponse.statusCode else {
+            throw RequestError.httpError(statusCode: httpResponse.statusCode)
         }
         
         let users = try JSONDecoder().decode([User].self, from: data)
@@ -26,10 +29,14 @@ class UserServiceImpl : UserServiceProtocol{
         return users
     }
     
+    func insertUser(user: User) async throws -> User {
+        return try await UserServiceImpl.insertUser(user: user, urlString: basicURL)
+    }
+    
     static func insertUser(user: User, urlString: String) async throws -> User {
         print(urlString)
         print("this happened")
-            guard let url = URL(string: "\(urlString)users") else {
+            guard let url = URL(string: "\(urlString)/users") else {
                 throw RequestError.invalidURL
             }
         print(url)
@@ -52,10 +59,13 @@ class UserServiceImpl : UserServiceProtocol{
         print("this happened7")
         
             
-            guard let response = response as? HTTPURLResponse,
-                  200..<300 ~= response.statusCode else {
-                throw RequestError.httpError
-            }
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw RequestError.httpError(statusCode: -1) // Default to a value like -1 if casting fails
+        }
+
+        guard 200..<300 ~= httpResponse.statusCode else {
+            throw RequestError.httpError(statusCode: httpResponse.statusCode)
+        }
         print("this happened8")
             
             // Decode the response back to a User object (if the API responds with the created user)
