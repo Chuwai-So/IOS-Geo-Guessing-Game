@@ -61,7 +61,7 @@ struct HomeView: View {
                         .padding(.bottom, 1.0)
                         .padding(.horizontal , 10)
                         
-                        NavigationLink(destination: AdminMenuView()) {
+                        NavigationLink(destination: AdminMenuView(viewModel: viewModel)) {
                             Text("Admin").bold().textCase(.uppercase)
                                 .foregroundColor(.white)
                         }

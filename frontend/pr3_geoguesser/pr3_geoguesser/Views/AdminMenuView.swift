@@ -64,6 +64,9 @@ struct ItemView: View {
 }
 
 struct AdminMenuView: View {
+    
+    @ObservedObject var viewModel: ProfileViewModel
+    
     // Sample data with actual images
     var applications: [Application] = [
         Application(image: UIImage(named: "image1"), location: "New York"),
@@ -95,7 +98,7 @@ struct AdminMenuView: View {
                         .padding(.top)
                         .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor))
                         
-                        NavigationLink(destination: HomeView()) {
+                        NavigationLink(destination: HomeView(viewModel: viewModel)) {
                             Text("Home")
                                 .font(.headline)
                                 .foregroundColor(.white)
@@ -133,6 +136,6 @@ struct AdminMenuView: View {
 
 struct ContentView_Previews: PreviewProvider {
     static var previews: some View {
-        AdminMenuView()
+        AdminMenuView(viewModel: ProfileViewModel())
     }
 }
