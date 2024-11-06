@@ -1,18 +1,106 @@
-//
-//  AdminMenuView.swift
-//  pr3_geoguesser
-//
-//  Created by Felix Görtz on 05.11.24.
-//
-
 import SwiftUI
 
-struct AdminMenuView: View {
+// Sample model for an application,
+struct Application {
+    let image: UIImage?
+    let location: String
+}
+
+struct ItemView: View {
+    var image: UIImage?
+    var location: String
+    var onAccept: () -> Void
+    var onDeny: () -> Void
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        VStack {
+            // Display the image if available, otherwise show a placeholder
+            if let image = image {
+                Image(uiImage: image)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(height: 200)
+                    .cornerRadius(10)
+            } else {
+                Image(systemName: "photo")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(height: 200)
+                    .foregroundColor(.gray)
+                    .cornerRadius(10)
+            }
+            
+            // Location Text
+            Text(location)
+                .font(.headline)
+                .padding()
+
+            // Accept and Deny Buttons (still dummy)
+            HStack {
+                Button(action: onAccept) {
+                    Text("Accept")
+                        .padding()
+                        .background(Color.green)
+                        .foregroundColor(.white)
+                        .cornerRadius(5)
+                }
+
+                Button(action: onDeny) {
+                    Text("Deny")
+                        .padding()
+                        .background(Color.red)
+                        .foregroundColor(.white)
+                        .cornerRadius(5)
+                }
+            }
+            .padding(.bottom)
+        }
+        .padding()
+        .background(Color.white)
+        .cornerRadius(10)
+        .shadow(radius: 5)
     }
 }
 
-#Preview {
-    AdminMenuView()
+struct AdminMenuView: View {
+    // Sample data with actual images ()
+    var applications: [Application] = [
+        Application(image: UIImage(named: "image1"), location: "New York"),
+        Application(image: UIImage(named: "image2"), location: "San Francisco"),
+        Application(image: UIImage(named: "image3"), location: "Los Angeles")
+    ]
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 20) {
+                if applications.isEmpty {
+                    Text("No applications at the moment")
+                        .font(.headline)
+                        .padding()
+                        .foregroundColor(.gray)
+                } else {
+                    ForEach(applications.indices, id: \.self) { index in
+                        ItemView(
+                            image: applications[index].image,
+                            location: applications[index].location,
+                            onAccept: {
+                                print("Accepted application for \(applications[index].location)")
+                            },
+                            onDeny: {
+                                print("Denied application for \(applications[index].location)")
+                            }
+                        )
+                    }
+                }
+            }
+            .padding()
+        }
+        .navigationTitle("Applications")
+    }
+}
+
+struct ContentView_Previews: PreviewProvider {
+    static var previews: some View {
+        AdminMenuView()
+    }
 }
