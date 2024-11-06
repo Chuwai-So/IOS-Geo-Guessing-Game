@@ -22,11 +22,11 @@ struct ChallengeRequestView: View {
                 .opacity(1)
                 .edgesIgnoringSafeArea(.all)
                 
-        
+                
                 
                 VStack {
                     Text("Challange request was send. You will recieve a message, when your challange gets accepted or denied.")
-                    .font(.headline)
+                        .font(.headline)
                         .padding(.top, 10.0)
                         .padding(.bottom, 100.0)
                         .padding(.leading, 20.0)
@@ -35,7 +35,7 @@ struct ChallengeRequestView: View {
                     
                     
                     NavigationLink(destination: HomeView(viewModel: viewModel)) {
-
+                        
                         Text("Go back to Home")
                     }
                     .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.redColor))

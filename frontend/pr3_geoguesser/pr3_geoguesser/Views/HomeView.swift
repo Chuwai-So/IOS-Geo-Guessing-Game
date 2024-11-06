@@ -19,12 +19,12 @@ struct HomeView: View {
                         NavigationLink(destination: ProfileSettingsView(viewModel: viewModel)) {
                             
                             ProfileSettingsImage(uiImage: viewModel.profileImage)
-                                    .frame(height: 30)
-                                    .padding(.top, 10.0)
-                                    .padding(.trailing, 20)
-                                           }
-                                       }
-
+                                .frame(height: 30)
+                                .padding(.top, 10.0)
+                                .padding(.trailing, 20)
+                        }
+                    }
+                    
                     
                     Spacer().frame(height: 50)
                     
@@ -67,36 +67,37 @@ struct HomeView: View {
                         }
                         .padding(.bottom, 1.0)
                         .padding(.horizontal , 10)
-                    
-                    NavigationLink(destination: LoginView()) {
-                        Text("Log Out").bold().textCase(.uppercase)
-                            .foregroundColor(.white)
+                        
+                        NavigationLink(destination: LoginView()) {
+                            Text("Log Out").bold().textCase(.uppercase)
+                                .foregroundColor(.white)
+                        }
                     }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
+            .navigationBarBackButtonHidden(true)
         }
-        .navigationBarBackButtonHidden(true)
     }
 }
+    struct UIGameButton: ButtonStyle {
+        
+        let backgroundColor: Color
+        
+        func makeBody(configuration: Configuration) -> some View {
+            configuration.label
+                .padding()
+                .frame(width: 250, height: 45)
+                .background(backgroundColor)
+                .foregroundColor(.white)
+                .cornerRadius(10)
+                .scaleEffect(configuration.isPressed ? 1.2 : 1)
+                .animation(.easeOut(duration: 0.2), value: configuration.isPressed)
+                .textCase(.uppercase)
+                .fontWeight(.heavy)
+        }
+    }
 
-struct UIGameButton: ButtonStyle {
-    
-    let backgroundColor: Color
-    
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .padding()
-            .frame(width: 250, height: 45)
-            .background(backgroundColor)
-            .foregroundColor(.white)
-            .cornerRadius(10)
-            .scaleEffect(configuration.isPressed ? 1.2 : 1)
-            .animation(.easeOut(duration: 0.2), value: configuration.isPressed)
-            .textCase(.uppercase)
-            .fontWeight(.heavy)
-    }
-}
 
 #Preview {
     HomeView(viewModel: ProfileViewModel())
