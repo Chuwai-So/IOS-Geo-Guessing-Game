@@ -5,6 +5,7 @@ struct User : Decodable, Identifiable {
     var password: String
     var highest_score: Int
     var isAdmin: Bool
-    //var userChallenges: [Challenge] = []
+    var userChallenges: [Challenge] = []
+    var pfpUrl: String
 }
 
