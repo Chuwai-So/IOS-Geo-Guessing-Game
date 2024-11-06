@@ -13,5 +13,5 @@ struct pr3_geoguesserApp: App {
         WindowGroup {
             HomeView()
         }
-    }
+    }   
 }

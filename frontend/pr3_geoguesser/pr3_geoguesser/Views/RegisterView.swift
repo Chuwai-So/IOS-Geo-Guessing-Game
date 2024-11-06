@@ -7,6 +7,10 @@ struct RegisterView: View {
     @State private var confirmPassword: String = ""
     @State private var passwordsMatch: Bool = true
     
+    // To show a success or error message
+    @State private var registrationMessage: String = ""
+    @State private var showAlert: Bool = false
+    
     var body: some View {
         ZStack {
             // Background Gradient
@@ -69,6 +73,14 @@ struct RegisterView: View {
                     Button(action: {
                         //change behavior once DB is connected
                         print("Registering new account")
+                        
+                        //call the insert method here
+                        Task {
+                            print("before")
+                                await registerUser()
+                            print("after")
+                            }
+                        
                     }) {
                         Text("Register")
                     }
@@ -81,6 +93,32 @@ struct RegisterView: View {
             }
         }
     }
+    
+    // Async method to register the user
+        func registerUser() async {
+            
+            let newUser = User(
+                id: 0, // Server might generate this, so 0 is a placeholder
+                email: email,
+                userName: username,
+                password: password,
+                highest_score: 0,
+                isAdmin: false,
+                userChallenges: [],
+                pfpUrl: "" // Replace with actual profile URL if necessary
+            )
+            
+            do {
+                // Attempt to insert the user
+                let createdUser = try await UserService.insertUser(user: newUser, urlString: "https://prj3-2024-ios-09-td0g.onrender.com/")
+                registrationMessage = "User \(createdUser.userName) registered successfully!"
+            } catch {
+                registrationMessage = "Registration failed: \(error.localizedDescription)"
+            }
+            
+            showAlert = true
+        }
+
 }
 
 #Preview {
