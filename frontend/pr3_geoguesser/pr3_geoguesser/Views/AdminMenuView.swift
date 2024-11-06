@@ -1,6 +1,6 @@
 import SwiftUI
 
-// Sample model for an application,
+// Sample model for an application
 struct Application {
     let image: UIImage?
     let location: String
@@ -29,13 +29,11 @@ struct ItemView: View {
                     .foregroundColor(.gray)
                     .cornerRadius(10)
             }
-            
-            // Location Text
+
             Text(location)
                 .font(.headline)
                 .padding()
 
-            // Accept and Deny Buttons (still dummy)
             HStack {
                 Button(action: onAccept) {
                     Text("Accept")
@@ -63,7 +61,8 @@ struct ItemView: View {
 }
 
 struct AdminMenuView: View {
-    // Sample data with actual images ()
+    @ObservedObject var viewModel: ProfileViewModel
+
     var applications: [Application] = [
         Application(image: UIImage(named: "image1"), location: "New York"),
         Application(image: UIImage(named: "image2"), location: "San Francisco"),
@@ -71,36 +70,64 @@ struct AdminMenuView: View {
     ]
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: 20) {
-                if applications.isEmpty {
-                    Text("No applications at the moment")
-                        .font(.headline)
-                        .padding()
-                        .foregroundColor(.gray)
-                } else {
-                    ForEach(applications.indices, id: \.self) { index in
-                        ItemView(
-                            image: applications[index].image,
-                            location: applications[index].location,
-                            onAccept: {
-                                print("Accepted application for \(applications[index].location)")
-                            },
-                            onDeny: {
-                                print("Denied application for \(applications[index].location)")
+        NavigationView {
+            ZStack {
+                LinearGradient(
+                    gradient: Gradient(colors: [ColorsEnum.purpleColor, ColorsEnum.aquaColor]),
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+                .edgesIgnoringSafeArea(.all)
+                
+                ScrollView {
+                    VStack(spacing: 20) {
+                        // Button to Add Challenge
+                        NavigationLink(destination: AdminAddChallengeView().navigationBarBackButtonHidden(false)) {
+                            Text("Add Challenge")
+                                .font(.headline)
+                                .foregroundColor(.white)
+                        }
+                        .padding(.top)
+                        .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor))
+
+                        // Home Button with Back Button Hidden
+                        NavigationLink(destination: HomeView(viewModel: viewModel).navigationBarBackButtonHidden(true)) {
+                            Text("Home")
+                                .font(.headline)
+                                .foregroundColor(.white)
+                        }
+                        .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor))
+
+                        if applications.isEmpty {
+                            Text("No applications at the moment")
+                                .font(.headline)
+                                .padding()
+                                .foregroundColor(.gray)
+                        } else {
+                            ForEach(applications.indices, id: \.self) { index in
+                                ItemView(
+                                    image: applications[index].image,
+                                    location: applications[index].location,
+                                    onAccept: {
+                                        print("Accepted application for \(applications[index].location)")
+                                    },
+                                    onDeny: {
+                                        print("Denied application for \(applications[index].location)")
+                                    }
+                                )
                             }
-                        )
+                        }
                     }
+                    .padding()
                 }
             }
-            .padding()
+            .navigationBarBackButtonHidden(true) 
         }
-        .navigationTitle("Applications")
     }
 }
 
 struct ContentView_Previews: PreviewProvider {
     static var previews: some View {
-        AdminMenuView()
+        AdminMenuView(viewModel: ProfileViewModel())
     }
 }

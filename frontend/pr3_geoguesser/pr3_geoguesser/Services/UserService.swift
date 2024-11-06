@@ -10,7 +10,7 @@ class UserService {
     
     static func getUsers(urlString: String) async throws -> [User] {
         
-        guard let url = URL(string: "\(urlString)users") else {
+        guard let url = URL(string: "\(urlString)/users") else {
             throw RequestError.invalidURL
         }
         
