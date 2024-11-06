@@ -12,17 +12,25 @@ struct GameView: View {
     @State private var showMap: Bool = false
     @State private var showChallengeResult: Bool = false
     @State private var selectedLocation: CLLocationCoordinate2D?
-    @State private var hpScore: Int = 70
+    @State private var hpScore: Int = 100
+    @State private var challengeScore: Int = 0
     
-    let challangesArray =
-    [Challenge(id: 1, image_url: "", isApproved: true, latitude: "", longitude: "", userId: 1),
-     Challenge(id: 2, image_url: "", isApproved: true, latitude: "", longitude: "", userId: 2)]
+    let challengesArray =
+    [Challenge(id: 1, image_url: "dummy-image", isApproved: true, latitude: "51.37040224113833", longitude: "6.169028816556566", userId: 1),
+     Challenge(id: 2, image_url: "dummy-image2", isApproved: true, latitude: "51.36987698907992", longitude: "6.166137682491216", userId: 2)]
+    
+    @State private var currentChallenge: Challenge?
     
     var body: some View {
         NavigationView {
             ZStack {
                 if showChallenge {
-                    Image("dummy-image").resizable().scaledToFit()
+                    if let challenge = currentChallenge {
+                        Image(challenge.image_url)
+                            .resizable()
+                            .scaledToFit()
+                    }
+                    
                     VStack {
                         Spacer()
                         HStack {
@@ -51,33 +59,42 @@ struct GameView: View {
                             Color.black.opacity(0.7)
                                 .edgesIgnoringSafeArea(.all)
                             VStack {
-                                Text("RESULT: 20m")
-                                    .padding(.bottom, 1)
-                                    .font(.system(size: 40))
-                                    .foregroundColor(.white)
-                                    .textCase(.uppercase)
-                                    .bold()
                                 
-                                Text("LOCATION: \(selectedLocation?.latitude ?? 0), \(selectedLocation?.longitude ?? 0)")
-                                    .padding(.bottom, 20)
-                                    .font(.system(size: 15))
-                                    .foregroundColor(.white)
-                                    .textCase(.uppercase)
-                                
-                                Button(action: {
-                                    showChallengeResult = false
-                                    showMap = false
-                                    showChallenge = false
-                                    selectedLocation = nil
-                                }) {
-                                    Text("NEXT CHALLENGE")
-                                        .font(.system(size: 15))
-                                        .padding()
-                                        .background(ColorsEnum.orangeColor)
+                                if let challenge = currentChallenge {
+                                    let challengeLatitude = Double(challenge.latitude) ?? 0
+                                    let challengeLongitude = Double(challenge.longitude) ?? 0
+                                    
+                                    let resultCalc = haversine(lat1: selectedLocation?.latitude ?? 0, lon1: selectedLocation?.longitude ?? 0, lat2: challengeLatitude, lon2: challengeLongitude)
+                                    
+                                    Text("RESULT: \(String(format: "%.2f", resultCalc))km")
+                                        .padding(.bottom, 1)
+                                        .font(.system(size: 30))
                                         .foregroundColor(.white)
-                                        .cornerRadius(40)
-                                        .textCase(.uppercase)
                                         .bold()
+                                    
+                                    Button(action: {
+                                        if hpScore > 0 {
+                                            showChallengeResult = false
+                                            showMap = false
+                                            showChallenge = false
+                                            selectedLocation = nil
+                                            currentChallenge = challengesArray.randomElement()
+                                            challengeScore = challengeScore + 1
+                                            hpScore = hpScore - 10
+                                        } else {
+                                            //pop up: no more hp left!
+                                            print("FINAL SCORE: " + String(challengeScore))
+                                        }
+                                    }) {
+                                        Text("NEXT CHALLENGE")
+                                            .font(.system(size: 15))
+                                            .padding()
+                                            .background(ColorsEnum.orangeColor)
+                                            .foregroundColor(.white)
+                                            .cornerRadius(40)
+                                            .textCase(.uppercase)
+                                            .bold()
+                                    }
                                 }
                             }
                         }
@@ -157,7 +174,7 @@ struct GameView: View {
                                         endPoint: .bottom
                                     ))
                                     .padding(.leading, 5)
-                                    .frame(width: CGFloat(hpScore) / CGFloat(100) * 150, height: 20)
+                                    .frame(width: CGFloat(hpScore) / CGFloat(100) * 145, height: 20)
                             }
                             .padding(.leading, -1)
                         }
@@ -178,6 +195,9 @@ struct GameView: View {
                 .edgesIgnoringSafeArea(.all))
         }
         .navigationBarBackButtonHidden(true)
+        .onAppear {
+            currentChallenge = challengesArray.randomElement()
+        }
     }
     
     func startCountdown() {
@@ -189,6 +209,30 @@ struct GameView: View {
                 showChallenge = true
             }
         }
+    }
+    
+    func haversine(lat1: Double, lon1: Double, lat2: Double, lon2: Double) -> Double {
+        // Radius of the Earth in kilometers
+        let R = 6371.0
+        
+        // Convert latitude and longitude from degrees to radians
+        let lat1Rad = lat1 * .pi / 180
+        let lon1Rad = lon1 * .pi / 180
+        let lat2Rad = lat2 * .pi / 180
+        let lon2Rad = lon2 * .pi / 180
+        
+        // Differences in coordinates
+        let dLat = lat2Rad - lat1Rad
+        let dLon = lon2Rad - lon1Rad
+        
+        // Haversine formula
+        let a = sin(dLat / 2) * sin(dLat / 2) + cos(lat1Rad) * cos(lat2Rad) * sin(dLon / 2) * sin(dLon / 2)
+        let c = 2 * atan2(sqrt(a), sqrt(1 - a))
+        
+        // Distance in kilometers
+        let distance = R * c
+        
+        return distance
     }
 }
 
