@@ -4,11 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ed981dfe-ce4f-49d7-8533-0f1e2a59291b" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/../../frontend/pr3_geoguesser/pr3_geoguesser/Data/Challenge.swift" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../frontend/pr3_geoguesser/pr3_geoguesser.xcodeproj/project.pbxproj" beforeDir="false" afterPath="$PROJECT_DIR$/../../frontend/pr3_geoguesser/pr3_geoguesser.xcodeproj/project.pbxproj" afterDir="false" />
-    </list>
+    <list default="true" id="ed981dfe-ce4f-49d7-8533-0f1e2a59291b" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -42,7 +38,7 @@
   "keyToString": {
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "git-widget-placeholder": "dev",
-    "last_opened_file_path": "/Users/chuwai/School/Sem 3/PRJ3/prj3-2024-ios-09/backend/venloguesser",
+    "last_opened_file_path": "/Users/hooleeshet/GroupRepPrj3/prj3-2024-ios-09/backend/venloguesser",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -70,6 +66,7 @@
       <workItem from="1730364945055" duration="3214000" />
       <workItem from="1730368617552" duration="53000" />
       <workItem from="1730795964869" duration="2642000" />
+      <workItem from="1730804705270" duration="65000" />
     </task>
     <servers />
   </component>

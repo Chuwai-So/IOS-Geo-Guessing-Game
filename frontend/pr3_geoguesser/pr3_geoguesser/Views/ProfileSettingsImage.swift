@@ -20,5 +20,5 @@ struct ProfileSettingsImage: View {
 }
 
 #Preview {
-    ProfileSettingsImage(uiImage: nil) // Preview with placeholder
+    ProfileSettingsImage() // Preview with placeholder
 }

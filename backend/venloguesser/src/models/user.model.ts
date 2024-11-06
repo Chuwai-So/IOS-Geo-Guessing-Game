@@ -35,6 +35,12 @@ export class User extends Entity {
   highest_score?: number;
 
   @property({
+    type: 'string',
+    default: false,
+  })
+  profile_pic_url?: string;
+
+  @property({
     type: 'boolean',
     default: false,
   })

@@ -2,7 +2,7 @@ import Foundation
 
 class UserService {
     
-    let basicURL : String = "http://127.0.0.1:3000/"
+    let basicURL : String = "https://prj3-2024-ios-09-td0g.onrender.com"
     
     func getUsers() async throws -> [User] {
         return try await UserService.getUsers(urlString: basicURL)
@@ -10,7 +10,7 @@ class UserService {
     
     static func getUsers(urlString: String) async throws -> [User] {
         
-        guard let url = URL(string: "\(urlString)users") else {
+        guard let url = URL(string: "\(urlString)/users") else {
             throw RequestError.invalidURL
         }
         

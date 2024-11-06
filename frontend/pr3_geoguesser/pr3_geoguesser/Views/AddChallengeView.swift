@@ -85,6 +85,7 @@ struct AddChallengeView: View {
     @State private var showAlert = false // State variable for alert when camera access is denied
     @State private var location: CLLocation? // Store the captured location
     @State private var navigateToNextView = false // State variable to control navigation
+    @ObservedObject var viewModel: ProfileViewModel
 
     var body: some View {
         ZStack {
@@ -148,7 +149,7 @@ struct AddChallengeView: View {
                     }
                     .padding(.horizontal, 20)
                     .background(
-                        NavigationLink(destination: ChallengeRequestView(), isActive: $navigateToNextView) {
+                        NavigationLink(destination: ChallengeRequestView(viewModel: viewModel), isActive: $navigateToNextView) {
                             EmptyView() // Use an empty view to handle the navigation link
                         }
                     )
