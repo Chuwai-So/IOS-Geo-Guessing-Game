@@ -1,4 +1,4 @@
-struct Challenge {
+struct Challenge: Decodable {
     var id: Int
     var image_url: String
     var isApproved: Bool
