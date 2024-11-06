@@ -6,7 +6,7 @@ struct GameView: View {
         center: CLLocationCoordinate2D(latitude: 51.3704, longitude: 6.1724),
         span: MKCoordinateSpan(latitudeDelta: 0.05, longitudeDelta: 0.05)
     )
-    
+    @ObservedObject var viewModel: ProfileViewModel
     @State private var countdown: Int = 3
     @State private var showChallenge: Bool = false
     @State private var showMap: Bool = false
@@ -105,7 +105,8 @@ struct GameView: View {
                                 .contentShape(RoundedRectangle(cornerRadius: 40))
                                 
                             } else {
-                                NavigationLink(destination: HomeView()) {
+                                NavigationLink(destination: HomeView(viewModel: viewModel)) {
+
                                     Text("LEAVE")
                                         .font(.system(size: 20))
                                         .padding()
@@ -238,5 +239,5 @@ struct CustomMapView: UIViewRepresentable {
 }
 
 #Preview {
-    GameView()
+    GameView(viewModel: ProfileViewModel())
 }

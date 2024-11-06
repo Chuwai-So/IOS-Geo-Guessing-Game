@@ -3,6 +3,8 @@ import SwiftUI
 struct LeaderboardView: View {
     
     let items = ["Player 1", "Player 2", "Player 3", "Player 4", "Player 5"]
+    @ObservedObject var viewModel: ProfileViewModel
+
     
     var body: some View {
         NavigationView {
@@ -41,7 +43,7 @@ struct LeaderboardView: View {
                 .listStyle(PlainListStyle())
                 
                 
-                NavigationLink(destination: HomeView()) {
+                NavigationLink(destination: HomeView(viewModel: viewModel)) {
                     Text("Back To Menu")
                 }
                 .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor))
@@ -63,5 +65,5 @@ struct LeaderboardView: View {
 }
 
 #Preview {
-    LeaderboardView()
+    LeaderboardView(viewModel: ProfileViewModel())
 }
