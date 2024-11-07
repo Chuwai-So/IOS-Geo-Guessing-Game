@@ -1,20 +1,30 @@
 import UIKit
 import MapKit
 
+protocol VenloBorderMapViewDelegate: AnyObject {
+    func didSelectLocation(_ coordinate: CLLocationCoordinate2D)
+}
+
 class VenloBorderMapView: UIViewController, MKMapViewDelegate {
 
     var mapView: MKMapView!
     var cityPolygon: MKPolygon!
-
+    weak var delegate: VenloBorderMapViewDelegate?
+    
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-
+        
         // Initialize the map view and set its delegate
         mapView = MKMapView(frame: self.view.frame)
         self.view.addSubview(mapView)
         mapView.delegate = self
+        
+        // Set up the tap gesture recognizer
+        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(handleTap))
+        mapView.addGestureRecognizer(tapGesture)
 
-        // Array of coordinate tuples (longitude, latitude)
+        // Array of coordinate tuples defining the city boundary
         let coordinateTuples = [
             (6.107408570520164, 51.35583037476172),
             (6.113074406269419, 51.35112002899584),
@@ -164,16 +174,14 @@ class VenloBorderMapView: UIViewController, MKMapViewDelegate {
         // Convert tuples to CLLocationCoordinate2D objects
         var cityCoordinates = [CLLocationCoordinate2D]()
         for tuple in coordinateTuples {
-            let longitude = tuple.0
-            let latitude = tuple.1
-            let coordinate = CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
+            let coordinate = CLLocationCoordinate2D(latitude: tuple.1, longitude: tuple.0)
             cityCoordinates.append(coordinate)
         }
 
-        // Create the city polygon (hole)
+        // Create the city polygon
         cityPolygon = MKPolygon(coordinates: cityCoordinates, count: cityCoordinates.count)
-
-        // Define the outer polygon coordinates (covering the entire world)
+        
+        // Define outer polygon coordinates
         let outerCoordinates = [
             CLLocationCoordinate2D(latitude: 90.0, longitude: -180.0),
             CLLocationCoordinate2D(latitude: 90.0, longitude: 180.0),
@@ -182,36 +190,70 @@ class VenloBorderMapView: UIViewController, MKMapViewDelegate {
             CLLocationCoordinate2D(latitude: 90.0, longitude: -180.0)
         ]
 
-        // Create the outer polygon
+        // Create and add the outer polygon, including the city polygon as an interior polygon
         let outerPolygon = MKPolygon(coordinates: outerCoordinates, count: outerCoordinates.count, interiorPolygons: [cityPolygon])
-
-        // Add the overlays to the map
         mapView.addOverlay(outerPolygon)
         mapView.addOverlay(cityPolygon)
 
         // Adjust the map region to fit the city polygon
         mapView.setVisibleMapRect(cityPolygon.boundingMapRect, animated: true)
     }
-
     
+    @objc func handleTap(_ gestureRecognizer: UITapGestureRecognizer) {
+           let locationInView = gestureRecognizer.location(in: mapView)
+           let coordinate = mapView.convert(locationInView, toCoordinateFrom: mapView)
+           
+           // Remove any existing annotations
+           mapView.removeAnnotations(mapView.annotations)
+           
+           // Check if the coordinate is inside the city polygon
+           if isCoordinateInsideCity(coordinate, polygon: cityPolygon) {
+               // Add the annotation inside the polygon
+               let annotation = MKPointAnnotation()
+               annotation.coordinate = coordinate
+               mapView.addAnnotation(annotation)
+               
+               delegate?.didSelectLocation(coordinate)  // Notify delegate
+           } else {
+               // Show a warning and do not place the annotation
+               let alert = UIAlertController(title: "Warning", message: "The selected location is outside the city borders.", preferredStyle: .alert)
+               alert.addAction(UIAlertAction(title: "OK", style: .default, handler: nil))
+               self.present(alert, animated: true, completion: nil)
+           }
+       }
+    
+    private func isCoordinateInsideCity(_ coordinate: CLLocationCoordinate2D, polygon: MKPolygon) -> Bool {
+           let mapPoint = MKMapPoint(coordinate)
+           let polygonRenderer = MKPolygonRenderer(polygon: polygon)
+           let point = polygonRenderer.point(for: mapPoint)
+           return polygonRenderer.path.contains(point)
+       }
+    
+    func displayOutsideBoundaryWarning() {
+        let alert = UIAlertController(title: "Warning", message: "The selected location is outside the city boundaries.", preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "OK", style: .default))
+        present(alert, animated: true)
+    }
+
+    // MARK: - MKMapViewDelegate
 
     func mapView(_ mapView: MKMapView, rendererFor overlay: MKOverlay) -> MKOverlayRenderer {
-            if let polygonOverlay = overlay as? MKPolygon {
-                let renderer = MKPolygonRenderer(polygon: polygonOverlay)
-                if polygonOverlay == cityPolygon {
-                    // Render the inner city polygon (hole)
-                    renderer.fillColor = UIColor.clear
-                    renderer.strokeColor = UIColor.red
-                    renderer.lineWidth = 5
-                } else {
-                    // Render the outer polygon
-                    renderer.fillColor = UIColor.clear
-                    renderer.strokeColor = UIColor.clear
-                }
-                return renderer
+        if let polygonOverlay = overlay as? MKPolygon {
+            let renderer = MKPolygonRenderer(polygon: polygonOverlay)
+            if polygonOverlay == cityPolygon {
+                // Render the inner city polygon (boundary)
+                renderer.fillColor = UIColor.clear
+                renderer.strokeColor = UIColor.red
+                renderer.lineWidth = 3
+            } else {
+                // Render the outer polygon
+                renderer.fillColor = UIColor.clear
+                renderer.strokeColor = UIColor.clear
             }
-            return MKOverlayRenderer(overlay: overlay)
+            return renderer
         }
+        return MKOverlayRenderer(overlay: overlay)
+    }
 }
 
 #Preview{
