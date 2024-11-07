@@ -3,7 +3,7 @@ import UIKit
 
 class ChallengeServiceImpl : ChallengeServiceProtocol {
     
-    let basicURL : String = "https://prj3-2024-ios-09-td0g.onrender.com/"
+    let basicURL : String = "https://prj3-2024-ios-09-td0g.onrender.com"
     
     func getChallenges() async throws -> [Challenge] {
         return try await ChallengeServiceImpl.getChallenges(urlString: basicURL)
@@ -11,7 +11,7 @@ class ChallengeServiceImpl : ChallengeServiceProtocol {
     
     static func getChallenges(urlString: String) async throws -> [Challenge] {
         
-        guard let url = URL(string: "\(urlString)challenges") else {
+        guard let url = URL(string: "\(urlString)/challenges") else {
             throw RequestError.invalidURL
         }
         
@@ -31,7 +31,7 @@ class ChallengeServiceImpl : ChallengeServiceProtocol {
     }
     
     func insertChallenge(userId: Int, longtitude: Double, latitdue: Double, image: UIImage) async throws -> Challenge {
-        guard let url = URL(string: "\(basicURL)/challenges") else {
+        guard let url = URL(string: "\(basicURL)challenges") else {
             throw RequestError.invalidURL
         }
         let imageURL = try translateURL(image: image)
@@ -57,14 +57,19 @@ class ChallengeServiceImpl : ChallengeServiceProtocol {
     }
     
     func translateURL(image: UIImage) throws -> String {
-        guard let data = image.pngData() else {
+        // Compress the image to JPEG format with a quality factor (e.g., 0.5)
+        guard let data = image.jpegData(compressionQuality: 0.5) else {
             throw RequestError.imageError
         }
         
+        // Encode to base64
         let url = data.base64EncodedString()
-        
+        print("start")
+        print(url)
+        print("end")
         return url
     }
+
     
   
     

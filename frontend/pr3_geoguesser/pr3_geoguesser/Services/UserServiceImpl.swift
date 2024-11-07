@@ -46,7 +46,7 @@ class UserServiceImpl : UserServiceProtocol{
         guard 200..<300 ~= httpResponse.statusCode else {
             throw RequestError.httpError(statusCode: httpResponse.statusCode)
         }
-            
+        
             // Decode the response back to a User object (if the API responds with the created user)
             let createdUser = try JSONDecoder().decode(User.self, from: data)
             return createdUser

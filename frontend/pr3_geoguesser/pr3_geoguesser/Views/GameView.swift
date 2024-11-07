@@ -16,8 +16,8 @@ struct GameView: View {
     @State private var challengeScore: Int = 0
     
     let challengesArray =
-    [Challenge(id: 1, imageUrl: "dummy-image", isApproved: true, latitude: "51.37040224113833", longitude: "6.169028816556566", userId: 1),
-     Challenge(id: 2, imageUrl: "dummy-image2", isApproved: true, latitude: "51.36987698907992", longitude: "6.166137682491216", userId: 2)]
+    [Challenge(id: 1, imageUrl: "dummy-image", isApproved: true, latitude: 51.37040224113833, longitude: 6.169028816556566, userId: 1),
+     Challenge(id: 2, imageUrl: "dummy-image2", isApproved: true, latitude: 51.36987698907992, longitude: 6.166137682491216, userId: 2)]
     
     @State private var currentChallenge: Challenge?
     
