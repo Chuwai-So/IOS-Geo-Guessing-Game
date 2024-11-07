@@ -81,15 +81,6 @@ struct AdminMenuView: View {
                 
                 ScrollView {
                     VStack(spacing: 20) {
-                        // Button to Add Challenge
-                        NavigationLink(destination: AdminAddChallengeView().navigationBarBackButtonHidden(false)) {
-                            Text("Add Challenge")
-                                .font(.headline)
-                                .foregroundColor(.white)
-                        }
-                        .padding(.top)
-                        .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor))
-
                         // Home Button with Back Button Hidden
                         NavigationLink(destination: HomeView(viewModel: viewModel).navigationBarBackButtonHidden(true)) {
                             Text("Home")
