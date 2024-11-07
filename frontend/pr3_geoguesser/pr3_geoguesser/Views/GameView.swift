@@ -16,8 +16,8 @@ struct GameView: View {
     @State private var challengeScore: Int = 0
     
     let challengesArray =
-    [Challenge(id: 1, image_url: "dummy-image", isApproved: true, latitude: "51.37040224113833", longitude: "6.169028816556566", userId: 1),
-     Challenge(id: 2, image_url: "dummy-image2", isApproved: true, latitude: "51.36987698907992", longitude: "6.166137682491216", userId: 2)]
+    [Challenge(id: 1, imageUrl: "dummy-image", isApproved: true, latitude: "51.37040224113833", longitude: "6.169028816556566", userId: 1),
+     Challenge(id: 2, imageUrl: "dummy-image2", isApproved: true, latitude: "51.36987698907992", longitude: "6.166137682491216", userId: 2)]
     
     @State private var currentChallenge: Challenge?
     
@@ -26,7 +26,7 @@ struct GameView: View {
             ZStack {
                 if showChallenge {
                     if let challenge = currentChallenge {
-                        Image(challenge.image_url)
+                        Image(challenge.imageUrl)
                             .resizable()
                             .scaledToFit()
                     }
@@ -52,7 +52,7 @@ struct GameView: View {
                     }
                 } else if showMap {
                     ZStack {
-                        CustomMapView(region: $region, selectedLocation: $selectedLocation)
+                        VenloBorderMapViewWrapper(selectedLocation: $selectedLocation)
                             .edgesIgnoringSafeArea(.all)
                         
                         if showChallengeResult {
@@ -106,6 +106,8 @@ struct GameView: View {
                                 Button(action: {
                                     showChallengeResult = true
                                     countdown = 3
+                                    print("haha")
+                                    print(selectedLocation)
                                 }) {
                                     Text("Confirm location")
                                         .font(.system(size: 20))
@@ -280,6 +282,39 @@ struct CustomMapView: UIViewRepresentable {
             parent.selectedLocation = coordinate
         }
     }
+}
+
+struct VenloBorderMapViewWrapper: UIViewControllerRepresentable {
+    
+    @Binding var selectedLocation: CLLocationCoordinate2D?
+    typealias UIViewControllerType = VenloBorderMapView
+    
+    func makeUIViewController(context: Context) -> VenloBorderMapView {
+            let viewController = VenloBorderMapView()
+            viewController.delegate = context.coordinator  // Set the coordinator as the delegate
+            return viewController
+        }
+    func updateUIViewController(_ uiViewController: VenloBorderMapView, context: Context) {
+        // Use this to update the view controller if any properties need updating
+    }
+    
+    func makeCoordinator() -> Coordinator {
+            Coordinator(self)
+        }
+    
+    class Coordinator: NSObject, VenloBorderMapViewDelegate {
+            var parent: VenloBorderMapViewWrapper
+
+            init(_ parent: VenloBorderMapViewWrapper) {
+                self.parent = parent
+            }
+
+            func didSelectLocation(_ coordinate: CLLocationCoordinate2D) {
+                DispatchQueue.main.async {
+                    self.parent.selectedLocation = coordinate
+                }
+            }
+        }
 }
 
 #Preview {

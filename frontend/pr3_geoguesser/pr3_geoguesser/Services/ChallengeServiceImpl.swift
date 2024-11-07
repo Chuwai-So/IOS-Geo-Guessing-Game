@@ -1,0 +1,71 @@
+import Foundation
+import UIKit
+
+class ChallengeServiceImpl : ChallengeServiceProtocol {
+    
+    let basicURL : String = "https://prj3-2024-ios-09-td0g.onrender.com/"
+    
+    func getChallenges() async throws -> [Challenge] {
+        return try await ChallengeServiceImpl.getChallenges(urlString: basicURL)
+    }
+    
+    static func getChallenges(urlString: String) async throws -> [Challenge] {
+        
+        guard let url = URL(string: "\(urlString)challenges") else {
+            throw RequestError.invalidURL
+        }
+        
+        let (data, response) = try await URLSession.shared.data(from: url)
+        
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw RequestError.httpError(statusCode: -1) // Default to a value like -1 if casting fails
+        }
+
+        guard 200..<300 ~= httpResponse.statusCode else {
+            throw RequestError.httpError(statusCode: httpResponse.statusCode)
+        }
+        
+        let challenges = try JSONDecoder().decode([Challenge].self, from: data)
+        
+        return challenges
+    }
+    
+    func insertChallenge(userId: Int, longtitude: Double, latitdue: Double, image: UIImage) async throws -> Challenge {
+        guard let url = URL(string: "\(basicURL)/challenges") else {
+            throw RequestError.invalidURL
+        }
+        let imageURL = try translateURL(image: image)
+        //create challenge object
+        let newChallenge = Challenge(id: nil, imageUrl: imageURL, isApproved: false, latitude: latitdue, longitude: longtitude, userId: userId)
+        let jsonData = try JSONEncoder().encode(newChallenge)
+        var request = URLRequest(url:url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpBody = jsonData
+        let (data, response) = try await URLSession.shared.data(for: request)
+        
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw RequestError.httpError(statusCode: -1) // Default to a value like -1 if casting fails
+        }
+
+        guard 200..<300 ~= httpResponse.statusCode else {
+            throw RequestError.httpError(statusCode: httpResponse.statusCode)
+        }
+        
+        let createdChallenge = try JSONDecoder().decode(Challenge.self, from: data)
+        return createdChallenge;
+    }
+    
+    func translateURL(image: UIImage) throws -> String {
+        guard let data = image.pngData() else {
+            throw RequestError.imageError
+        }
+        
+        let url = data.base64EncodedString()
+        
+        return url
+    }
+    
+  
+    
+}

@@ -100,9 +100,11 @@ struct AdminMenuView: View {
                                     image: applications[index].image,
                                     location: applications[index].location,
                                     onAccept: {
+                                        // challenge should get saved in the database to be accessable in the game and the application should get deleted -> user should get a push notification that the application got accepted
                                         print("Accepted application for \(applications[index].location)")
                                     },
                                     onDeny: {
+                                        // challlenge should get deleted from the databes and the application gets deleted -> user should get a push notification that the application got denied
                                         print("Denied application for \(applications[index].location)")
                                     }
                                 )
