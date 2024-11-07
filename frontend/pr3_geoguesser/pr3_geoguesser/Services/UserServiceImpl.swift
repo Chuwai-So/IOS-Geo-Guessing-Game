@@ -60,4 +60,48 @@ class UserServiceImpl : UserServiceProtocol{
             return createdUser
         }
     
+    static func deleteUser(user: User, urlString: String) async throws -> Void{
+        guard let url = URL(string: "\(urlString)/users/\(user.id!)")else{
+            throw RequestError.invalidURL
+        }
+        
+        let jsonData = try JSONEncoder().encode(user)
+        var request = URLRequest(url: url)
+        request.httpMethod = "DELETE"
+        request.httpBody = jsonData
+        try await URLSession.shared.data(for: request)
+        
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw RequestError.httpError(statusCode: -1) // Default to a value like -1 if casting fails
+        }
+
+        guard 200..<300 ~= httpResponse.statusCode else {
+            throw RequestError.httpError(statusCode: httpResponse.statusCode)
+        }
+    }
+    
+    static func updateUser(user: User, urlString: String) async throws -> User{
+        guard let url = URL(string: "\(urlString)/users/\(user.id!)") else{
+            throw RequestError.invalidURL
+        }
+        
+        let jsonData = try JSONEncoder().encode(user)
+        var request = URLRequest(url: url)
+        request.httpMethod = "PUT"
+        request.httpBody = jsonData
+        try await URLSession.shared.data(for: request)
+        
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw RequestError.httpError(statusCode: -1) // Default to a value like -1 if casting fails
+        }
+
+        guard 200..<300 ~= httpResponse.statusCode else {
+            throw RequestError.httpError(statusCode: httpResponse.statusCode)
+        }
+        
+        let createdUser = try JSONDecoder().decode(User.self, from: data)
+        return createdUser
+    }
+    
+    
 }
