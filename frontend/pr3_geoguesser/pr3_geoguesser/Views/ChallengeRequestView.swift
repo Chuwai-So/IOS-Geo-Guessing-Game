@@ -26,12 +26,13 @@ struct ChallengeRequestView: View {
                 
                 VStack {
                     Text("Challenge request was send. You will recieve a message, when your challenge gets accepted or denied.")
-                    .font(.headline)
+                        .font(.headline)
                         .padding(.top, 10.0)
                         .padding(.bottom, 100.0)
                         .padding(.leading, 20.0)
                         .padding(.trailing, 20.0)
                         .foregroundColor(.white)
+                        
                     
                     
                     NavigationLink(destination: HomeView(viewModel: viewModel)) {
