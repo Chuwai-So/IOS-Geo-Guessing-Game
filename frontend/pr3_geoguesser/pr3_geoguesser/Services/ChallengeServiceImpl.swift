@@ -1,4 +1,5 @@
 import Foundation
+import UIKit
 
 class ChallengeServiceImpl : ChallengeServiceProtocol {
     
@@ -29,12 +30,15 @@ class ChallengeServiceImpl : ChallengeServiceProtocol {
         return challenges
     }
     
-    func insertChallenge(challenge: Challenge) async throws -> Challenge {
-        return try await ChallengeServiceImpl.insertChallenge(urlString: basicURL, challenge: challenge)
-    }
-    
-    static func insertChallenge(urlString: String,  challenge: Challenge) async throws -> Challenge {
+    func insertChallenge(userId: Int, longtitude: Double, latitdue: Double, image: UIImage) async throws -> Challenge {
+        guard let url = URL(string: "\(basicURL)challenges") else {
+            throw RequestError.invalidURL
+        }
+        let (data, response) = try await URLSession.shared.data(from: url)
+        let challenge = try JSONDecoder().decode(Challenge.self, from: data)
         return challenge
     }
+    
+  
     
 }

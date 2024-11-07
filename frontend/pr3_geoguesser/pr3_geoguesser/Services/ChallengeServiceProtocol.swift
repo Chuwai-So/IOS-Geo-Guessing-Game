@@ -6,8 +6,9 @@
 //
 
 import Foundation
+import UIKit
 
 protocol ChallengeServiceProtocol {
     func getChallenges() async throws -> [Challenge]
-    func insertChallenge (challenge:Challenge) async throws -> Challenge
+    func insertChallenge (userId: Int, longtitude: Double, latitdue: Double, image: UIImage) async throws -> Challenge
 }
