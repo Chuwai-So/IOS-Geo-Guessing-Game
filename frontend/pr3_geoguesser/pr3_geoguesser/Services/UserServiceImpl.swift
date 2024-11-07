@@ -30,11 +30,7 @@ class UserServiceImpl : UserServiceProtocol{
     }
     
     func insertUser(user: User) async throws -> User {
-        return try await UserServiceImpl.insertUser(user: user, urlString: basicURL)
-    }
-    
-    static func insertUser(user: User, urlString: String) async throws -> User {
-            guard let url = URL(string: "\(urlString)/users") else {
+        guard let url = URL(string: "\(basicURL)/users") else {
                 throw RequestError.invalidURL
             }
             // Prepare JSON data
