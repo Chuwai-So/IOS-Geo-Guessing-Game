@@ -1,11 +1,11 @@
 import Foundation
 
-class ChallengeService {
+class ChallengeServiceImpl : ChallengeServiceProtocol {
     
     let basicURL : String = "https://prj3-2024-ios-09-td0g.onrender.com/"
     
     func getChallenges() async throws -> [Challenge] {
-        return try await ChallengeService.getChallenges(urlString: basicURL)
+        return try await ChallengeServiceImpl.getChallenges(urlString: basicURL)
     }
     
     static func getChallenges(urlString: String) async throws -> [Challenge] {
@@ -27,6 +27,14 @@ class ChallengeService {
         let challenges = try JSONDecoder().decode([Challenge].self, from: data)
         
         return challenges
+    }
+    
+    func insertChallenge(challenge: Challenge) async throws -> Challenge {
+        return try await ChallengeServiceImpl.insertChallenge(urlString: basicURL, challenge: challenge)
+    }
+    
+    static func insertChallenge(urlString: String,  challenge: Challenge) async throws -> Challenge {
+        return challenge
     }
     
 }

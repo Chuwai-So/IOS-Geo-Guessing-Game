@@ -10,5 +10,8 @@ class Factory {
     static func createUserService() -> UserServiceProtocol {
         return UserServiceImpl()
     }
+    static func createChallengeService() -> ChallengeServiceProtocol {
+        return ChallengeServiceImpl()
+    }
 }
 
