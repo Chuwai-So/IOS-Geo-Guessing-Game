@@ -1,9 +1,17 @@
 struct Challenge: Codable {
     var id: Int
-    var image_url: String
+    var imageUrl: String
     var isApproved: Bool
     var latitude: String
     var longitude: String
     var userId: Int
     
+    enum CodingKeys: String, CodingKey {
+        case id
+        case imageUrl = "image_url"
+        case isApproved = "is_approved"
+        case latitude
+        case longitude
+        case userId
+       }
 }
