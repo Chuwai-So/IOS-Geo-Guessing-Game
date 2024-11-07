@@ -23,12 +23,6 @@ export class Challenge extends Entity {
   is_approved?: boolean;
 
   @property({
-    type: 'string',
-    required: true,
-  })
-  location: string;
-
-  @property({
     type: 'number',
     required: true,
   })

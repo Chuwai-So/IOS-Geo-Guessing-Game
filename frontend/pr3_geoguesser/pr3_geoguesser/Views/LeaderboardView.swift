@@ -49,7 +49,6 @@ struct LeaderboardView: View {
                 .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor))
                 .padding(.bottom, 20)
                 
-                
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(LinearGradient(
