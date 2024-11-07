@@ -1,5 +1,5 @@
 struct Challenge: Codable {
-    var id: Int
+    var id: Int?
     var imageUrl: String
     var isApproved: Bool
     var latitude: Double
