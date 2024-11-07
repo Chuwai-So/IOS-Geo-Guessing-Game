@@ -5,12 +5,8 @@ class UserServiceImpl : UserServiceProtocol{
     let basicURL : String = "https://prj3-2024-ios-09-td0g.onrender.com"
     
     func getUsers() async throws -> [User] {
-        return try await UserServiceImpl.getUsers(urlString: basicURL)
-    }
-    
-    static func getUsers(urlString: String) async throws -> [User] {
         
-        guard let url = URL(string: "\(urlString)/users") else {
+        guard let url = URL(string: "\(basicURL)/users") else {
             throw RequestError.invalidURL
         }
         
