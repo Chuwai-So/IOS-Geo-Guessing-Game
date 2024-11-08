@@ -52,6 +52,7 @@ class UserServiceImpl : UserServiceProtocol{
             return createdUser
         }
     
+    /*
     static func deleteUser(user: User, urlString: String) async throws -> Void{
         guard let url = URL(string: "\(urlString)/users/\(user.id!)")else{
             throw RequestError.invalidURL
@@ -94,6 +95,7 @@ class UserServiceImpl : UserServiceProtocol{
         let createdUser = try JSONDecoder().decode(User.self, from: data)
         return createdUser
     }
+     */
     
     
 }

@@ -31,7 +31,7 @@ class ChallengeServiceImpl : ChallengeServiceProtocol {
     }
     
     func insertChallenge(userId: Int, longtitude: Double, latitdue: Double, image: UIImage) async throws -> Challenge {
-        guard let url = URL(string: "\(basicURL)challenges") else {
+        guard let url = URL(string: "\(basicURL)/challenges") else {
             throw RequestError.invalidURL
         }
         let imageURL = try translateURL(image: image)
