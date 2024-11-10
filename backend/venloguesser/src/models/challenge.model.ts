@@ -25,12 +25,18 @@ export class Challenge extends Entity {
   @property({
     type: 'number',
     required: true,
+    postgresql: {
+      dataType: 'double precision',
+    },
   })
   longitude: number;
 
   @property({
     type: 'number',
     required: true,
+    postgresql: {
+      dataType: 'double precision',
+    },
   })
  latitude: number;
 

@@ -16,7 +16,10 @@ class ChallengeServiceTests: XCTestCase {
         let longitude = 39.0585
         let latitude = 125.7858
         
-        guard let image = UIImage(contentsOfFile: "/Users/hooleeshet/GroupRepPrj3/prj3-2024-ios-09/frontend/pr3_geoguesser/pr3_geoguesser/TestImages/testImage.HEIC") else {
+        let bundle = Bundle(for: type(of: self))
+        
+        guard let imageURL = bundle.url(forResource: "testImage", withExtension: "HEIC"),
+              let image = UIImage(contentsOfFile: imageURL.path) else {
             XCTFail("Image not found in assets")
             return
         }
