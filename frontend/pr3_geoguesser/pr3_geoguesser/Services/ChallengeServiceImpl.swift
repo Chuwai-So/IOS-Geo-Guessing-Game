@@ -62,7 +62,7 @@ class ChallengeServiceImpl : ChallengeServiceProtocol {
     
     func translateURL(image: UIImage) throws -> String {
         // Compress the image to JPEG format with a quality factor (e.g., 0.5)
-        guard let data = image.jpegData(compressionQuality: 0.5) else {
+        guard let data = image.jpegData(compressionQuality: 0.2) else {
             throw RequestError.imageError
         }
         

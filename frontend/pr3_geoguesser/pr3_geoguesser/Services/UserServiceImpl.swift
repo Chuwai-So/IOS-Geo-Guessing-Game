@@ -83,7 +83,8 @@ class UserServiceImpl : UserServiceProtocol{
             
             let jsonData = try JSONEncoder().encode(user)
             var request = URLRequest(url: url)
-            request.httpMethod = "PUT"
+            request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            request.httpMethod = "PATCH"
             request.httpBody = jsonData
             let (data, response) = try await URLSession.shared.data(for: request)
             
@@ -99,6 +100,7 @@ class UserServiceImpl : UserServiceProtocol{
             return createdUser
         }
         
+
         
         
     }

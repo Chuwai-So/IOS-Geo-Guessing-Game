@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		96CC2D392CE2514F00163AEB /* ChallengeListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96CC2D382CE2514F00163AEB /* ChallengeListView.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		82F011672CD0F6C900726353 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -27,6 +31,7 @@
 		82F011552CD0F6C800726353 /* pr3_geoguesser.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = pr3_geoguesser.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		82F011662CD0F6C900726353 /* pr3_geoguesserTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = pr3_geoguesserTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		82F011702CD0F6C900726353 /* pr3_geoguesserUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = pr3_geoguesserUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		96CC2D382CE2514F00163AEB /* ChallengeListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChallengeListView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -75,6 +80,7 @@
 		82F0114C2CD0F6C800726353 = {
 			isa = PBXGroup;
 			children = (
+				96CC2D382CE2514F00163AEB /* ChallengeListView.swift */,
 				82F011572CD0F6C800726353 /* pr3_geoguesser */,
 				82F011692CD0F6C900726353 /* pr3_geoguesserTests */,
 				82F011732CD0F6C900726353 /* pr3_geoguesserUITests */,
@@ -236,6 +242,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				96CC2D392CE2514F00163AEB /* ChallengeListView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
