@@ -3,6 +3,7 @@ enum RequestError : Error {
     case missingData
     case httpError(statusCode: Int)
     case imageError
+    case uploadFromOutsideVenlo
     
     var errorDescription: String? {
         switch self {
@@ -14,6 +15,8 @@ enum RequestError : Error {
             return "HTTP error \(statusCode)"
         case .imageError:
             return "image cant be translated"
+        case .uploadFromOutsideVenlo:
+            return "images cant be uploaded from outside Venlo"
         }
     }
 }

@@ -1,5 +1,6 @@
 import Foundation
 import UIKit
+import MapKit
 
 class ChallengeServiceImpl : ChallengeServiceProtocol {
     
@@ -25,14 +26,21 @@ class ChallengeServiceImpl : ChallengeServiceProtocol {
         
         return challenges
     }
-    
-    func insertChallenge(userId: Int, longtitude: Double, latitdue: Double, image: UIImage) async throws -> Challenge {
+    //todo: Check if the longtitude and latitude is inside venlo. if not -> throw an error
+    func insertChallenge(userId: Int, longitude: Double, latitude: Double, image: UIImage, polygon: MKPolygon) async throws -> Challenge {
+        //if location is outside of venlo throw new error
+        let coordinate = CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
+        if(isCoordinateInsideCity(coordinate: coordinate, polygon: polygon)){
+            throw RequestError.uploadFromOutsideVenlo
+        }
+        
+        
         guard let url = URL(string: "\(basicURL)/challenges") else {
             throw RequestError.invalidURL
         }
         let imageURL = try translateURL(image: image)
         //create challenge object
-        let newChallenge = Challenge(id: nil, imageUrl: imageURL, isApproved: false, latitude: latitdue, longitude: longtitude, userId: userId)
+        let newChallenge = Challenge(id: nil, imageUrl: imageURL, isApproved: false, latitude: latitude, longitude: longitude, userId: userId)
         let jsonData = try JSONEncoder().encode(newChallenge)
         var request = URLRequest(url:url)
         request.httpMethod = "POST"
@@ -65,6 +73,12 @@ class ChallengeServiceImpl : ChallengeServiceProtocol {
         print("end")
         return url
     }
+    private func isCoordinateInsideCity(coordinate: CLLocationCoordinate2D, polygon: MKPolygon) -> Bool {
+           let mapPoint = MKMapPoint(coordinate)
+           let polygonRenderer = MKPolygonRenderer(polygon: polygon)
+           let point = polygonRenderer.point(for: mapPoint)
+           return polygonRenderer.path.contains(point)
+       }
     
     func deleteChallenge(idToDelete: Int) async throws{
         let deleteUrl = "\(basicURL)/challenges/\(idToDelete)";

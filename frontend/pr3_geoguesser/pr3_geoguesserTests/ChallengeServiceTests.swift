@@ -21,6 +21,7 @@ class ChallengeServiceTests: XCTestCase {
         }
     }
     
+    
     func testInsertChallenge() async throws {
         let service = Factory.createChallengeService()
         let userId = 1
