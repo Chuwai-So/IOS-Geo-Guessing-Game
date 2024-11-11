@@ -30,5 +30,37 @@ class ChallengeServiceTests: XCTestCase {
         // Assert that the challenge was created successfully
         XCTAssertNotNil(challenge)
     }
+    
+    func testDeleteChallenge() async throws {
+        //thats the part for inserting a challenge
+        let service = Factory.createChallengeService()
+        let userId = 1
+        let longitude = 39.0585
+        let latitude = 125.7858
+        
+        let bundle = Bundle(for: type(of: self))
+        
+        guard let imageURL = bundle.url(forResource: "testImage", withExtension: "HEIC"),
+              let image = UIImage(contentsOfFile: imageURL.path) else {
+            XCTFail("Image not found in assets")
+            return
+        }
+        
+        // Await the async call to insertChallenge
+        let challenge = try await service.insertChallenge(userId: userId, longtitude: longitude, latitdue: latitude, image: image)
+        
+        guard let id = challenge.id else {
+            XCTFail("Challenge not inserted")
+            return
+        }
+        
+        //now we delete the just inserted challenge
+        try await service.deleteChallenge(idToDelete: id)
+        
+        let challenges = try await service.getChallenges()
+        
+        XCTAssertTrue(challenge != challenges.last)
+    }
+        
 
 }

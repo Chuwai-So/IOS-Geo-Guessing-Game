@@ -15,6 +15,5 @@ enum RequestError : Error {
         case .imageError:
             return "image cant be translated"
         }
-    
     }
 }

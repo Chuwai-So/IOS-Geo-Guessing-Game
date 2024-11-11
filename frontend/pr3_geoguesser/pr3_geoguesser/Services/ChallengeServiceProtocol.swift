@@ -11,4 +11,5 @@ import UIKit
 protocol ChallengeServiceProtocol {
     func getChallenges() async throws -> [Challenge]
     func insertChallenge (userId: Int, longtitude: Double, latitdue: Double, image: UIImage) async throws -> Challenge
+    func deleteChallenge(idToDelete: Int) async throws
 }

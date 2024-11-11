@@ -1,4 +1,4 @@
-struct Challenge: Codable {
+struct Challenge: Codable, Equatable {
     var id: Int?
     var imageUrl: String
     var isApproved: Bool

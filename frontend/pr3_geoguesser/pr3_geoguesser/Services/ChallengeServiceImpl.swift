@@ -6,12 +6,8 @@ class ChallengeServiceImpl : ChallengeServiceProtocol {
     let basicURL : String = "https://prj3-2024-ios-09-td0g.onrender.com"
     
     func getChallenges() async throws -> [Challenge] {
-        return try await ChallengeServiceImpl.getChallenges(urlString: basicURL)
-    }
-    
-    static func getChallenges(urlString: String) async throws -> [Challenge] {
         
-        guard let url = URL(string: "\(urlString)/challenges") else {
+        guard let url = URL(string: "\(basicURL)/challenges") else {
             throw RequestError.invalidURL
         }
         
@@ -68,6 +64,32 @@ class ChallengeServiceImpl : ChallengeServiceProtocol {
         print(url)
         print("end")
         return url
+    }
+    
+    func deleteChallenge(idToDelete: Int) async throws{
+        let deleteUrl = "\(basicURL)/challenges/\(idToDelete)";
+        
+        //make sure its a valid url
+        guard let url = URL(string: deleteUrl) else {
+            throw RequestError.invalidURL
+        }
+        
+        //Define the request
+        var request = URLRequest(url: url)
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpMethod = "DELETE"
+        
+        //do it
+        let (data, response) = try await URLSession.shared.data(for: request)
+        
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw RequestError.httpError(statusCode: -1) // Default to a value like -1 if casting fails
+        }
+
+        guard 200..<300 ~= httpResponse.statusCode else {
+            throw RequestError.httpError(statusCode: httpResponse.statusCode)
+        }
+        
     }
 
     
