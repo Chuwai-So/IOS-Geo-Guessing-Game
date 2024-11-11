@@ -10,6 +10,17 @@ import UIKit
 
 class ChallengeServiceTests: XCTestCase {
     
+    func testGetChallenge() async throws {
+        let service = Factory.createChallengeService()
+        do {
+            let challenges = try await service.getChallenges()
+            XCTAssertFalse(challenges.isEmpty, "Challenges cannot be empty")
+            }
+        catch {
+            XCTFail("Something went wrong with getChallenges()")
+        }
+    }
+    
     func testInsertChallenge() async throws {
         let service = Factory.createChallengeService()
         let userId = 1

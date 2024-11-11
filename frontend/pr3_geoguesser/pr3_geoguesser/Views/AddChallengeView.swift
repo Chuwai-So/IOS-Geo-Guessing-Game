@@ -80,7 +80,7 @@ class LocationManager: NSObject, CLLocationManagerDelegate {
 struct AddChallengeView: View {
     @State private var image = UIImage()
     @State private var showSheetCamera = false
-    @State private var buttonText: String = "Take Photo with Camera"
+    @State private var buttonText: String = "Take Photo"
     @State private var showSaveButton: Bool = false // State variable to control the save button visibility
     @State private var showAlert = false // State variable for alert when camera access is denied
     @State private var location: CLLocation? // Store the captured location
@@ -118,13 +118,8 @@ struct AddChallengeView: View {
                     }
                 }) {
                     Text(buttonText)
-                        .font(.headline)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 50)
-                        .background(ColorsEnum.orangeColor)
-                        .cornerRadius(16)
-                        .foregroundColor(.white)
                 }
+                .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor))
                 .padding(.horizontal, 20)
                 
                 // Show the Save Photo button only if an image has been taken
@@ -140,20 +135,23 @@ struct AddChallengeView: View {
                         navigateToNextView = true
                     }) {
                         Text("Save Photo")
-                            .font(.headline)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 50)
-                            .background(ColorsEnum.orangeColor)
-                            .cornerRadius(16)
-                            .foregroundColor(.white)
                     }
+                    .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor))
                     .padding(.horizontal, 20)
                     .background(
                         NavigationLink(destination: ChallengeRequestView(viewModel: viewModel), isActive: $navigateToNextView) {
                             EmptyView() // Use an empty view to handle the navigation link
-                        }
+                        }  .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor))
                     )
                 }
+                // Home Button with Back Button Hidden
+                NavigationLink(destination: HomeView(viewModel: viewModel).navigationBarBackButtonHidden(true)) {
+                    Text("Home")
+                        .font(.headline)
+                        .foregroundColor(.white)
+                }
+                .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor))
+
             }
             .padding(.horizontal, 20)
         }
@@ -172,7 +170,8 @@ struct AddChallengeView: View {
                     }
                   },
                   secondaryButton: .cancel())
-        }
+            
+        } .navigationBarBackButtonHidden(true)
     }
 }
 
