@@ -125,14 +125,26 @@ struct AddChallengeView: View {
                 // Show the Save Photo button only if an image has been taken
                 if !image.isEmpty { // Check if the image is not empty
                     Button(action: {
+                        Task{
                         // Print location when saving photo
                         if let location = location {
-                            print("Saved with location: \(location.coordinate.latitude), \(location.coordinate.longitude)")
+                            let lon: Double = location.coordinate.longitude;
+                            let lat: Double = location.coordinate.latitude;
+                        
+                            
+                            do{
+                                let _ = try await Factory.createChallengeService().insertChallenge(userId: 1, longtitude: lon, latitdue: lat, image: image);
+                                print("Photo saved successfully.")
+                                navigateToNextView = true
+                                
+                            } catch {
+                                print("Error saving photo: \(error)")
+                            }
+                            
                         } else {
                             print("No location available to save with the photo.")
                         }
-                        // Set the state variable to trigger navigation
-                        navigateToNextView = true
+                    }
                     }) {
                         Text("Save Photo")
                     }
