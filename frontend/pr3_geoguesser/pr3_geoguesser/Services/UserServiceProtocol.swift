@@ -10,4 +10,6 @@ import Foundation
 protocol UserServiceProtocol {
     func getUsers() async throws -> [User]
     func insertUser(user: User) async throws -> User
+    func deleteUser(user: User) async throws -> User
+    func updateUser(user: User) async throws -> User
 }
