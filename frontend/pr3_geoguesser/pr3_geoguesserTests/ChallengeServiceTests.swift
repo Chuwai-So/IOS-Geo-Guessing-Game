@@ -29,7 +29,7 @@ class ChallengeServiceTests: XCTestCase {
         
         let bundle = Bundle(for: type(of: self))
         
-        guard let imageURL = bundle.url(forResource: "testImage", withExtension: "HEIC"),
+        guard let imageURL = bundle.url(forResource: "test2", withExtension: "HEIC"),
               let image = UIImage(contentsOfFile: imageURL.path) else {
             XCTFail("Image not found in assets")
             return
