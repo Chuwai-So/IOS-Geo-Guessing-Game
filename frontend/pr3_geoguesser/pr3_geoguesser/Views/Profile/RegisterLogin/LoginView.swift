@@ -1,11 +1,8 @@
 import SwiftUI
-import AuthenticationServices
 
 struct LoginView: View {
     @State private var email: String = ""
     @State private var password: String = ""
-    @State private var appleUserID: String?
-    @State private var appleUserName: String?
     @State private var loginStatus: String = ""
     
     var body: some View {

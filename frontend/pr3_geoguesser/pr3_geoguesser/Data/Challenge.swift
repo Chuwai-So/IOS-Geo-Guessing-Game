@@ -14,4 +14,5 @@ struct Challenge: Codable, Equatable {
         case longitude
         case userId
        }
+    
 }

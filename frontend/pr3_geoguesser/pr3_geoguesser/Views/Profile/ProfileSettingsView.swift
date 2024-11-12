@@ -1,111 +1,12 @@
-/*import SwiftUI
-
-struct ProfileSettingsView: View {
-    
-    var body: some View {
-        NavigationView {
-            ZStack {
-                LinearGradient(
-                    gradient: Gradient(colors: [ColorsEnum.purpleColor, ColorsEnum.aquaColor]),
-                    startPoint: .top,
-                    endPoint: .bottom
-                )
-                .edgesIgnoringSafeArea(.all)
-                
-                VStack(spacing: 20) {
-                    Spacer().frame(height: 80)
-                    
-                    // Profile Picture
-                    VStack {
-                        ProfileSettingsImage(image: Image("emoemoji"))
-                            .frame(width: 400)
-                            .clipShape(Circle())
-                            .scaleEffect(4)
-                            .shadow(radius: 15)
-                        
-                        Spacer().frame(height: 130)
-                        
-                        Button(action: {
-                            // Add action to change profile picture
-                        }) {
-                            Text("Change")
-                        }
-                        .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor))
-                    }
-                    .frame(height: 280)
-                    
-                    Spacer().frame(height: 50)
-                    
-                    VStack {
-                        // High Score
-                        HStack {
-                            Text("High Score:")
-                                .font(.headline)
-                                .fontWeight(.heavy)
-                                .foregroundColor(.white)
-                            Spacer()
-                            Text("12345") // Replace with dynamic value
-                                .foregroundColor(.white)
-                        }
-                        .frame(height: 80)
-                        .padding(.horizontal, 40)
-                        
-                        // Username
-                        HStack {
-                            Text("BigPapa") // replace with dynamic value
-                                .font(.headline)
-                                .fontWeight(.heavy)
-                                .foregroundColor(.white)
-                            Spacer()
-                            Button(action: {
-                                // Add action to change username
-                                
-                                print("username changed")
-                            }) {
-                                Text("Change")
-                            }
-                            .buttonStyle(UISettingsButton(backgroundColor: ColorsEnum.coolWhiteColor))
-                            .frame(width: 80)
-                        }
-                        .padding(.horizontal, 40)
-                    }
-                    .frame(width: 350)
-                    
-                    Spacer()
-                    
-                    // Buttons at the bottom
-                    VStack(spacing: 15) {
-                        
-                        
-                        Button(action: {
-                            print("password changed")
-                        }) {
-                            Text("Change Password")
-                        }
-                        .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.redColor)).opacity(0.9)
-                        
-                        NavigationLink(destination: HomeView()) {
-                            Text("Back Home")
-                        }
-                        .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.coolWhiteColor))//.border(.black)
-                    }
-                    .padding(.bottom, 30)
-                }
-            }
-        }
-        .navigationBarBackButtonHidden(true)
-    }
-}*/
-
 import SwiftUI
 import PhotosUI
 
 struct ProfileSettingsView: View {
     
     @ObservedObject var viewModel: ProfileViewModel
-  //  @State private var profileImage: UIImage? = UIImage(named: "emoemoji")
     @State private var showImagePicker: Bool = false
     @State private var sourceType: UIImagePickerController.SourceType = .photoLibrary
+    @State private var showActionSheet: Bool = false
     
     var body: some View {
         NavigationView {
@@ -127,7 +28,7 @@ struct ProfileSettingsView: View {
                         Spacer().frame(height: 130)
                         
                         Button(action: {
-                            showActionSheet()
+                            showActionSheet = true
                         }) {
                             Text("Change")
                         }
@@ -182,7 +83,6 @@ struct ProfileSettingsView: View {
                         .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.redColor)).opacity(0.9)
                         
                         NavigationLink(destination: HomeView(viewModel: viewModel)) {
-
                             Text("Back Home")
                         }
                         .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.coolWhiteColor))
@@ -193,28 +93,24 @@ struct ProfileSettingsView: View {
             .sheet(isPresented: $showImagePicker) {
                 ProfileImagePicker(sourceType: sourceType, selectedImage: $viewModel.profileImage)
             }
+            .actionSheet(isPresented: $showActionSheet) {
+                ActionSheet(
+                    title: Text("Change Profile Picture"),
+                    buttons: [
+                        .default(Text("Take Picture")) {
+                            sourceType = .camera
+                            showImagePicker = true
+                        },
+                        .default(Text("Choose from Library")) {
+                            sourceType = .photoLibrary
+                            showImagePicker = true
+                        },
+                        .cancel()
+                    ]
+                )
+            }
         }
         .navigationBarBackButtonHidden(true)
-    }
-    
-    private func showActionSheet() {
-        let alertController = UIAlertController(title: "Change Profile Picture", message: nil, preferredStyle: .actionSheet)
-        
-        let cameraAction = UIAlertAction(title: "Take Picture", style: .default) { _ in
-            self.sourceType = .camera
-            self.showImagePicker = true
-        }
-        let libraryAction = UIAlertAction(title: "Choose from Library", style: .default) { _ in
-            self.sourceType = .photoLibrary
-            self.showImagePicker = true
-        }
-        let cancelAction = UIAlertAction(title: "Cancel", style: .cancel, handler: nil)
-        
-        alertController.addAction(cameraAction)
-        alertController.addAction(libraryAction)
-        alertController.addAction(cancelAction)
-        
-        UIApplication.shared.windows.first?.rootViewController?.present(alertController, animated: true, completion: nil)
     }
 }
 

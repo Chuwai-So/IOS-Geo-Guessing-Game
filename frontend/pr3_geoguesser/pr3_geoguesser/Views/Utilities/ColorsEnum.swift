@@ -8,4 +8,5 @@ struct ColorsEnum {
     static let redColor = Color(red: 255 / 255, green: 107 / 255, blue: 89 / 255)
     static let darkRedColor = Color(red: 130 / 255, green: 10 / 255, blue: 1 / 255)
     static let coolWhiteColor = Color(.white).opacity(0.2)
+    static let greenColor = Color(red: 12/255, green: 204/255, blue: 38/255)
 }
