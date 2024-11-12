@@ -76,4 +76,27 @@ class ServiceTest: XCTestCase {
 //            XCTFail("Somthin wrong with deleteUser")
 //        }
 //    }
+    func testUpdateUser() async throws {
+            let userService = Factory.createUserService()
+            let newUser = User(
+                id: 2,
+                email: "userEmail",
+                userName: "LouisIsG",
+                password: "password",
+                highestScore: 0,
+                isAdmin: false,
+                userChallenges: [],
+                pfpUrl: ""
+            )
+            do {
+                var user = try await userService.insertUser(user: newUser)
+                user.email = "updatedEmail"
+                user.userName = "updatedUserName"
+                print("LOOK HERE1")
+                let updatedUser = try await userService.updateUser(user: user)
+                print("LOOK HERE")
+                XCTAssertNotNil(user)
+                XCTAssertTrue(updatedUser.email == user.email && updatedUser.userName == user.userName)
+               }
+        }
 }
