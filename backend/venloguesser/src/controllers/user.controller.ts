@@ -15,7 +15,7 @@ import {
   put,
   del,
   requestBody,
-  response,
+  response, HttpErrors,
 } from '@loopback/rest';
 import {User} from '../models';
 import {UserRepository} from '../repositories';
@@ -139,6 +139,30 @@ export class UserController {
   ): Promise<void> {
     await this.userRepository.replaceById(id, user);
   }
+
+  @get('/users/email')
+  @response(200, {
+    description: 'User model instantce matching the email',
+    content: {
+      'applicaiton/json':{
+        schema: getModelSchemaRef(User, {includeRelations: true}),
+      },
+    },
+  })
+  async findByEmail(
+    @param.query.string('email') email: string,
+    @param.filter(User, {exclude: 'where'}) filter?: FilterExcludingWhere<User>
+  ): Promise<User> {
+    const user = await this.userRepository.findOne({
+      where: {email: email},
+      ...filter,
+    });
+    if (!user) {
+      throw new HttpErrors.NotFound(`User with email ${email} not found.`);
+    }
+    return user;
+  }
+
 
   @del('/users/{id}')
   @response(204, {
