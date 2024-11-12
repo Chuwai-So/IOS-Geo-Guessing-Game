@@ -10,8 +10,9 @@ import Foundation
 protocol UserServiceProtocol {
     func getUsers() async throws -> [User]
     func insertUser(user: User) async throws -> User
-    func deleteUser(user: User) async throws -> User
+    func deleteUser(user: User) async throws 
     func updateUser(user: User) async throws -> User
     func updateHighScore(user: User, score: Int) async throws -> User?
     func getUserById(userId: Int) async throws -> User
+    func getUserByEmail(email: String) async throws -> User
 }

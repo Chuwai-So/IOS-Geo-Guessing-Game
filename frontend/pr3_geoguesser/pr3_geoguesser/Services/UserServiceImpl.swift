@@ -53,7 +53,7 @@ class UserServiceImpl : UserServiceProtocol{
     }
     
     
-    func deleteUser(user: User) async throws -> User {
+    func deleteUser(user: User) async throws {
         guard let url = URL(string: "\(basicURL)/users/\(user.id!)")else{
             throw RequestError.invalidURL
         }
@@ -62,7 +62,7 @@ class UserServiceImpl : UserServiceProtocol{
         var request = URLRequest(url: url)
         request.httpMethod = "DELETE"
         request.httpBody = jsonData
-        let (data, response) = try await URLSession.shared.data(for: request)
+        let (_, response) = try await URLSession.shared.data(for: request)
         
         guard let httpResponse = response as? HTTPURLResponse else {
             throw RequestError.httpError(statusCode: -1) // Default to a value like -1 if casting fails
@@ -71,8 +71,6 @@ class UserServiceImpl : UserServiceProtocol{
         guard 200..<300 ~= httpResponse.statusCode else {
             throw RequestError.httpError(statusCode: httpResponse.statusCode)
         }
-        let deletedUser  = try JSONDecoder().decode(User.self, from: data)
-        return deletedUser
     }
         
         
@@ -155,6 +153,26 @@ class UserServiceImpl : UserServiceProtocol{
             let user = try JSONDecoder().decode(User.self, from: data)
             return user
         }
+    
+    func getUserByEmail(email: String) async throws -> User{
+        guard let url = URL(string: "\(basicURL)/users/email?email=\(email)") else{
+            throw RequestError.invalidURL
+        }
+        
+        //actual request
+        let (data, response) = try await URLSession.shared.data(from: url)
+        
+        //if request did not work -> error
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw RequestError.httpError(statusCode: -1) // Default to a value like -1 if casting fails
+        }
+
+        guard 200..<300 ~= httpResponse.statusCode else {
+            throw RequestError.httpError(statusCode: httpResponse.statusCode)
+        }
+        let user = try JSONDecoder().decode(User.self, from: data)
+        return user
+    }
         
     }
 

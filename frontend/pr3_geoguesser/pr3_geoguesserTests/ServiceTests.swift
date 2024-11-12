@@ -59,31 +59,33 @@ class ServiceTest: XCTestCase {
         
         XCTAssertNotNil(user, "User ID should not be nil")
     }
-//
-//    func testDeleteUser() async throws {
-//        let userService = Factory.createUserService()
-//        let newUser = User(
-//            id: nil,
-//            email: "userEmail",
-//            userName: "LouisIsGay",
-//            password: "password",
-//            highestScore: 0,
-//            isAdmin: false,
-//            userChallenges: [],
-//            pfpUrl: ""
-//        )
-//        do {
-//            let user = try await userService.insertUser(user: newUser)
-//            print("This is the the new user id: ")
-//            print(user.id)
-//            //let deletedUser = try await userService.deleteUser(user: user)
-//            print("This is the deleted user id: ")
-//          //  print(deletedUser.id)
-//            //XCTAssertTrue(deletedUser.id == user.id)
-//           } catch {
-//            XCTFail("Somthin wrong with deleteUser")
-//        }
-//    }
+
+  func testDeleteUser() async throws {
+      let userService = Factory.createUserService()
+      let newUser = User(
+          id: nil,
+          email: "userEmail",
+          userName: "Chuwei",
+          password: "password",
+          highestScore: 0,
+          isAdmin: false,
+          userChallenges: [],
+          pfpUrl: ""
+      )
+          let user = try await userService.insertUser(user: newUser)
+          
+      try await userService.deleteUser(user: user)
+      
+      guard let unwrappedUserId = user.id else {
+          throw RequestError.missingData
+      }
+      do{
+          let result = try await userService.getUserById(userId: unwrappedUserId)
+      } catch RequestError.httpError(let errorResponse) {
+          XCTAssertTrue(true)
+      }
+      
+    }
     func testUpdateUser() async throws {
             let userService = Factory.createUserService()
             let newUser = User(
@@ -107,4 +109,35 @@ class ServiceTest: XCTestCase {
                 XCTAssertTrue(updatedUser.email == user.email && updatedUser.userName == user.userName && updatedUser.id == user.id)
                }
         }
+    
+    func testGetUserByEmail() async throws {
+        let userService = Factory.createUserService()
+        
+        let newUser = User(
+            id: nil,
+            email: "123456emailUsedfor@test.com",
+            userName: "Louis",
+            password: "password",
+            highestScore: 0,
+            isAdmin: false,
+            userChallenges: [],
+            pfpUrl: ""
+        )
+        
+        let user = try await userService.insertUser(user: newUser)
+        XCTAssertNotNil(user, "User ID should not be nil")
+        //after user got inserted try to find him by email
+        
+        let foundUser = try await userService.getUserByEmail(email: newUser.email)
+        XCTAssertEqual(foundUser.email, user.email, "User email should match")
+        guard let userId = user.id else {
+            throw RequestError.missingData
+        }
+        guard let foundUserId = foundUser.id else {
+            throw RequestError.missingData
+        }
+        XCTAssertEqual(userId, foundUserId, "User ids should match")
+        
+        try await userService.deleteUser(user: user)
+    }
 }
