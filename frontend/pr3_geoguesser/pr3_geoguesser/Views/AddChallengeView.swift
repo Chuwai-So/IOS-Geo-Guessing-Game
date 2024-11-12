@@ -133,7 +133,7 @@ struct AddChallengeView: View {
                         
                             
                             do{
-                                let _ = try await Factory.createChallengeService().insertChallenge(userId: 1, longtitude: lon, latitdue: lat, image: image);
+                                let _ = try await Factory.createChallengeService().insertChallenge(userId: 1, longitude: lon, latitude: lat, image: image);
                                 print("Photo saved successfully.")
                                 navigateToNextView = true
                                 

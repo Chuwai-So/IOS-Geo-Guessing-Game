@@ -21,7 +21,7 @@ class ChallengeServiceTests: XCTestCase {
         }
     }
     
-    /*
+    
     func testInsertChallenge() async throws {
         let service = Factory.createChallengeService()
         let userId = 1
@@ -37,7 +37,7 @@ class ChallengeServiceTests: XCTestCase {
         }
         
         // Await the async call to insertChallenge
-        let challenge = try await service.insertChallenge(userId: userId, longtitude: longitude, latitdue: latitude, image: image)
+        let challenge = try await service.insertChallenge(userId: userId, longitude: longitude, latitude: latitude, image: image)
         
         // Assert that the challenge was created successfully
         XCTAssertNotNil(challenge)
@@ -59,7 +59,7 @@ class ChallengeServiceTests: XCTestCase {
         }
         
         // Await the async call to insertChallenge
-        let challenge = try await service.insertChallenge(userId: userId, longtitude: longitude, latitdue: latitude, image: image)
+        let challenge = try await service.insertChallenge(userId: userId, longitude: longitude, latitude: latitude, image: image)
         
         guard let id = challenge.id else {
             XCTFail("Challenge not inserted")
@@ -73,7 +73,7 @@ class ChallengeServiceTests: XCTestCase {
         
         XCTAssertTrue(challenge != challenges.last)
     }
-     */
+     
         
 
 }
