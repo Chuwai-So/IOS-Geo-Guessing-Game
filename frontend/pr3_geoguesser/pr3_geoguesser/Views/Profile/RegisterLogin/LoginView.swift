@@ -30,34 +30,14 @@ struct LoginView: View {
                     
                     LogoView(image: Image("Image"))
                     
-                    // Apple ID Sign-In Button
-                    SignInWithAppleButton(
-                        .signIn,
-                        onRequest: { request in
-                            request.requestedScopes = [.fullName, .email]
-                        },
-                        onCompletion: { result in
-                            switch result {
-                            case .success(let authResults):
-                                handleAppleSignIn(authResults)
-                            case .failure(let error):
-                                loginStatus = "Apple ID login failed: \(error.localizedDescription)"
-                            }
-                        }
-                    )
-                    .signInWithAppleButtonStyle(.white)
-                    .frame(width: 280, height: 45)
-                    .cornerRadius(10)
+                        .frame(width: 280, height: 280)
+                        .cornerRadius(10)
                     
                     // Display login status
                     Text(loginStatus)
                         .foregroundColor(.white)
                         .font(.subheadline)
                     
-                    // Or separator
-                    Text("or")
-                        .foregroundColor(.white)
-                        .fontWeight(.medium)
                     
                     // Email & Password Login Fields
                     VStack(spacing: 15) {
@@ -103,45 +83,26 @@ struct LoginView: View {
             }
         }
     }
+}
     
     // Handle Apple ID authentication response
-    private func handleAppleSignIn(_ authResults: ASAuthorization) {
-        switch authResults.credential {
-        case let appleIDCredential as ASAuthorizationAppleIDCredential:
-            let userID = appleIDCredential.user
-            let fullName = appleIDCredential.fullName
-            let email = appleIDCredential.email
-            
-            self.appleUserID = userID
-            self.appleUserName = "\(fullName?.givenName ?? "") \(fullName?.familyName ?? "")"
-            self.loginStatus = "Logged in as \(self.appleUserName ?? "User")"
-            
-            saveAppleUserDetails(userID: userID, fullName: fullName, email: email)
-            
-        default:
-            loginStatus = "Unexpected authorization type."
+    
+    struct Login: ButtonStyle {
+        let backgroundColor: Color
+        
+        func makeBody(configuration: Configuration) -> some View {
+            configuration.label
+                .padding()
+                .frame(width: 320, height: 45)
+                .background(backgroundColor)
+                .foregroundColor(.white)
+                .cornerRadius(10)
+                .scaleEffect(configuration.isPressed ? 1.05 : 1)
+                .animation(.easeOut(duration: 0.2), value: configuration.isPressed)
         }
     }
-    
-    private func saveAppleUserDetails(userID: String, fullName: PersonNameComponents?, email: String?) {
-        print("Apple ID: \(userID), Name: \(fullName?.formatted() ?? "N/A"), Email: \(email ?? "N/A")")
-    }
-}
 
-struct Login: ButtonStyle {
-    let backgroundColor: Color
-    
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .padding()
-            .frame(width: 320, height: 45)
-            .background(backgroundColor)
-            .foregroundColor(.white)
-            .cornerRadius(10)
-            .scaleEffect(configuration.isPressed ? 1.05 : 1)
-            .animation(.easeOut(duration: 0.2), value: configuration.isPressed)
-    }
-}
+
 #Preview {
     LoginView()
 }
