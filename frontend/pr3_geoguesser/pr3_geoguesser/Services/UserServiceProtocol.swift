@@ -12,4 +12,6 @@ protocol UserServiceProtocol {
     func insertUser(user: User) async throws -> User
     func deleteUser(user: User) async throws -> User
     func updateUser(user: User) async throws -> User
+    func updateHighScore(user: User, score: Int) async throws -> User?
+    func getUserById(userId: Int) async throws -> User
 }

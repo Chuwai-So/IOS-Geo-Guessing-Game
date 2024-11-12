@@ -2,13 +2,15 @@ import SwiftUI
 
 struct ChallengeImageView: View {
     var body: some View {
-        Image("emoemoji")
+        Image("Image")
             .resizable()
             .scaledToFill()
-            .frame(width: 200, height: 200)
+            .frame(width: 300, height: 200)
             .clipShape(RoundedRectangle(cornerRadius: 10))
-            .border(Color.black)
-            .clipped()
+            .overlay(
+                RoundedRectangle(cornerRadius: 10)
+                    .stroke(Color.black, lineWidth: 2)
+            )
             .shadow(radius: 7)
     }
 }

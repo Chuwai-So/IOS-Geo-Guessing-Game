@@ -73,6 +73,40 @@ class ChallengeServiceTests: XCTestCase {
         
         XCTAssertTrue(challenge != challenges.last)
     }
+    
+    func testUpdateChallenge() async throws {
+        let service = Factory.createChallengeService()
+        let userId = 1
+        let longitude = 6.170062
+        let latitude = 51.367772
+        
+        let bundle = Bundle(for: type(of: self))
+        
+        guard let imageURL = bundle.url(forResource: "test2", withExtension: "HEIC"),
+              let image = UIImage(contentsOfFile: imageURL.path) else {
+            XCTFail("Image not found in assets")
+            return
+        }
+        
+        // Await the async call to insertChallenge
+        let challenge = try await service.insertChallenge(userId: userId, longitude: longitude, latitude: latitude, image: image)
+        
+        //update challenge
+        
+        let newChallenge = Challenge(
+            id: challenge.id,
+            imageUrl: challenge.imageUrl,
+            isApproved: true ,
+            latitude: challenge.latitude,
+            longitude: challenge.longitude,
+            userId: challenge.userId
+        )
+        
+        let updatedChallenge = try await service.updateChallenge(challenge: newChallenge)
+            
+        XCTAssertTrue(updatedChallenge.id == challenge.id && updatedChallenge.imageUrl == challenge.imageUrl && updatedChallenge.latitude == challenge.latitude && updatedChallenge.longitude == challenge.longitude && updatedChallenge.userId == challenge.userId)
+        XCTAssertFalse(updatedChallenge.isApproved == challenge.isApproved)
+    }
      
         
 
