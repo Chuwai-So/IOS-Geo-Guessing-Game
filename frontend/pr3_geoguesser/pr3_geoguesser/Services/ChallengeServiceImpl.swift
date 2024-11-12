@@ -31,7 +31,7 @@ class ChallengeServiceImpl : ChallengeServiceProtocol {
         //if location is outside of venlo throw new error
         let coordinate = CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
         let polygon = createCityPolygon()
-        if(isCoordinateInsideCity(coordinate: coordinate, polygon: polygon)){
+        if(!isCoordinateInsideCity(coordinate: coordinate, polygon: polygon)){
             throw RequestError.uploadFromOutsideVenlo
         }
         
