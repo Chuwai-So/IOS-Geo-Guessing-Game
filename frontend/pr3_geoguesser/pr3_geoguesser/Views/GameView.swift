@@ -106,7 +106,7 @@ struct GameView: View {
                                 Button(action: {
                                     showChallengeResult = true
                                     countdown = 3
-                                    print("haha")
+                                    
                                     print(selectedLocation)
                                 }) {
                                     Text("Confirm location")
