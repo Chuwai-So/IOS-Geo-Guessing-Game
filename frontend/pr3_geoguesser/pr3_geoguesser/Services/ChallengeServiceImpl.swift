@@ -95,7 +95,7 @@ class ChallengeServiceImpl : ChallengeServiceProtocol {
         request.httpMethod = "DELETE"
         
         //do it
-        let (data, response) = try await URLSession.shared.data(for: request)
+        let (_, response) = try await URLSession.shared.data(for: request)
         
         guard let httpResponse = response as? HTTPURLResponse else {
             throw RequestError.httpError(statusCode: -1) // Default to a value like -1 if casting fails
@@ -106,6 +106,58 @@ class ChallengeServiceImpl : ChallengeServiceProtocol {
         }
         
     }
+    
+    func getChallengeById(challengeId: Int) async throws -> Challenge {
+        guard let url = URL(string: "\(basicURL)/challenges/\(challengeId)") else{
+            throw RequestError.invalidURL
+        }
+        //actual request
+        let (data, response) = try await URLSession.shared.data(from: url)
+        //if request did not work -> error
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw RequestError.httpError(statusCode: -1) // Default to a value like -1 if casting fails
+        }
+
+        guard 200..<300 ~= httpResponse.statusCode else {
+            throw RequestError.httpError(statusCode: httpResponse.statusCode)
+        }
+        let challenge = try JSONDecoder().decode(Challenge.self, from: data)
+        return challenge
+    }
+    
+    func updateChallenge(challenge: Challenge) async throws -> Challenge {
+        // this one checks if there is an actual int and not nil
+        guard let challengeId: Int = challenge.id else{
+            throw RequestError.missingData
+        }
+        //check the url
+        guard let url = URL(string: "\(basicURL)/challenges/\(challengeId)") else{
+            throw RequestError.invalidURL
+        }
+        
+        //define the url
+        var request = URLRequest(url: url)
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpMethod = "PATCH"
+        
+        //encode the data to patch
+        let encoded = try? JSONEncoder().encode(challenge)
+        request.httpBody = encoded
+        //Do the request with a DataTask
+        let (_, response) = try await URLSession.shared.data(for: request)
+        
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw RequestError.httpError(statusCode: -1) // Default to a value like -1 if casting fails
+        }
+        
+        guard 200..<300 ~= httpResponse.statusCode else {
+            throw RequestError.httpError(statusCode: httpResponse.statusCode)
+        }
+        let challenge = try await getChallengeById(challengeId: challengeId)
+        
+        return challenge
+    }
+    
 
     func createCityPolygon() -> MKPolygon {
         let coordinateTuples = [
