@@ -51,7 +51,15 @@ class ServiceTest: XCTestCase {
             XCTAssertNotNil(user, "User ID should not be nil")
         }
     }
-//    
+    
+    func testGetUserById() async throws {
+        let userService = Factory.createUserService()
+        
+        let user = try await userService.getUserById(userId: 2)
+        
+        XCTAssertNotNil(user, "User ID should not be nil")
+    }
+//
 //    func testDeleteUser() async throws {
 //        let userService = Factory.createUserService()
 //        let newUser = User(
@@ -79,7 +87,7 @@ class ServiceTest: XCTestCase {
     func testUpdateUser() async throws {
             let userService = Factory.createUserService()
             let newUser = User(
-                id: 2,
+                id: nil,
                 email: "userEmail",
                 userName: "LouisIsG",
                 password: "password",
@@ -95,8 +103,8 @@ class ServiceTest: XCTestCase {
                 print("LOOK HERE1")
                 let updatedUser = try await userService.updateUser(user: user)
                 print("LOOK HERE")
-                XCTAssertNotNil(user)
-                XCTAssertTrue(updatedUser.email == user.email && updatedUser.userName == user.userName)
+                XCTAssertNotNil(updatedUser)
+                XCTAssertTrue(updatedUser.email == user.email && updatedUser.userName == user.userName && updatedUser.id == user.id)
                }
         }
 }
