@@ -79,6 +79,7 @@ struct RegisterView: View {
                             print("before")
                                 await registerUser()
                             print("after")
+                            print (registrationMessage)
                             }
                         
                     }) {
@@ -98,7 +99,7 @@ struct RegisterView: View {
         func registerUser() async {
             
             let newUser = User(
-                id: 0, // Server might generate this, so 0 is a placeholder
+                id: nil, // Server might generate this, so 0 is a placeholder
                 email: email,
                 userName: username,
                 password: password,
