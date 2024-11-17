@@ -81,11 +81,13 @@ class ServiceTest: XCTestCase {
       }
       do{
           let result = try await userService.getUserById(userId: unwrappedUserId)
-      } catch RequestError.httpError(let errorResponse) {
+      } catch RequestError.httpError(statusCode: 404){
           XCTAssertTrue(true)
+          return;
       }
-      
+      XCTAssertFalse(true)
     }
+    
     func testUpdateUser() async throws {
             let userService = Factory.createUserService()
             let newUser = User(
