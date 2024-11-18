@@ -151,14 +151,21 @@ struct GameView: View {
                     }
                 }
                 else {
-                    if countdown > 0 {
-                        Text("\(countdown)")
-                            .font(.system(size: 100))
+                    if(challengesArray.isEmpty) {
+                        Text("NO MORE CHALLENGES LEFT!")
+                            .font(.system(size: 20))
                             .fontWeight(.bold)
                             .foregroundColor(.white)
-                            .onAppear {
-                                startCountdown()
-                            }
+                    } else {
+                        if countdown > 0 {
+                            Text("\(countdown)")
+                                .font(.system(size: 100))
+                                .fontWeight(.bold)
+                                .foregroundColor(.white)
+                                .onAppear {
+                                    startCountdown()
+                                }
+                        }
                     }
                 }
                 
