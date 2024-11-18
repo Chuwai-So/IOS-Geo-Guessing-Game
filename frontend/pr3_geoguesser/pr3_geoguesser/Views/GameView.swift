@@ -15,10 +15,7 @@ struct GameView: View {
     @State private var hpScore: Int = 100
     @State private var challengeScore: Int = 0
     
-    let challengesArray =
-    [Challenge(id: 1, imageUrl: "dummy-image", isApproved: true, latitude: 51.37040224113833, longitude: 6.169028816556566, userId: 1),
-     Challenge(id: 2, imageUrl: "dummy-image2", isApproved: true, latitude: 51.36987698907992, longitude: 6.166137682491216, userId: 2)]
-    
+    @State private var challengesArray: [Challenge] = []
     @State private var currentChallenge: Challenge?
     
     var body: some View {
@@ -26,9 +23,11 @@ struct GameView: View {
             ZStack {
                 if showChallenge {
                     if let challenge = currentChallenge {
-                        Image(challenge.imageUrl)
+                        loadChallengeImage(from: challenge.imageUrl)
                             .resizable()
                             .scaledToFit()
+                    } else {
+                        Text("Loading...")
                     }
                     
                     VStack {
@@ -50,7 +49,8 @@ struct GameView: View {
                             }
                         }
                     }
-                } else if showMap {
+                }
+                else if showMap {
                     ZStack {
                         VenloBorderMapViewWrapper(selectedLocation: $selectedLocation)
                             .edgesIgnoringSafeArea(.all)
@@ -61,8 +61,8 @@ struct GameView: View {
                             VStack {
                                 
                                 if let challenge = currentChallenge {
-                                    let challengeLatitude = Double(challenge.latitude) ?? 0
-                                    let challengeLongitude = Double(challenge.longitude) ?? 0
+                                    let challengeLatitude = Double(challenge.latitude)
+                                    let challengeLongitude = Double(challenge.longitude)
                                     
                                     let resultCalc = haversine(lat1: selectedLocation?.latitude ?? 0, lon1: selectedLocation?.longitude ?? 0, lat2: challengeLatitude, lon2: challengeLongitude)
                                     
@@ -125,7 +125,7 @@ struct GameView: View {
                                 
                             } else {
                                 NavigationLink(destination: HomeView(viewModel: viewModel)) {
-
+                                    
                                     Text("LEAVE")
                                         .font(.system(size: 20))
                                         .padding()
@@ -139,7 +139,8 @@ struct GameView: View {
                             }
                         }
                     }
-                } else {
+                }
+                else {
                     if countdown > 0 {
                         Text("\(countdown)")
                             .font(.system(size: 100))
@@ -150,6 +151,7 @@ struct GameView: View {
                             }
                     }
                 }
+                
                 //hp-score
                 HStack {
                     VStack {
@@ -198,7 +200,10 @@ struct GameView: View {
         }
         .navigationBarBackButtonHidden(true)
         .onAppear {
-            currentChallenge = challengesArray.randomElement()
+            Task {
+                await loadChallenges()
+                currentChallenge = challengesArray.randomElement()
+            }
         }
     }
     
@@ -210,6 +215,24 @@ struct GameView: View {
                 timer.invalidate()
                 showChallenge = true
             }
+        }
+    }
+    
+    private func loadChallengeImage(from imageUrl: String) -> Image {
+        if let data = Data(base64Encoded: imageUrl),
+           let uiImage = UIImage(data: data) {
+            return Image(uiImage: uiImage)
+        }
+        return Image(systemName: "photo")
+    }
+    
+    private func loadChallenges() async {
+        print("load challenges...")
+        do {
+            let allChallenges = try await Factory.createChallengeService().getChallenges()
+            challengesArray = allChallenges
+        } catch {
+            print("Failed to load challenges: \(error)")
         }
     }
     
@@ -290,31 +313,31 @@ struct VenloBorderMapViewWrapper: UIViewControllerRepresentable {
     typealias UIViewControllerType = VenloBorderMapView
     
     func makeUIViewController(context: Context) -> VenloBorderMapView {
-            let viewController = VenloBorderMapView()
-            viewController.delegate = context.coordinator  // Set the coordinator as the delegate
-            return viewController
-        }
+        let viewController = VenloBorderMapView()
+        viewController.delegate = context.coordinator  // Set the coordinator as the delegate
+        return viewController
+    }
     func updateUIViewController(_ uiViewController: VenloBorderMapView, context: Context) {
         // Use this to update the view controller if any properties need updating
     }
     
     func makeCoordinator() -> Coordinator {
-            Coordinator(self)
-        }
+        Coordinator(self)
+    }
     
     class Coordinator: NSObject, VenloBorderMapViewDelegate {
-            var parent: VenloBorderMapViewWrapper
-
-            init(_ parent: VenloBorderMapViewWrapper) {
-                self.parent = parent
-            }
-
-            func didSelectLocation(_ coordinate: CLLocationCoordinate2D) {
-                DispatchQueue.main.async {
-                    self.parent.selectedLocation = coordinate
-                }
+        var parent: VenloBorderMapViewWrapper
+        
+        init(_ parent: VenloBorderMapViewWrapper) {
+            self.parent = parent
+        }
+        
+        func didSelectLocation(_ coordinate: CLLocationCoordinate2D) {
+            DispatchQueue.main.async {
+                self.parent.selectedLocation = coordinate
             }
         }
+    }
 }
 
 #Preview {
