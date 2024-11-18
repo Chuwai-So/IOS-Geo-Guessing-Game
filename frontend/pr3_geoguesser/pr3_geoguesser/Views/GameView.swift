@@ -78,12 +78,24 @@ struct GameView: View {
                                             showMap = false
                                             showChallenge = false
                                             selectedLocation = nil
-                                            currentChallenge = challengesArray.randomElement()
-                                            challengeScore = challengeScore + 1
-                                            hpScore = hpScore - 10
+                                            
+                                            if let current = currentChallenge,
+                                               let index = challengesArray.firstIndex(where: { $0.id == current.id }) {
+                                                challengesArray.remove(at: index)
+                                            }
+                                            
+                                            if !challengesArray.isEmpty {
+                                                currentChallenge = challengesArray.randomElement()
+                                                print(challengesArray.count)
+                                            } else {
+                                                print("No more challenges left!")
+                                                currentChallenge = nil
+                                            }
+                                            
+                                            challengeScore += 1
+                                            hpScore -= 10
                                         } else {
-                                            //pop up: no more hp left!
-                                            print("FINAL SCORE: " + String(challengeScore))
+                                            print("FINAL SCORE: \(challengeScore)")
                                         }
                                     }) {
                                         Text("NEXT CHALLENGE")
@@ -106,8 +118,6 @@ struct GameView: View {
                                 Button(action: {
                                     showChallengeResult = true
                                     countdown = 3
-                                    
-                                    print(selectedLocation)
                                 }) {
                                     Text("Confirm location")
                                         .font(.system(size: 20))
@@ -203,6 +213,7 @@ struct GameView: View {
             Task {
                 await loadChallenges()
                 currentChallenge = challengesArray.randomElement()
+                print(challengesArray.count)
             }
         }
     }
@@ -230,7 +241,7 @@ struct GameView: View {
         print("load challenges...")
         do {
             let allChallenges = try await Factory.createChallengeService().getChallenges()
-            challengesArray = allChallenges
+            challengesArray = allChallenges.filter{$0.isApproved}
         } catch {
             print("Failed to load challenges: \(error)")
         }
