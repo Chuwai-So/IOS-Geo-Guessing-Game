@@ -144,7 +144,7 @@ export class UserController {
   @response(200, {
     description: 'User model instantce matching the email',
     content: {
-      'applicaiton/json':{
+      'application/json':{
         schema: getModelSchemaRef(User, {includeRelations: true}),
       },
     },
