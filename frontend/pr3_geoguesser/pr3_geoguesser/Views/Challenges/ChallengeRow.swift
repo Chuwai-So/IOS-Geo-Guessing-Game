@@ -46,6 +46,7 @@ struct ChallengeRow: View {
                 }
             }
         }
+        .navigationBarBackButtonHidden(true)
     }
     
     private func loadChallenges() async {
