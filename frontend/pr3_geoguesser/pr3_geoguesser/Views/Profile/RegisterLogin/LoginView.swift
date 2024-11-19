@@ -7,6 +7,8 @@ struct LoginView: View {
     
     private let userService = UserServiceImpl()
     
+    @EnvironmentObject var accessControlManager: AccessControlManager
+    
     var body: some View {
         NavigationView {
             ZStack {
@@ -99,6 +101,15 @@ private func handleLogin() async{
         let user = try await userService.getUserByEmail(email: email)
         if user.password == password {
             loginStatus = "Login successful."
+            
+            DispatchQueue.main.async {
+                accessControlManager.isLoggedIn = true
+                
+                if (user.isAdmin){
+                    accessControlManager.isLocked = false
+                }
+             
+            }
         } else {
             loginStatus = "Invalid email or password."
         }
@@ -129,4 +140,5 @@ private func handleLogin() async{
 
 #Preview {
     LoginView()
+            .environmentObject(AccessControlManager())
 }
