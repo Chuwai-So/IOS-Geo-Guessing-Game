@@ -9,6 +9,7 @@ struct AdminChallengeView: View {
     
     var body: some View {
         NavigationView {
+            
             ZStack {
                 LinearGradient(
                     gradient: Gradient(colors: [ColorsEnum.purpleColor, ColorsEnum.aquaColor]),
@@ -32,7 +33,9 @@ struct AdminChallengeView: View {
                         
                         ChallengeImageView(imageUrl: challenge.imageUrl)
                         
+                        
                         HStack {
+                            
                             Text("Added by:")
                                 .font(.title3)
                                 .fontWeight(.heavy)
@@ -53,7 +56,7 @@ struct AdminChallengeView: View {
                         Spacer().frame(height: 0)
                         HStack(spacing: 20) {
                             Button(action: {
-                                // Implement accept button
+                                //approveChallenge(challengeId: <#T##Int#>)
                             }) {
                                 Text("Accept")
                             }
@@ -91,31 +94,28 @@ struct AdminChallengeView: View {
     private func loadChallenge() async {
         do {
             challenge = try await Factory.createChallengeService().getChallengeById(challengeId: challengeId)
-            if let userId = challenge?.userId {
-                do {
-                    addedByUser = try await Factory.createUserService().getUserById(userId: userId)
-                } catch let DecodingError.dataCorrupted(context) {
-                    print("Data corrupted: \(context.debugDescription)")
-                } catch let DecodingError.keyNotFound(key, context) {
-                    print("Key '\(key)' not found: \(context.debugDescription)")
-                } catch let DecodingError.typeMismatch(type, context) {
-                    print("Type mismatch for type '\(type)': \(context.debugDescription)")
-                } catch let DecodingError.valueNotFound(value, context) {
-                    print("Value '\(value)' not found: \(context.debugDescription)")
-                } catch {
-                    print("Unknown decoding error: \(error)")
-                }
-                
-                print(addedByUser)
-                
-            }
             isLoading = false
         } catch {
             self.error = error.localizedDescription
             isLoading = false
         }
     }
-}
+    
+    private func getUser(for userId: Int) async throws -> User {
+        do {
+            print("Fetching user with ID: \(userId)")
+            let user = try await Factory.createUserService().getUserById(userId: userId)
+            print("Fetched User: \(user)")
+            return user
+        } catch {
+            print("Error fetching user with ID \(userId): \(error.localizedDescription)")
+            throw error
+        }
+    }
+
+    }
+    
+
 
 struct UIGameButton2: ButtonStyle {
     
@@ -135,7 +135,25 @@ struct UIGameButton2: ButtonStyle {
     }
 }
 
+func approveChallenge(challengeId: Int) async throws -> Challenge {
+        // Step 1: Retrieve the challenge by its ID
+    var challenge = try await Factory.createChallengeService()
+        .getChallengeById(challengeId: challengeId)
+        
+        // Step 2: Update the isApproved property
+        challenge.isApproved = true
+        
+        // Step 3: Update the challenge using the updateChallenge method
+        let updatedChallenge = try await
+        Factory.createChallengeService()
+        .updateChallenge(challenge: challenge)
+        
+        return updatedChallenge
+    }
 
 #Preview {
     AdminChallengeView(challengeId: 18)
 }
+
+
+// continue with GPT tytuł to swift try catch block

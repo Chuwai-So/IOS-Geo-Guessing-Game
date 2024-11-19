@@ -25,7 +25,7 @@ struct ChallengeMapView: View {
     private var location: MKCoordinateRegion {
         MKCoordinateRegion(
             center: locationCenter,
-            span: MKCoordinateSpan(latitudeDelta: 0.2, longitudeDelta: 0.2)
+            span: MKCoordinateSpan(latitudeDelta: 0.0025, longitudeDelta: 0.0025)
         )
     }
     
