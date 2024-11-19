@@ -13,6 +13,7 @@ export class User extends Entity {
   @property({
     type: 'string',
     required: true,
+    index: {unique: true},
   })
   email: string;
 
@@ -25,6 +26,7 @@ export class User extends Entity {
   @property({
     type: 'string',
     required: true,
+    hidden: true,
   })
   password: string;
 
