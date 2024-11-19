@@ -18,6 +18,20 @@ struct GameView: View {
     @State private var challengesArray: [Challenge] = []
     @State private var currentChallenge: Challenge?
     
+    let deathMessages = [
+        "Player tried to swim in lava.",
+        "Player was slain by Zombie.",
+        "Player fell from a high place.",
+        "Player was blown up by Creeper.",
+        "Player suffocated in a wall.",
+        "Player was shot by Skeleton.",
+        "Player was pricked to death by a cactus.",
+        "Player drowned.",
+        "Player was killed by magic.",
+        "Player hit the ground too hard."
+    ]
+    
+    
     var body: some View {
         NavigationView {
             ZStack {
@@ -27,7 +41,10 @@ struct GameView: View {
                             .resizable()
                             .scaledToFit()
                     } else {
-                        Text("Loading...")
+                        Text("Loading challenges, please wait...")
+                            .font(.system(size: 20))
+                            .fontWeight(.bold)
+                            .foregroundColor(.white)
                     }
                     
                     VStack {
@@ -93,7 +110,7 @@ struct GameView: View {
                                             }
                                             
                                             challengeScore += 1
-                                            hpScore -= 10
+                                            hpScore -= 60
                                         } else {
                                             print("FINAL SCORE: \(challengeScore)")
                                         }
@@ -151,20 +168,68 @@ struct GameView: View {
                     }
                 }
                 else {
-                    if(challengesArray.isEmpty) {
-                        Text("NO MORE CHALLENGES LEFT!")
-                            .font(.system(size: 20))
-                            .fontWeight(.bold)
-                            .foregroundColor(.white)
-                    } else {
-                        if countdown > 0 {
-                            Text("\(countdown)")
-                                .font(.system(size: 100))
-                                .fontWeight(.bold)
-                                .foregroundColor(.white)
-                                .onAppear {
-                                    startCountdown()
+                    if(hpScore <= 0) {
+                        ZStack {
+                            LinearGradient(
+                                gradient: Gradient(colors: [ColorsEnum.purpleColor, ColorsEnum.aquaColor]),
+                                startPoint: .top,
+                                endPoint: .bottom
+                            )
+                            .opacity(1)
+                            .edgesIgnoringSafeArea(.all)
+                            
+                            Color.black.opacity(0.4)
+                                .edgesIgnoringSafeArea(.all)
+                            
+                            VStack {
+                                Text("YOU DIED!")
+                                    .font(.system(size: 60))
+                                    .fontWeight(.bold)
+                                    .foregroundColor(.white)
+                                Text("\(deathMessages.randomElement()!)")
+                                    .font(.system(size: 15))
+                                    .fontWeight(.bold)
+                                    .foregroundColor(.white)
+                                Spacer().frame(height: 25)
+                                HStack {
+                                    Text("SCORE:")
+                                        .font(.system(size: 25))
+                                        .fontWeight(.bold)
+                                        .foregroundColor(.white)
+                                    Text("\(challengeScore)")
+                                        .font(.system(size: 25))
+                                        .fontWeight(.bold)
+                                        .foregroundColor(ColorsEnum.orangeColor)
                                 }
+                                Spacer().frame(height: 40)
+                                NavigationLink(destination: HomeView(viewModel: viewModel)) {
+                                    Text("LEAVE")
+                                        .font(.system(size: 20))
+                                        .padding()
+                                        .frame(width: 250, height: 50)
+                                        .background(ColorsEnum.redColor)
+                                        .foregroundColor(.white)
+                                        .cornerRadius(40)
+                                        .textCase(.uppercase)
+                                        .bold()
+                                }
+                            }
+                        }
+                    }
+                    else {
+                        if(challengesArray.isEmpty) {
+                            Text("Loading challenges...")
+                                .foregroundColor(.white)
+                        } else {
+                            if countdown > 0 {
+                                Text("\(countdown)")
+                                    .font(.system(size: 100))
+                                    .fontWeight(.bold)
+                                    .foregroundColor(.white)
+                                    .onAppear {
+                                        startCountdown()
+                                    }
+                            }
                         }
                     }
                 }
@@ -248,7 +313,8 @@ struct GameView: View {
         print("load challenges...")
         do {
             let allChallenges = try await Factory.createChallengeService().getChallenges()
-            challengesArray = allChallenges.filter{$0.isApproved}
+            //challengesArray = allChallenges.filter{$0.isApproved}
+            challengesArray = allChallenges
         } catch {
             print("Failed to load challenges: \(error)")
         }
