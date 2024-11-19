@@ -218,8 +218,10 @@ struct GameView: View {
                     }
                     else {
                         if(challengesArray.isEmpty) {
-                            Text("Loading challenges...")
-                                .foregroundColor(.white)
+                            NavigationLink(destination: HomeView(viewModel: viewModel)) {
+                                Text("Loading challenges...")
+                                    .foregroundColor(.white)
+                            }
                         } else {
                             if countdown > 0 {
                                 Text("\(countdown)")
