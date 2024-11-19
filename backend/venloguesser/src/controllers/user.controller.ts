@@ -20,7 +20,7 @@ import {
 import {User} from '../models';
 import {UserRepository} from '../repositories';
 import {PasswordHasher} from '../services/hash.password.bcryptjs';
-import {MyUserService} from '@loopback/authentication-jwt/src/services/user.service';
+import {MyUserService} from '@loopback/authentication-jwt';
 import {Credentials} from '@loopback/authentication-jwt';
 import {authenticate, TokenService} from '@loopback/authentication';
 import {TokenServiceBindings, UserServiceBindings} from '@loopback/authentication-jwt';
