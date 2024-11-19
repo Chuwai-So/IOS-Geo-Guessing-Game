@@ -399,11 +399,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"pr3_geoguesser/Preview Content\"";
-<<<<<<< Updated upstream
-				DEVELOPMENT_TEAM = 4KK7QWU5AC;
-=======
 				DEVELOPMENT_TEAM = 8S5V3SZS5A;
->>>>>>> Stashed changes
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "pr3-geoguesser-Info.plist";
@@ -444,11 +440,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"pr3_geoguesser/Preview Content\"";
-<<<<<<< Updated upstream
-				DEVELOPMENT_TEAM = 4KK7QWU5AC;
-=======
 				DEVELOPMENT_TEAM = 8S5V3SZS5A;
->>>>>>> Stashed changes
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "pr3-geoguesser-Info.plist";
