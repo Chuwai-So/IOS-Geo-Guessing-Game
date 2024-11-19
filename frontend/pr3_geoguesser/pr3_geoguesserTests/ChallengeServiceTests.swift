@@ -24,7 +24,7 @@ class ChallengeServiceTests: XCTestCase {
     
     func testInsertChallenge() async throws {
         let service = Factory.createChallengeService()
-        let userId = 1
+        let userId = 3
         let longitude = 6.170062
         let latitude = 51.367772
         
