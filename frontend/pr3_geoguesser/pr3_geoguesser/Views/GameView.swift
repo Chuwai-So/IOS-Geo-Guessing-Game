@@ -14,6 +14,7 @@ struct GameView: View {
     @State private var selectedLocation: CLLocationCoordinate2D?
     @State private var hpScore: Int = 100
     @State private var challengeScore: Int = 0
+    @State private var resultCalc = 0.00
     
     @State private var challengesArray: [Challenge] = []
     @State private var currentChallenge: Challenge?
@@ -76,13 +77,7 @@ struct GameView: View {
                             Color.black.opacity(0.7)
                                 .edgesIgnoringSafeArea(.all)
                             VStack {
-                                
                                 if let challenge = currentChallenge {
-                                    let challengeLatitude = Double(challenge.latitude)
-                                    let challengeLongitude = Double(challenge.longitude)
-                                    
-                                    let resultCalc = haversine(lat1: selectedLocation?.latitude ?? 0, lon1: selectedLocation?.longitude ?? 0, lat2: challengeLatitude, lon2: challengeLongitude)
-                                    
                                     Text("RESULT: \(String(format: "%.2f", resultCalc))km")
                                         .padding(.bottom, 1)
                                         .font(.system(size: 30))
@@ -90,29 +85,21 @@ struct GameView: View {
                                         .bold()
                                     
                                     Button(action: {
-                                        if hpScore > 0 {
-                                            showChallengeResult = false
-                                            showMap = false
-                                            showChallenge = false
-                                            selectedLocation = nil
-                                            
-                                            if let current = currentChallenge,
-                                               let index = challengesArray.firstIndex(where: { $0.id == current.id }) {
-                                                challengesArray.remove(at: index)
-                                            }
-                                            
-                                            if !challengesArray.isEmpty {
-                                                currentChallenge = challengesArray.randomElement()
-                                                print(challengesArray.count)
-                                            } else {
-                                                print("No more challenges left!")
-                                                currentChallenge = nil
-                                            }
-                                            
-                                            challengeScore += 1
-                                            hpScore -= 60
+                                        showChallengeResult = false
+                                        showMap = false
+                                        showChallenge = false
+                                        selectedLocation = nil
+
+                                        if let current = currentChallenge,
+                                           let index = challengesArray.firstIndex(where: { $0.id == current.id }) {
+                                            challengesArray.remove(at: index)
+                                        }
+                                        
+                                        if !challengesArray.isEmpty {
+                                            currentChallenge = challengesArray.randomElement()
                                         } else {
-                                            print("FINAL SCORE: \(challengeScore)")
+                                            print("No more challenges left!")
+                                            currentChallenge = nil
                                         }
                                     }) {
                                         Text("NEXT CHALLENGE")
@@ -133,6 +120,21 @@ struct GameView: View {
                             
                             if showChallengeResult == false {
                                 Button(action: {
+                                    if let challenge = currentChallenge, let selectedLocation = selectedLocation {
+                                        
+                                        let challengeLatitude = Double(challenge.latitude)
+                                        let challengeLongitude = Double(challenge.longitude)
+                                        
+                                        resultCalc = haversine(lat1: selectedLocation.latitude, lon1: selectedLocation.longitude, lat2: challengeLatitude, lon2: challengeLongitude)
+                                        
+                                        withAnimation(.easeOut(duration: 1.0)) {
+                                            hpScore = hpScore - Int(resultCalc)*10
+                                        }
+                                    }
+                                    
+                                    if hpScore > 0 {
+                                        challengeScore += 1
+                                    }
                                     showChallengeResult = true
                                     countdown = 3
                                 }) {
@@ -149,10 +151,8 @@ struct GameView: View {
                                 .disabled(selectedLocation == nil)
                                 .opacity(selectedLocation == nil ? 0.5 : 1.0)
                                 .contentShape(RoundedRectangle(cornerRadius: 40))
-                                
                             } else {
                                 NavigationLink(destination: HomeView(viewModel: viewModel)) {
-                                    
                                     Text("LEAVE")
                                         .font(.system(size: 20))
                                         .padding()
@@ -287,7 +287,6 @@ struct GameView: View {
             Task {
                 await loadChallenges()
                 currentChallenge = challengesArray.randomElement()
-                print(challengesArray.count)
             }
         }
     }
