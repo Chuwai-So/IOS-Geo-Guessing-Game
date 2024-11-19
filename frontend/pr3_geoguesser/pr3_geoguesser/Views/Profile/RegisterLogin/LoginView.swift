@@ -5,6 +5,8 @@ struct LoginView: View {
     @State private var password: String = ""
     @State private var loginStatus: String = ""
     
+    private let userService = UserServiceImpl()
+    
     var body: some View {
         NavigationView {
             ZStack {
@@ -52,7 +54,13 @@ struct LoginView: View {
                         
                         // Login Button
                         Button(action: {
+                            
+                            Task {
+                                await handleLogin()
+                            }
                             print("Logging in with email and password")
+                            print(loginStatus)
+                            
                         }) {
                             Text("Login")
                         }
@@ -78,11 +86,28 @@ struct LoginView: View {
                     .padding(.bottom, 30)
                 }
             }
+        }.navigationBarBackButtonHidden(true)
+    }
+
+
+private func handleLogin() async{
+    guard !email.isEmpty, !password.isEmpty else {
+        loginStatus = "Please enter a valid email and password."
+        return
+    }
+    do {
+        let user = try await userService.getUserByEmail(email: email)
+        if user.password == password {
+            loginStatus = "Login successful."
+        } else {
+            loginStatus = "Invalid email or password."
         }
+    } catch {
+        loginStatus = "Error: \(error)"
     }
 }
+}
     
-    // Handle Apple ID authentication response
     
     struct Login: ButtonStyle {
         let backgroundColor: Color
@@ -98,6 +123,8 @@ struct LoginView: View {
                 .animation(.easeOut(duration: 0.2), value: configuration.isPressed)
         }
     }
+
+
 
 
 #Preview {
