@@ -36,6 +36,7 @@ struct ChallengeRow: View {
         .onAppear {
             Task {
                 await loadChallenges()
+                print(challenges)
             }
         }
     }
