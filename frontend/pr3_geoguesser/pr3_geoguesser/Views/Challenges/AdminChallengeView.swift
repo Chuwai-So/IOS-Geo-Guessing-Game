@@ -5,6 +5,7 @@ struct AdminChallengeView: View {
     @State private var challenge: Challenge?
     @State private var isLoading: Bool = true
     @State private var error: String?
+    @State private var addedByUser: User?
 
     var body: some View {
         ZStack {
@@ -36,11 +37,18 @@ struct AdminChallengeView: View {
                                 .font(.title2)
                                 .fontWeight(.heavy)
                                 .foregroundColor(.white)
-                            Spacer().frame(width: 60)
-                            Text("User ID: \(challenge.userId)")
-                                .font(.title2)
-                                .fontWeight(.heavy)
-                                .foregroundColor(.white)
+                            Spacer().frame(width: 20)
+                            if let user = addedByUser {
+                                Text(user.userName)
+                                    .font(.title2)
+                                    .fontWeight(.heavy)
+                                    .foregroundColor(.white)
+                            } else {
+                                Text("Unknown user")
+                                    .font(.title2)
+                                    .fontWeight(.heavy)
+                                    .foregroundColor(.white)
+                            }
                         }
                     }
                     .padding(.horizontal, 90)
@@ -49,25 +57,28 @@ struct AdminChallengeView: View {
                     
                     HStack(spacing: 10) {
                         Button(action: {
-                           //implement accept button
+                           // Implement accept button
                         }) {
                             Text("Accept")
                         }
-                        .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.greenColor)).opacity(0.9)
+                        .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.greenColor))
+                        .opacity(0.9)
                         
                         Button(action: {
-                            //implement decline button
+                            // Implement decline button
                         }) {
                             Text("Decline")
                         }
-                        .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.redColor)).opacity(0.9)
+                        .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.redColor))
+                        .opacity(0.9)
                     }
                     .padding(.bottom, 30)
                     
                     NavigationLink(destination: ChallengeRow()) {
-                        Text("Back to panel").frame(width: 300)
+                        Text("Back to panel")
                     }
-                    .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.coolWhiteColor)).frame(width: 300)
+                    .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.coolWhiteColor))
+                    .frame(width: 300)
                     .padding(.bottom, 30)
                 }
             }
@@ -81,24 +92,34 @@ struct AdminChallengeView: View {
     
     private func loadChallenge() async {
         do {
-            print("wowowowowowo")
             challenge = try await Factory.createChallengeService().getChallengeById(challengeId: challengeId)
-            isLoading = false
-            print("id")
-            print(challenge?.id )
-            print("lat: ")
-            print(challenge?.latitude)
-            print("long")
+            if let userId = challenge?.userId {
+                do {
+                    addedByUser = try await Factory.createUserService().getUserById(userId: userId)
+                } catch let DecodingError.dataCorrupted(context) {
+                    print("Data corrupted: \(context.debugDescription)")
+                } catch let DecodingError.keyNotFound(key, context) {
+                    print("Key '\(key)' not found: \(context.debugDescription)")
+                } catch let DecodingError.typeMismatch(type, context) {
+                    print("Type mismatch for type '\(type)': \(context.debugDescription)")
+                } catch let DecodingError.valueNotFound(value, context) {
+                    print("Value '\(value)' not found: \(context.debugDescription)")
+                } catch {
+                    print("Unknown decoding error: \(error)")
+                }
             
+                print(addedByUser)
+
+            }
+            isLoading = false
         } catch {
-            print("wiwiwiwiwi")
             self.error = error.localizedDescription
-            print(error)
+            isLoading = false
         }
     }
 }
 
 
 #Preview {
-    AdminChallengeView(challengeId: 15)
+    AdminChallengeView(challengeId: 18)
 }
