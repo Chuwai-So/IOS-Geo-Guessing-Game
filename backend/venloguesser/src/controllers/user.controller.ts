@@ -19,11 +19,27 @@ import {
 } from '@loopback/rest';
 import {User} from '../models';
 import {UserRepository} from '../repositories';
+import {PasswordHasher} from '../services/hash.password.bcryptjs';
+import {MyUserService} from '@loopback/authentication-jwt/src/services/user.service';
+import {Credentials} from '@loopback/authentication-jwt';
+import {authenticate, TokenService} from '@loopback/authentication';
+import {TokenServiceBindings, UserServiceBindings} from '@loopback/authentication-jwt';
+import {UserProfile, SecurityBindings, securityId} from '@loopback/security';
+import {inject} from '@loopback/core';
+
 
 export class UserController {
   constructor(
     @repository(UserRepository)
     public userRepository : UserRepository,
+    @inject(TokenServiceBindings.TOKEN_SERVICE)
+    public jwtService: TokenService,
+    @inject(UserServiceBindings.USER_SERVICE)
+    public userService: MyUserService,
+    @inject('services.hasher')
+    public passwordHasher: PasswordHasher,
+    @inject(SecurityBindings.USER, {optional: true})
+    public user: UserProfile,
   ) {}
 
   @post('/users')
@@ -161,6 +177,91 @@ export class UserController {
       throw new HttpErrors.NotFound(`User with email ${email} not found.`);
     }
     return user;
+  }
+
+  @post('/signup', {
+    responses: {
+      '200': {
+        description: 'User',
+        content: {
+          'application/json': {
+            schema: getModelSchemaRef(User, {exclude: ['password']}),
+          },
+        },
+      },
+    },
+  })
+  async signUp(
+    @requestBody({
+      content: {
+        'application/json': {
+          schema: getModelSchemaRef(User, {
+            title: 'NewUser',
+            exclude: ['id'],
+          }),
+        },
+      },
+    })
+      newUserRequest: Omit<User, 'id'>,
+  ): Promise<User> {
+    // Hash the user's password
+    newUserRequest.password = await this.passwordHasher.hashPassword(
+      newUserRequest.password,
+    );
+
+    // Create the new user
+    const savedUser = await this.userRepository.create(newUserRequest);
+
+    // Exclude the password before returning the user
+    return this.userRepository.findById(savedUser.id, {
+      fields: {password: false},
+    });
+  }
+
+  @post('/users/login', {
+    responses: {
+      '200': {
+        description: 'Token',
+        content: {
+          'application/json': {
+            schema: {
+              type: 'object',
+              properties: {
+                token: {type: 'string'},
+              },
+            },
+          },
+        },
+      },
+    },
+  })
+  async login(
+    @requestBody({
+      content: {
+        'application/json': {
+          schema: {
+            type: 'object',
+            required: ['email', 'password'],
+            properties: {
+              email: {type: 'string'},
+              password: {type: 'string'},
+            },
+          },
+        },
+      },
+    })
+      credentials: Credentials,
+  ): Promise<{token: string}> {
+    // Verify the user's credentials
+    const user = await this.userService.verifyCredentials(credentials);
+
+    // Convert a User object into a UserProfile object
+    const userProfile = this.userService.convertToUserProfile(user);
+
+    // Create a JSON Web Token based on the user profile
+    const token = await this.jwtService.generateToken(userProfile);
+
+    return {token};
   }
 
 
