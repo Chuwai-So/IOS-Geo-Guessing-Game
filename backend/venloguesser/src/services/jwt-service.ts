@@ -1,7 +1,7 @@
 import {TokenService} from '@loopback/authentication';
 import {UserProfile, securityId} from '@loopback/security';
 import {inject} from '@loopback/core';
-import {TokenServiceBindings} from '@loopback/authentication-jwt';
+import {TokenServiceBindings} from '../keys';
 import * as jwt from 'jsonwebtoken';
 
 
