@@ -6,7 +6,7 @@ import * as jwt from 'jsonwebtoken';
 
 
 export class JWTService implements TokenService{
-  @inject(TokenServiceBindings.TOKEN_SERVICE)
+  @inject(TokenServiceBindings.TOKEN_SECRET)
   private jwtSecret: string;
 
   @inject(TokenServiceBindings.TOKEN_EXPIRES_IN)
