@@ -2,7 +2,7 @@ import {UserService} from '@loopback/authentication';
 import {repository} from '@loopback/repository';
 import {UserRepository} from '../repositories';
 import {User} from '../models';
-import {Credentials} from '@loopback/authentication-jwt';
+import {Credentials} from '../repositories';
 import {HttpErrors} from '@loopback/rest';
 import {inject} from '@loopback/core';
 import {PasswordHasher} from './hash.password.bcryptjs';

@@ -20,10 +20,10 @@ import {
 import {User} from '../models';
 import {UserRepository} from '../repositories';
 import {PasswordHasher} from '../services/hash.password.bcryptjs';
-import {MyUserService} from '../services/user.service';
-import {Credentials} from '@loopback/authentication-jwt';
+import {UserService} from '@loopback/authentication';
+import {Credentials} from '../repositories';
 import {authenticate, TokenService} from '@loopback/authentication';
-import {TokenServiceBindings, UserServiceBindings} from '@loopback/authentication-jwt';
+import {PasswordHasherBindings, TokenServiceBindings, UserServiceBindings} from '../keys';
 import {UserProfile, SecurityBindings, securityId} from '@loopback/security';
 import {inject} from '@loopback/core';
 
@@ -35,8 +35,8 @@ export class UserController {
     @inject(TokenServiceBindings.TOKEN_SERVICE)
     public jwtService: TokenService,
     @inject(UserServiceBindings.USER_SERVICE)
-    public userService: MyUserService,
-    @inject('services.hasher')
+    public userService: UserService<User, Credentials>,
+    @inject(PasswordHasherBindings.PASSWORD_HASHER)
     public passwordHasher: PasswordHasher,
     @inject(SecurityBindings.USER, {optional: true})
     public user: UserProfile,
