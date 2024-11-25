@@ -179,6 +179,37 @@ export class UserController {
     return user;
   }
 
+  @authenticate('jwt')
+  @get('/whoami', {
+    responses: {
+      '200': {
+        description: 'Current User Profile',
+        content: {
+          'application/json': {
+            schema: {
+              type: 'object',
+              properties: {
+                [securityId]: {type: 'string'},
+                name: {type: 'string'},
+                email: {type: 'string'},
+                // Include other properties as needed
+              },
+            },
+          },
+        },
+      },
+    },
+  })
+  async whoAmI(
+    @inject(SecurityBindings.USER)
+      currentUserProfile: UserProfile,
+  ): Promise<UserProfile> {
+    return currentUserProfile;
+  }
+
+
+
+
   @post('/signup', {
     responses: {
       '200': {
