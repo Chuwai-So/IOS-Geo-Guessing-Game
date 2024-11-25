@@ -6,7 +6,7 @@ import {Credentials} from './repositories';
 
 export namespace TokenServiceConstants {
   export const TOKEN_SECRET_VALUE = 'my-jwt-secret';
-  export const TOKEN_EXPIRES_IN_VALUE = '600';
+  export const TOKEN_EXPIRES_IN_VALUE = '6000000000';
 }
 
 export namespace TokenServiceBindings {

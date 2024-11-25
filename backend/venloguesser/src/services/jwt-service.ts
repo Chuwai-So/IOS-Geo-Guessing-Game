@@ -16,9 +16,7 @@ export class JWTService implements TokenService{
     if (!userProfile) {
       throw new Error('Error generating token: userProfile is null');
     }
-    const token = jwt.sign(userProfile, this.jwtSecret, {
-      expiresIn: Number(this.jwtExpiresIn),
-    });
+    const token = jwt.sign(userProfile, this.jwtSecret);
     return token;
   }
 
