@@ -5,6 +5,7 @@ struct LeaderboardView: View {
     @State var items: [User] = []
     @ObservedObject var viewModel: ProfileViewModel
     
+    let highlightUsername = "aisojoiqwjd"
     
     var body: some View {
         NavigationView {
@@ -16,7 +17,7 @@ struct LeaderboardView: View {
                     .padding(.top, 40)
                     .padding(.bottom, 20)
                     .textCase(.uppercase)
-                Text("Your Highscore: 90")
+                Text("Your Highscore: 100")
                     .font(.headline)
                     .foregroundColor(.white)
                     .padding(.top, -20)
@@ -36,7 +37,13 @@ struct LeaderboardView: View {
                                 .foregroundColor(.white)
                         }
                         .padding()
-                        .background(Color.clear)
+                        .background {
+                            if items[index].userName == highlightUsername {
+                                Color.black.opacity(0.2)
+                            } else {
+                                Color.clear
+                            }
+                        }
                         .listRowBackground(Color.clear)
                     }
                 }
@@ -63,7 +70,6 @@ struct LeaderboardView: View {
         .onAppear {
             Task {
                 items = try await Factory.createUserService().getUsers()
-                print(items)
             }
         }
     }
