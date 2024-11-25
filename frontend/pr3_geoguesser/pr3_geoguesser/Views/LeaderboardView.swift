@@ -2,9 +2,9 @@ import SwiftUI
 
 struct LeaderboardView: View {
     
-    let items = ["Player 1", "Player 2", "Player 3", "Player 4", "Player 5"]
+    @State var items: [User] = []
     @ObservedObject var viewModel: ProfileViewModel
-
+    
     
     var body: some View {
         NavigationView {
@@ -29,7 +29,7 @@ struct LeaderboardView: View {
                             Text("\(index + 1).")
                                 .foregroundColor(.white)
                                 .fontWeight(.bold)
-                            Text(items[index])
+                            Text(items[index].userName)
                                 .foregroundColor(.white)
                             Spacer()
                             Text("100")
@@ -60,6 +60,12 @@ struct LeaderboardView: View {
                 .edgesIgnoringSafeArea(.all))
         }
         .navigationBarBackButtonHidden(true)
+        .onAppear {
+            Task {
+                items = try await Factory.createUserService().getUsers()
+                print(items)
+            }
+        }
     }
 }
 
