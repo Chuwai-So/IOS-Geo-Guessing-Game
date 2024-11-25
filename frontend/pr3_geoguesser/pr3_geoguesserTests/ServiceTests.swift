@@ -37,7 +37,7 @@ class ServiceTest: XCTestCase {
         
         let newUser = User(
             id: nil,
-            email: "userEmail",
+            email: "veryCoolSuperUniqueNotExistingEmail@gmail.com",
             userName: "Louis",
             password: "password",
             highestScore: 0,
@@ -50,6 +50,8 @@ class ServiceTest: XCTestCase {
             let user = try await userService.insertUser(user: newUser)
             XCTAssertNotNil(user, "User ID should not be nil")
         }
+        
+        try await userService.deleteUser(user: newUser)
     }
     
     func testGetUserById() async throws {

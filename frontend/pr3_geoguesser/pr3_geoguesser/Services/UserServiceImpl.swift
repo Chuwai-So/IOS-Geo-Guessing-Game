@@ -26,7 +26,7 @@ class UserServiceImpl : UserServiceProtocol{
     }
     
     func insertUser(user: User) async throws -> User {
-        guard let url = URL(string: "\(basicURL)/users") else {
+        guard let url = URL(string: "\(basicURL)/signup") else {
             throw RequestError.invalidURL
         }
         // Prepare JSON data

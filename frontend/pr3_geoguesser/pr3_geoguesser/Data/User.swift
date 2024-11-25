@@ -2,7 +2,7 @@ struct User : Codable{
     var id: Int?
     var email: String
     var userName: String
-    var password: String
+    var password: String?
     var highestScore: Int
     var isAdmin: Bool
     var userChallenges: [Challenge] = []
