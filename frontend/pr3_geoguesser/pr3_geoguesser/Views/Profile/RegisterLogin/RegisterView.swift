@@ -99,7 +99,7 @@ struct RegisterView: View {
         func registerUser() async {
             
             let newUser = User(
-                id: nil, // Server might generate this, so 0 is a placeholder
+                id: nil, // gets generated in DB
                 email: email,
                 userName: username,
                 password: password,
