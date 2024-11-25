@@ -62,6 +62,7 @@ struct ItemView: View {
 
 struct AdminMenuView: View {
     @ObservedObject var viewModel: ProfileViewModel
+    @ObservedObject var accessControl: AccessControlManager
 
     var applications: [Application] = [
         Application(image: UIImage(named: "image1"), location: "New York"),
@@ -71,56 +72,86 @@ struct AdminMenuView: View {
 
     var body: some View {
         NavigationView {
-            ZStack {
-                LinearGradient(
-                    gradient: Gradient(colors: [ColorsEnum.purpleColor, ColorsEnum.aquaColor]),
-                    startPoint: .top,
-                    endPoint: .bottom
-                )
-                .edgesIgnoringSafeArea(.all)
-                
-                ScrollView {
-                    VStack(spacing: 20) {
-                        // Home Button with Back Button Hidden
-                        NavigationLink(destination: HomeView(viewModel: viewModel).navigationBarBackButtonHidden(true)) {
-                            Text("Home")
-                                .font(.headline)
-                                .foregroundColor(.white)
-                        }
-                        .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor))
+            if accessControl.isLocked {
+                VStack {
+                    ZStack {
+                        LinearGradient(
+                            gradient: Gradient(colors: [ColorsEnum.purpleColor, ColorsEnum.aquaColor]),
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                        .edgesIgnoringSafeArea(.all)
 
-                        if applications.isEmpty {
-                            Text("No applications at the moment")
-                                .font(.headline)
+                        VStack(spacing: 20) { 
+                            Text("Access Denied")
+                                .font(.title)
+                                .foregroundColor(.red)
                                 .padding()
-                                .foregroundColor(.gray)
-                        } else {
-                            ForEach(applications.indices, id: \.self) { index in
-                                ItemView(
-                                    image: applications[index].image,
-                                    location: applications[index].location,
-                                    onAccept: {
-                                        // challenge should get saved in the database to be accessable in the game and the application should get deleted -> user should get a push notification that the application got accepted
-                                        print("Accepted application for \(applications[index].location)")
-                                    },
-                                    onDeny: {
-                                        // challlenge should get deleted from the databes and the application gets deleted -> user should get a push notification that the application got denied
-                                        print("Denied application for \(applications[index].location)")
-                                    }
-                                )
+
+                            NavigationLink(destination: HomeView(viewModel: viewModel)) {
+                                Text("Go to Home")
+                                    .bold()
+                                    .textCase(.uppercase)
+                                    .foregroundColor(.white)
+                            }
+                            .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor))
+                        }
+                        .padding()
+                    }
+                }
+            } else {
+                ZStack {
+                    LinearGradient(
+                        gradient: Gradient(colors: [.purple, .blue]),
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                    .edgesIgnoringSafeArea(.all)
+
+                    ScrollView {
+                        VStack(spacing: 20) {
+                            NavigationLink(destination: Text("Home View")) {
+                                Text("Home")
+                                    .font(.headline)
+                                    .foregroundColor(.white)
+                            }
+                            .buttonStyle(PlainButtonStyle())
+                            .padding()
+                            .background(Color.orange)
+                            .cornerRadius(10)
+
+                            if applications.isEmpty {
+                                Text("No applications at the moment")
+                                    .font(.headline)
+                                    .padding()
+                                    .foregroundColor(.gray)
+                            } else {
+                                ForEach(applications.indices, id: \.self) { index in
+                                    ItemView(
+                                        image: applications[index].image,
+                                        location: applications[index].location,
+                                        onAccept: {
+                                            print("Accepted application for \(applications[index].location)")
+                                        },
+                                        onDeny: {
+                                            print("Denied application for \(applications[index].location)")
+                                        }
+                                    )
+                                }
                             }
                         }
+                        .padding()
                     }
-                    .padding()
                 }
+                .navigationBarBackButtonHidden(true)
             }
-         
-        } .navigationBarBackButtonHidden(true)
+        }
     }
 }
 
+// Preview for testing
 struct ContentView_Previews: PreviewProvider {
     static var previews: some View {
-        AdminMenuView(viewModel: ProfileViewModel())
+        AdminMenuView(viewModel: ProfileViewModel(), accessControl: AccessControlManager())
     }
 }
