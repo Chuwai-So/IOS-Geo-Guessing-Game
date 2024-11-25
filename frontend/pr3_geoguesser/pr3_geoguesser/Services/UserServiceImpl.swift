@@ -134,7 +134,7 @@ class UserServiceImpl : UserServiceProtocol{
         }
     
         func getUserById(userId: Int) async throws -> User{
-        
+            print("test")
             guard let url = URL(string: "\(basicURL)/users/\(userId)") else{
                 throw RequestError.invalidURL
             }
@@ -151,6 +151,7 @@ class UserServiceImpl : UserServiceProtocol{
                 throw RequestError.httpError(statusCode: httpResponse.statusCode)
             }
             let user = try JSONDecoder().decode(User.self, from: data)
+            print("test2")
             return user
         }
     

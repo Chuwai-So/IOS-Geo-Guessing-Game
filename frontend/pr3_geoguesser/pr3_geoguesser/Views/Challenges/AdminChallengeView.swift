@@ -35,28 +35,46 @@ struct AdminChallengeView: View {
                         
                         
                         HStack {
-                            
                             Text("Added by:")
                                 .font(.title3)
                                 .fontWeight(.heavy)
                                 .foregroundColor(.white)
                             Spacer().frame(width: 20)
+
                             if let user = addedByUser {
                                 Text(user.userName)
                                     .font(.title3)
                                     .fontWeight(.heavy)
                                     .foregroundColor(.white)
                             } else {
-                                Text("Unknown user")
+                                Text("Fetching user...")
                                     .font(.title3)
                                     .fontWeight(.heavy)
                                     .foregroundColor(.white)
+                                    .onAppear {
+                                        Task {
+                                            do {
+                                                addedByUser = try await getUser(for: challenge.userId)
+                                            } catch {
+                                                print("Failed to fetch user: \(error.localizedDescription)")
+                                            }
+                                        }
+                                    }
                             }
                         }
+
                         Spacer().frame(height: 0)
                         HStack(spacing: 20) {
                             Button(action: {
-                                //approveChallenge(challengeId: <#T##Int#>)
+                                Task {
+                                            do {
+                                                guard let challengeId = challenge.id else { return }
+                                                let updatedChallenge = try await approveChallenge(challengeId: challengeId)
+                                                print("Challenge approved: \(updatedChallenge)")
+                                            } catch {
+                                                print("Failed to approve challenge: \(error.localizedDescription)")
+                                            }
+                                        }
                             }) {
                                 Text("Accept")
                             }
@@ -99,6 +117,7 @@ struct AdminChallengeView: View {
             self.error = error.localizedDescription
             isLoading = false
         }
+        print("hahaa")
     }
     
     private func getUser(for userId: Int) async throws -> User {
@@ -148,7 +167,14 @@ func approveChallenge(challengeId: Int) async throws -> Challenge {
         Factory.createChallengeService()
         .updateChallenge(challenge: challenge)
         
+    let alert = await UIAlertController(title: "Success!", message: "Challenge accepted successfully", preferredStyle: .alert)
+    await alert.addAction(UIAlertAction(title: "Back to home", style: .default, handler: nil))
+    await alert.addAction(UIAlertAction(title: "Back to challenges", style: .default, handler: nil))
+
+//continue the mf alert guy bruh
+    print("doopa")
         return updatedChallenge
+    
     }
 
 

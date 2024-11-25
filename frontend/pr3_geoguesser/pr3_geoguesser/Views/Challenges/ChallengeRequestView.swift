@@ -35,7 +35,8 @@ struct ChallengeRequestView: View {
                         
                     
                     
-                    NavigationLink(destination: HomeView(viewModel: viewModel)) {
+                    NavigationLink(destination: HomeView(viewModel: viewModel)
+                        .navigationBarBackButtonHidden(true)) {
                         
                         Text("Go back to Home")
                     }
