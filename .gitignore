@@ -299,8 +299,4 @@ xcuserdata/
 
 # Obisidian
 .obsidian
-frontend/pr3_geoguesser/pr3_geoguesser.xcodeproj/project.pbxproj
-
-frontend/pr3_geoguesser/pr3_geoguesser.xcodeproj/xcshareddata/xcschemes/pr3_geoguesser.xcscheme
-
-frontend/pr3_geoguesser/pr3_geoguesser.xcodeproj/xcshareddata/xcschemes/pr3_geoguesserTests.xcscheme
+frontend/pr3_geoguesser/pr3_geoguesser.xcodeproj

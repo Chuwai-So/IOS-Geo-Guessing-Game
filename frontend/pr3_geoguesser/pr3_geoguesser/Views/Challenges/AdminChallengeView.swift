@@ -151,6 +151,7 @@ func approveChallenge(challengeId: Int) async throws -> Challenge {
         return updatedChallenge
     }
 
+
 #Preview {
     AdminChallengeView(challengeId: 18)
 }

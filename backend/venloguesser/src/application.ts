@@ -9,9 +9,20 @@ import {RestApplication} from '@loopback/rest';
 import {ServiceMixin} from '@loopback/service-proxy';
 import path from 'path';
 import {MySequence} from './sequence';
-import {AuthenticationComponent} from '@loopback/authentication';
-import {JWTAuthenticationComponent,  UserServiceBindings,} from '@loopback/authentication-jwt';
+import {AuthenticationComponent, registerAuthenticationStrategy} from '@loopback/authentication';
+import {MyUserService} from './services/user.service';
+import {
+  JWTAuthenticationStrategy
+} from './jwt-strategy';
+import {
+  TokenServiceBindings,
+  TokenServiceConstants,
+  UserServiceBindings,
+  PasswordHasherBindings,
+} from './keys';
+import {JWTService} from './services/jwt-service';
 import {DbDataSource} from './datasources';
+import {BcryptHasher} from './services/hash.password.bcryptjs';
 
 
 export {ApplicationConfig};
@@ -23,10 +34,20 @@ export class VenloguesserApplication extends BootMixin(
     super(options);
 
     // Set up the custom sequence
+     this.sequence(MySequence);
+
      this.component(AuthenticationComponent);
-     this.component(JWTAuthenticationComponent);
-     this.dataSource(DbDataSource, UserServiceBindings.DATASOURCE_NAME);
-    this.sequence(MySequence);
+
+    registerAuthenticationStrategy(this, JWTAuthenticationStrategy);
+
+    this.dataSource(DbDataSource);
+
+    this.bind(TokenServiceBindings.TOKEN_SECRET).to(TokenServiceConstants.TOKEN_SECRET_VALUE);
+    this.bind(TokenServiceBindings.TOKEN_EXPIRES_IN).to(TokenServiceConstants.TOKEN_EXPIRES_IN_VALUE);
+    this.bind(TokenServiceBindings.TOKEN_SERVICE).toClass(JWTService);
+    this.bind(UserServiceBindings.USER_SERVICE).toClass(MyUserService);
+    this.bind(PasswordHasherBindings.PASSWORD_HASHER).toClass(BcryptHasher);
+
 
     // Set up default home page
     this.static('/', path.join(__dirname, '../public'));
