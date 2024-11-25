@@ -70,7 +70,7 @@ class ChallengeServiceImpl : ChallengeServiceProtocol {
         // Encode to base64
         let url = data.base64EncodedString()
         print("start")
-        print(url)
+       // print(url)
         print("end")
         return url
     }
