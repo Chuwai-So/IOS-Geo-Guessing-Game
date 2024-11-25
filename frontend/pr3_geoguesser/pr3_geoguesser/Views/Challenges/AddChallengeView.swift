@@ -151,10 +151,12 @@ struct AddChallengeView: View {
                     .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor))
                     .padding(.horizontal, 20)
                     .background(
-                        NavigationLink(destination: ChallengeRequestView(viewModel: viewModel), isActive: $navigateToNextView) {
-                            EmptyView() // Use an empty view to handle the navigation link
-                        }  .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor))
-                    )
+                                            NavigationLink(destination: ChallengeRequestView(viewModel: viewModel)
+                                                .navigationBarBackButtonHidden(true),
+                                                           isActive: $navigateToNextView) {
+                                                EmptyView()
+                                            }
+                                        )
                 }
                 // Home Button with Back Button Hidden
                 NavigationLink(destination: HomeView(viewModel: viewModel).navigationBarBackButtonHidden(true)) {
