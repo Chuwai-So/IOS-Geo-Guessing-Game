@@ -23,6 +23,8 @@ import {
 import {JWTService} from './services/jwt-service';
 import {DbDataSource} from './datasources';
 import {BcryptHasher} from './services/hash.password.bcryptjs';
+//import {SecuritySchemeObject, ReferenceObject} from '@loopback/openapi-v3';
+
 
 
 export {ApplicationConfig};
@@ -48,6 +50,8 @@ export class VenloguesserApplication extends BootMixin(
     this.bind(UserServiceBindings.USER_SERVICE).toClass(MyUserService);
     this.bind(PasswordHasherBindings.PASSWORD_HASHER).toClass(BcryptHasher);
 
+    this.addSecuritySpec();
+
 
     // Set up default home page
     this.static('/', path.join(__dirname, '../public'));
@@ -68,5 +72,29 @@ export class VenloguesserApplication extends BootMixin(
         nested: true,
       },
     };
+  }
+  addSecuritySpec(): void {
+    this.api({
+      openapi: '3.0.0',
+      info: {title: 'Your API', version: '1.0.0'},
+      paths: {},
+      components: {
+        securitySchemes: {
+          // Define the security scheme for JWT
+          jwt: {
+            type: 'http',
+            scheme: 'bearer',
+            bearerFormat: 'JWT',
+          },
+        },
+      },
+      security: [
+        {
+          // Apply the security scheme globally
+          jwt: [],
+        },
+      ],
+      servers: [{url: '/'}],
+    });
   }
 }
