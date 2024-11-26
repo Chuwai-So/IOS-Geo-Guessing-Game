@@ -2,7 +2,7 @@ import SwiftUI
 
 struct HomeView: View {
     @ObservedObject var viewModel: ProfileViewModel
-    @ObservedObject var accessControl = AccessControlManager() // Provide an instance of AccessControlManager
+    @ObservedObject var accessControl = AccessControlManager()
 
     var body: some View {
         NavigationView {
