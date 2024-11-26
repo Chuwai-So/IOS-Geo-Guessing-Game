@@ -24,20 +24,20 @@ struct ProfileSettingsView: View {
                     VStack {
                         ProfileSettingsImage(uiImage: viewModel.profileImage, frameSize: 200)
                         
-                        Spacer().frame(height: 50)
+                        Spacer().frame(height: 40)
                         
                         Button(action: {
                             showActionSheet = true
                         }) {
                             Text("Change")
                         }
-                        .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor))
+                        .buttonStyle(UIGameButton(backgroundColor: .black.opacity(0.1)))
                     }
-                    .frame(height: 280)
+                    .frame(height: 250)
                     
-                    Spacer().frame(height: 10)
+                    Spacer().frame(height: 20)
                     
-                    VStack {
+                    VStack(spacing: 20) {
                         // High Score
                         HStack {
                             Text("High Score:")
@@ -48,7 +48,6 @@ struct ProfileSettingsView: View {
                             Text("12345") // Replace with dynamic value
                                 .foregroundColor(.white)
                         }
-                        .frame(height: 60)
                         .padding(.horizontal, 40)
                         
                         // Username
@@ -67,19 +66,38 @@ struct ProfileSettingsView: View {
                             .frame(width: 80)
                         }
                         .padding(.horizontal, 40)
+                        
+                        HStack {
+                            Text("*******")
+                                .font(.headline)
+                                .fontWeight(.heavy)
+                                .foregroundColor(.white)
+                            Spacer()
+                            Button(action: {
+                                print("password changed")
+                            }) {
+                                Text("Change")
+                            }
+                            .buttonStyle(UISettingsButton(backgroundColor: ColorsEnum.redColor))
+                            .frame(width: 80)
+                        }
+                        .padding(.horizontal, 40)
+                        
                     }
                     .frame(width: 350)
                     
-                    Spacer().frame(height: 20)
+                    Spacer().frame(height: 40)
                     
                     // Buttons at the bottom
                     VStack(spacing: 15) {
                         Button(action: {
-                            print("password changed")
+                            Task {
+                                try await saveProfilePicture()
+                            }
                         }) {
-                            Text("Change Password")
+                            Text("Save changes")
                         }
-                        .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.redColor)).opacity(0.9)
+                        .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor)).opacity(0.9)
                         
                         NavigationLink(destination: HomeView(viewModel: viewModel)) {
                             Text("Back Home")
@@ -110,6 +128,28 @@ struct ProfileSettingsView: View {
             }
         }
         .navigationBarBackButtonHidden(true)
+    }
+    
+    func saveProfilePicture() async {
+        guard let profileImage = viewModel.profileImage else {
+            print("No profile image selected")
+            return
+        }
+        do {
+            let imageURLString = try await Factory.createChallengeService().translateURL(image: profileImage)
+            
+            var userToChange = try await Factory.createUserService().getUserById(userId: 4)
+            
+            //userToChange.pfpUrl = imageURLString
+            userToChange.pfpUrl = "insertedFromApp2"
+            
+            try await Factory.createUserService().updateUser(user: userToChange)
+            
+            print("Successfully updated user profile picture!")
+            
+        } catch {
+            print("Error translating image: \(error)")
+        }
     }
 }
 

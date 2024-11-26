@@ -72,88 +72,86 @@ class UserServiceImpl : UserServiceProtocol{
             throw RequestError.httpError(statusCode: httpResponse.statusCode)
         }
     }
-        
-        
-        func updateUser(user: User) async throws -> User{
-            // this one checks if there is an actual int and not nil
-            guard let userId: Int = user.id else{
-                throw RequestError.missingData
-            }
-            //check the url
-            guard let url = URL(string: "\(basicURL)/users/\(userId)") else{
-                throw RequestError.invalidURL
-            }
-            
-            //define the url
-            var request = URLRequest(url: url)
-            request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-            request.httpMethod = "PATCH"
-            
-            //encode the data to patch
-            let encoded = try? JSONEncoder().encode(user)
-            request.httpBody = encoded
-            //Do the request with a DataTask
-            let (_, response) = try await URLSession.shared.data(for: request)
-            
-            guard let httpResponse = response as? HTTPURLResponse else {
-                throw RequestError.httpError(statusCode: -1) // Default to a value like -1 if casting fails
-            }
-            
-            guard 200..<300 ~= httpResponse.statusCode else {
-                throw RequestError.httpError(statusCode: httpResponse.statusCode)
-            }
-            
     
-            let updatedUser = try await getUserById(userId: userId)
-            
-            return updatedUser
+    
+    func updateUser(user: User) async throws -> User{
+        // this one checks if there is an actual int and not nil
+        guard let userId: Int = user.id else{
+            throw RequestError.missingData
+        }
+        //check the url
+        guard let url = URL(string: "\(basicURL)/users/\(userId)") else{
+            throw RequestError.invalidURL
         }
         
-
-        func updateHighScore(user: User, score: Int) async throws -> User?{
-            guard let userId: Int = user.id else{
-                throw RequestError.missingData
-            }
-            let oldUser = try await getUserById(userId: userId)
-            if (oldUser.highestScore >= score){
-                return oldUser
-            }
-            
-            let newUser = User(
-                id: oldUser.id,
-                email: oldUser.email,
-                userName: oldUser.userName,
-                password: oldUser.password,
-                highestScore: score,
-                isAdmin: oldUser.isAdmin,
-                userChallenges: oldUser.userChallenges,
-                pfpUrl: oldUser.pfpUrl
-            )
-            
-            return try await updateUser(user: user)
+        //define the url
+        var request = URLRequest(url: url)
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpMethod = "PATCH"
+        
+        //encode the data to patch
+        let encoded = try? JSONEncoder().encode(user)
+        request.httpBody = encoded
+        //Do the request with a DataTask
+        let (_, response) = try await URLSession.shared.data(for: request)
+        
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw RequestError.httpError(statusCode: -1) // Default to a value like -1 if casting fails
         }
+        
+        guard 200..<300 ~= httpResponse.statusCode else {
+            throw RequestError.httpError(statusCode: httpResponse.statusCode)
+        }
+        
+        
+        let updatedUser = try await getUserById(userId: userId)
+        
+        return updatedUser
+    }
     
-        func getUserById(userId: Int) async throws -> User{
-            print("test")
-            guard let url = URL(string: "\(basicURL)/users/\(userId)") else{
-                throw RequestError.invalidURL
-            }
-            
-            //actual request
-            let (data, response) = try await URLSession.shared.data(from: url)
-            
-            //if request did not work -> error
-            guard let httpResponse = response as? HTTPURLResponse else {
-                throw RequestError.httpError(statusCode: -1) // Default to a value like -1 if casting fails
-            }
-
-            guard 200..<300 ~= httpResponse.statusCode else {
-                throw RequestError.httpError(statusCode: httpResponse.statusCode)
-            }
-            let user = try JSONDecoder().decode(User.self, from: data)
-            print("test2")
-            return user
+    
+    func updateHighScore(user: User, score: Int) async throws -> User?{
+        guard let userId: Int = user.id else{
+            throw RequestError.missingData
         }
+        let oldUser = try await getUserById(userId: userId)
+        if (oldUser.highestScore >= score){
+            return oldUser
+        }
+        
+        let newUser = User(
+            id: oldUser.id,
+            email: oldUser.email,
+            userName: oldUser.userName,
+            password: oldUser.password,
+            highestScore: score,
+            isAdmin: oldUser.isAdmin,
+            userChallenges: oldUser.userChallenges,
+            pfpUrl: oldUser.pfpUrl
+        )
+        
+        return try await updateUser(user: user)
+    }
+    
+    func getUserById(userId: Int) async throws -> User{
+        guard let url = URL(string: "\(basicURL)/users/\(userId)") else{
+            throw RequestError.invalidURL
+        }
+        
+        //actual request
+        let (data, response) = try await URLSession.shared.data(from: url)
+        
+        //if request did not work -> error
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw RequestError.httpError(statusCode: -1) // Default to a value like -1 if casting fails
+        }
+        
+        guard 200..<300 ~= httpResponse.statusCode else {
+            throw RequestError.httpError(statusCode: httpResponse.statusCode)
+        }
+        let user = try JSONDecoder().decode(User.self, from: data)
+        return user
+    }
     
     func getUserByEmail(email: String) async throws -> User{
         guard let url = URL(string: "\(basicURL)/users/email?email=\(email)") else{
@@ -167,13 +165,13 @@ class UserServiceImpl : UserServiceProtocol{
         guard let httpResponse = response as? HTTPURLResponse else {
             throw RequestError.httpError(statusCode: -1) // Default to a value like -1 if casting fails
         }
-
+        
         guard 200..<300 ~= httpResponse.statusCode else {
             throw RequestError.httpError(statusCode: httpResponse.statusCode)
         }
         let user = try JSONDecoder().decode(User.self, from: data)
         return user
     }
-        
-    }
+    
+}
 
