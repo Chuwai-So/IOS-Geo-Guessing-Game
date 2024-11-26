@@ -172,7 +172,7 @@ class UserServiceImpl : UserServiceProtocol{
         return user
     }
     
-    func logIn(email: String, password: String) async throws -> UserProfile {
+    func logIn(email: String, password: String) async throws -> User {
         // Step 1: Call the login endpoint
         guard let url = URL(string: "\(basicURL)/users/login") else {
             throw RequestError.invalidURL
@@ -226,7 +226,7 @@ class UserServiceImpl : UserServiceProtocol{
         let userProfile = try JSONDecoder().decode(UserProfile.self, from: whoAmIData)
         
         // Return the user profile or any relevant User object
-        return userProfile
+        return getUserByEmail(email: userProfile.email)
     }
     
     
