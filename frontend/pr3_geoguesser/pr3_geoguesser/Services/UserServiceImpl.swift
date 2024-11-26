@@ -52,7 +52,6 @@ class UserServiceImpl : UserServiceProtocol{
         return createdUser
     }
     
-    
     func deleteUser(user: User) async throws {
         guard let url = URL(string: "\(basicURL)/users/\(user.id!)")else{
             throw RequestError.invalidURL
@@ -72,7 +71,6 @@ class UserServiceImpl : UserServiceProtocol{
             throw RequestError.httpError(statusCode: httpResponse.statusCode)
         }
     }
-    
     
     func updateUser(user: User) async throws -> User{
         // this one checks if there is an actual int and not nil
@@ -109,44 +107,6 @@ class UserServiceImpl : UserServiceProtocol{
         return updatedUser
     }
     
-        func getUserById(userId: Int) async throws -> User{
-            guard let url = URL(string: "\(basicURL)/users/\(userId)") else{
-                throw RequestError.invalidURL
-            }
-            
-            //actual request
-            let (data, response) = try await URLSession.shared.data(from: url)
-            
-            //if request did not work -> error
-            guard let httpResponse = response as? HTTPURLResponse else {
-                throw RequestError.httpError(statusCode: -1) // Default to a value like -1 if casting fails
-            }
-
-            guard 200..<300 ~= httpResponse.statusCode else {
-                throw RequestError.httpError(statusCode: httpResponse.statusCode)
-            }
-            let user = try JSONDecoder().decode(User.self, from: data)
-            return user
-        }
-        let oldUser = try await getUserById(userId: userId)
-        if (oldUser.highestScore >= score){
-            return oldUser
-        }
-        
-        let newUser = User(
-            id: oldUser.id,
-            email: oldUser.email,
-            userName: oldUser.userName,
-            password: oldUser.password,
-            highestScore: score,
-            isAdmin: oldUser.isAdmin,
-            userChallenges: oldUser.userChallenges,
-            pfpUrl: oldUser.pfpUrl
-        )
-        
-        return try await updateUser(user: user)
-    }
-    
     func getUserById(userId: Int) async throws -> User{
         guard let url = URL(string: "\(basicURL)/users/\(userId)") else{
             throw RequestError.invalidURL
@@ -165,6 +125,31 @@ class UserServiceImpl : UserServiceProtocol{
         }
         let user = try JSONDecoder().decode(User.self, from: data)
         return user
+    }
+    
+    func updateHighScore(user: User, score: Int) async throws -> User? {
+        
+        guard let userId: Int = user.id else{
+            throw RequestError.missingData
+        }
+        
+        let oldUser = try await getUserById(userId: userId)
+        if (oldUser.highestScore >= score){
+            return oldUser
+        }
+        
+        let newUser = User(
+            id: oldUser.id,
+            email: oldUser.email,
+            userName: oldUser.userName,
+            password: oldUser.password,
+            highestScore: score,
+            isAdmin: oldUser.isAdmin,
+            userChallenges: oldUser.userChallenges,
+            pfpUrl: oldUser.pfpUrl
+        )
+        
+        return try await updateUser(user: user)
     }
     
     func getUserByEmail(email: String) async throws -> User{
@@ -186,7 +171,6 @@ class UserServiceImpl : UserServiceProtocol{
         let user = try JSONDecoder().decode(User.self, from: data)
         return user
     }
-
     
     func logIn(email: String, password: String) async throws -> UserProfile {
         // Step 1: Call the login endpoint
@@ -244,7 +228,7 @@ class UserServiceImpl : UserServiceProtocol{
         // Return the user profile or any relevant User object
         return userProfile
     }
-
-        
-    }
+    
+    
+}
 

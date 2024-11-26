@@ -141,7 +141,7 @@ struct ProfileSettingsView: View {
             var userToChange = try await Factory.createUserService().getUserById(userId: 4)
             
             //userToChange.pfpUrl = imageURLString
-            userToChange.pfpUrl = "insertedFromApp2"
+            userToChange.pfpUrl = "insertedFromApp"
             
             try await Factory.createUserService().updateUser(user: userToChange)
             
