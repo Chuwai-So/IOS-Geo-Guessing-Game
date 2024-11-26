@@ -112,6 +112,8 @@ private func handleLogin() async{
             }
         } else {
             loginStatus = "Invalid email or password."
+            var password = user.password ?? "No password found"
+            print(password)
         }
     } catch {
         loginStatus = "Error: \(error)"

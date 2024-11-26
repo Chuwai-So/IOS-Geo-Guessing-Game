@@ -8,7 +8,7 @@
 import Foundation
 
 class AccessControlManager: ObservableObject {
-    @Published var isNotLoggedIn: Bool = false // grants access to the app when logged in
-    @Published var isLocked: Bool = false // grants access to admin panels if user is admin
+    @Published var isNotLoggedIn: Bool = true // grants access to the app when logged in
+    @Published var isLocked: Bool = true // grants access to admin panels if user is admin
 }
 
