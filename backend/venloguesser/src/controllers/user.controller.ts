@@ -42,6 +42,7 @@ export class UserController {
     public user: UserProfile,
   ) {}
 
+
   @post('/users')
   @response(200, {
     description: 'User model instance',
@@ -73,6 +74,7 @@ export class UserController {
   ): Promise<Count> {
     return this.userRepository.count(where);
   }
+
 
   @get('/users')
   @response(200, {
@@ -127,6 +129,7 @@ export class UserController {
     return this.userRepository.findById(id, filter);
   }
 
+  @authenticate('jwt')
   @patch('/users/{id}')
   @response(204, {
     description: 'User PATCH success',
