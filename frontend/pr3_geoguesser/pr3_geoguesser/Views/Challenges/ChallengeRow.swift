@@ -10,76 +10,110 @@ struct ChallengeRow: View {
     
     var body: some View {
         NavigationView {
-            if accessControl.isLocked {
-                VStack {
-                    ZStack {
-                        LinearGradient(
-                            gradient: Gradient(colors: [ColorsEnum.purpleColor, ColorsEnum.aquaColor]),
-                            startPoint: .top,
-                            endPoint: .bottom
-                        )
-                        .edgesIgnoringSafeArea(.all)
+            ZStack {
+                // Background Gradient
+                LinearGradient(
+                    gradient: Gradient(colors: [ColorsEnum.purpleColor, ColorsEnum.aquaColor]),
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+                .edgesIgnoringSafeArea(.all)
+                
+                if accessControl.isLocked {
+                    // Locked Access Screen
+                    VStack(spacing: 20) {
+                        Spacer().frame(height: 150)
                         
-                        VStack(spacing: 20) {
-                            Text("Access Denied")
-                                .font(.title)
-                                .foregroundColor(.red)
-                                .padding()
-                            
-                            NavigationLink(destination: HomeView(viewModel: viewModel)) {
-                                Text("Go to Home")
-                                    .bold()
-                                    .textCase(.uppercase)
-                                    .foregroundColor(.white)
-                            }
-                            .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor))
+                        Text("Access Denied")
+                            .font(.title)
+                            .foregroundColor(.red)
+                            .padding()
+                        
+                        NavigationLink(destination: HomeView(viewModel: viewModel)) {
+                            Text("Go to Home")
+                                .bold()
+                                .textCase(.uppercase)
+                                .foregroundColor(.white)
                         }
-                        .padding()
+                        .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor))
                     }
-                }
-            } else {
-                VStack {
-                    Text("Pending Challenges")
-                        .font(.title)
-                    
-                    if isLoading {
-                        Text("Loading challenges...")
-                    } else if challenges.isEmpty {
-                        Text("No challenges available.")
-                    } else {
-                        // Scrollable list of challenges
-                        List(challenges, id: \.id) { challenge in
-                            NavigationLink(destination: AdminChallengeView(viewModel: viewModel,
-                                                accessControl:accessControl,
-                                                challengeId: challenge.id ?? 0)) {
-                                HStack {
-                                    Text("ID: \(challenge.id ?? 0)")
-                                        .font(.subheadline)
-                                    
-                                    Spacer().frame(width: 200)
-                                    
-                                    if let imageData = Data(base64Encoded: challenge.imageUrl),
-                                       let image = UIImage(data: imageData) {
-                                        Image(uiImage: image)
-                                            .resizable()
-                                            .scaledToFit()
-                                            .frame(width: 70, height: 70)
+                } else {
+                    VStack(spacing: 20) {
+                        Spacer().frame(height: 80)
+                        
+                        Text("Pending Challenges")
+                            .font(.title)
+                            .fontWeight(.heavy)
+                            .foregroundColor(.white)
+                        
+                        if isLoading {
+                            Text("Loading challenges...")
+                                .foregroundColor(.white)
+                        } else if challenges.isEmpty {
+                            Text("No challenges available.")
+                                .foregroundColor(.white)
+                        } else {
+                            // Scrollable list of challenges
+                            List(challenges, id: \.id) { challenge in
+                                NavigationLink(destination: AdminChallengeView(
+                                    viewModel: viewModel,
+                                    accessControl: accessControl,
+                                    challengeId: challenge.id ?? 0
+                                )) {
+                                    HStack {
+                                        Text("ID: \(challenge.id ?? 0)")
+                                            .font(.headline)
+                                            .foregroundColor(.white)
+                                        
+                                        Spacer()
+                                        
+                                        if let imageData = Data(base64Encoded: challenge.imageUrl),
+                                           let image = UIImage(data: imageData) {
+                                            Image(uiImage: image)
+                                                .resizable()
+                                                .scaledToFit()
+                                                .frame(width: 70, height: 70)
+                                                .clipShape(Circle())
+                                                .overlay(
+                                                    Circle()
+                                                        .stroke(Color.white, lineWidth: 2)
+                                                )
+                                        }
                                     }
+                                    .padding(.vertical, 5)
+                                    .background(Color.black.opacity(0.1))
+                                    .cornerRadius(10)
                                 }
-                                .padding(.vertical, 5)
                             }
+                            .listStyle(PlainListStyle())
+                            .frame(maxHeight: .infinity)
+                            .background(Color.clear)
                         }
-                        .listStyle(PlainListStyle())
+                        
+                        Spacer()
+                        
+                        // Bottom Button
+                        NavigationLink(destination: HomeView(viewModel: viewModel)) {
+                            Text("Back Home")
+                                .frame(maxWidth: .infinity)
+                                .padding()
+                                .background(ColorsEnum.coolWhiteColor)
+                                .foregroundColor(.black)
+                                .cornerRadius(15)
+                                .padding(.horizontal, 20)
+                        }
+                        .buttonStyle(PlainButtonStyle())
+                        .padding(.bottom, 20)
                     }
                 }
-                .onAppear {
-                    Task {
-                        await loadChallenges()
-                    }
-                }.navigationBarBackButtonHidden(true)
             }
-            
+            .onAppear {
+                Task {
+                    await loadChallenges()
+                }
+            }
         }
+        .navigationBarBackButtonHidden(true)
     }
     
     private func loadChallenges() async {
@@ -93,7 +127,6 @@ struct ChallengeRow: View {
         }
     }
 }
-
 
 struct ChallengeRow_Previews: PreviewProvider {
     static var previews: some View {
