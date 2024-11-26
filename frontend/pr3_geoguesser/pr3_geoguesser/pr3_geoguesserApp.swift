@@ -2,12 +2,13 @@
 import SwiftUI
 
 @main
-struct pr3_geoguesserApp: App {
-    @StateObject private var viewModel = ProfileViewModel()
+struct YourApp: App {
+    @StateObject private var accessControlManager = AccessControlManager()
     
     var body: some Scene {
         WindowGroup {
-            HomeView(viewModel: viewModel)
+            LoginView()
+                .environmentObject(accessControlManager) 
         }
-    }   
+    }
 }

@@ -1,8 +1,10 @@
 import SwiftUI
 
 struct HomeView: View {
+    
     @ObservedObject var viewModel: ProfileViewModel
-    @ObservedObject var accessControl = AccessControlManager()
+    @EnvironmentObject var accessControl: AccessControlManager
+
 
     var body: some View {
         NavigationView {
