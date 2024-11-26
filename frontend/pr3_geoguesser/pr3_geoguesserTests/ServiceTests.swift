@@ -144,4 +144,10 @@ class ServiceTest: XCTestCase {
         
         try await userService.deleteUser(user: user)
     }
+    
+    
+    func testTmp() async throws {
+        let userService = Factory.createUserService()
+        try await userService.logIn(email: "Peter", password: "1234")
+    }
 }

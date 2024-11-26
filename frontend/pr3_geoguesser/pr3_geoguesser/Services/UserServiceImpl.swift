@@ -134,7 +134,6 @@ class UserServiceImpl : UserServiceProtocol{
         }
     
         func getUserById(userId: Int) async throws -> User{
-            print("test")
             guard let url = URL(string: "\(basicURL)/users/\(userId)") else{
                 throw RequestError.invalidURL
             }
@@ -151,7 +150,6 @@ class UserServiceImpl : UserServiceProtocol{
                 throw RequestError.httpError(statusCode: httpResponse.statusCode)
             }
             let user = try JSONDecoder().decode(User.self, from: data)
-            print("test2")
             return user
         }
     
@@ -173,6 +171,66 @@ class UserServiceImpl : UserServiceProtocol{
         }
         let user = try JSONDecoder().decode(User.self, from: data)
         return user
+    }
+    
+    struct LoginResponse: Codable{
+        let token: String
+    }
+    struct UserProfile: Codable{
+        let email: String
+        let userName: String
+    }
+    
+    func logIn(email: String, password: String) async throws -> User?{
+        //call the login endpoint
+        guard let url = URL(string: "\(basicURL)/users/login") else{
+            throw RequestError.invalidURL
+        }
+        
+        //Define the request
+        var request = URLRequest(url: url)
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpMethod = "POST"
+        
+        //encode the data to post
+        let credentials = ["email": email, "password": password]
+        let encoded = try? JSONEncoder().encode(credentials)
+        request.httpBody = encoded
+        
+        //Do the request with DataTask
+        let (data, response) = try await URLSession.shared.data(for: request)
+        //if request did not work -> error
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw RequestError.httpError(statusCode: -1) // Default to a value like -1 if casting fails
+        }
+
+        guard 200..<300 ~= httpResponse.statusCode else {
+            throw RequestError.httpError(statusCode: httpResponse.statusCode)
+        }
+        
+        let token = try JSONDecoder().decode(LoginResponse.self, from: data).token
+        
+        
+        
+        //call whoAmI
+        guard let urlWhoAmI = URL(string: "\(basicURL)/whoAmI") else{
+            throw RequestError.invalidURL
+        }
+        //do the request
+        let (dataWhoAmI, responseWhoAmI) = try await URLSession.shared.data(from: urlWhoAmI)
+        
+        //if request did not work -> error
+        guard let httpResponse = responseWhoAmI as? HTTPURLResponse else {
+            throw RequestError.httpError(statusCode: -1) // Default to a value like -1 if casting fails
+        }
+        guard 200..<300 ~= httpResponse.statusCode else {
+            throw RequestError.httpError(statusCode: httpResponse.statusCode)
+        }
+        let userProfile = try JSONDecoder().decode(UserProfile.self, from: data)
+        
+        print(userProfile.userName)
+        print(userProfile.email)
+        return nil;
     }
         
     }
