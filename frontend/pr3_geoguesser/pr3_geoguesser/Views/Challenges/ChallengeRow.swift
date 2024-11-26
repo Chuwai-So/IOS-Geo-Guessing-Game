@@ -14,8 +14,8 @@ struct ChallengeRow: View {
                 // Background Gradient
                 LinearGradient(
                     gradient: Gradient(colors: [ColorsEnum.purpleColor, ColorsEnum.aquaColor]),
-                    startPoint: .top,
-                    endPoint: .bottom
+                    startPoint: .leading,
+                    endPoint: .trailing
                 )
                 .edgesIgnoringSafeArea(.all)
                 
@@ -39,7 +39,7 @@ struct ChallengeRow: View {
                     }
                 } else {
                     VStack(spacing: 20) {
-                        Spacer().frame(height: 80)
+                        Spacer().frame(height: 20)
                         
                         Text("Pending Challenges")
                             .font(.title)
@@ -63,7 +63,7 @@ struct ChallengeRow: View {
                                     HStack {
                                         Text("ID: \(challenge.id ?? 0)")
                                             .font(.headline)
-                                            .foregroundColor(.white)
+                                            .foregroundColor(.black)
                                         
                                         Spacer()
                                         
@@ -72,25 +72,27 @@ struct ChallengeRow: View {
                                             Image(uiImage: image)
                                                 .resizable()
                                                 .scaledToFit()
-                                                .frame(width: 70, height: 70)
-                                                .clipShape(Circle())
+                                                .frame(width: 55, height: 70)
+                                                .clipShape(Rectangle())
                                                 .overlay(
-                                                    Circle()
-                                                        .stroke(Color.white, lineWidth: 2)
+                                                    Rectangle()
+                                                        .stroke(Color.black, lineWidth: 2)
                                                 )
                                         }
                                     }
                                     .padding(.vertical, 5)
-                                    .background(Color.black.opacity(0.1))
+                                    .background(Color.clear)
                                     .cornerRadius(10)
-                                }
+                                }.listRowBackground(Color.clear)
                             }
                             .listStyle(PlainListStyle())
                             .frame(maxHeight: .infinity)
                             .background(Color.clear)
+                            
+
                         }
                         
-                        Spacer()
+                       // Spacer()
                         
                         // Bottom Button
                         NavigationLink(destination: HomeView(viewModel: viewModel)) {
