@@ -66,8 +66,8 @@ struct AdminChallengeView: View {
                                     }
                             }
                         }
-
-                        Spacer().frame(height: 0)
+                       
+                      //  Spacer().frame(height: 0)
                         HStack(spacing: 20) {
                             Button(action: {
                                 Task {
@@ -90,7 +90,7 @@ struct AdminChallengeView: View {
                             .opacity(0.9)
                         }
                         .padding(.bottom, 30)
-                        
+                        // TODO fix it
                         NavigationLink(destination: ChallengeRow(viewModel: viewModel, accessControl: accessControl), isActive: $navigateToChallengeRow) {
                             EmptyView()
                         }
