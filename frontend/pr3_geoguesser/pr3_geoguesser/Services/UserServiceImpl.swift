@@ -1,14 +1,14 @@
 import Foundation
 import KeychainAccess
 
-
-class UserServiceImpl : UserServiceProtocol{
+class UserServiceImpl: UserServiceProtocol {
     
-    let basicURL : String = "https://prj3-2024-ios-09-td0g.onrender.com"
-    var keychain : Keychain
+    let basicURL: String = "https://prj3-2024-ios-09-td0g.onrender.com"
+    var keychain: Keychain
     
-    init(keychain: Keychain){
-        self.keychain = keychain
+    // Proper initializer
+    init(keychain: Keychain) {
+        self.keychain = keychain  
     }
     
     func getUsers() async throws -> [User] {
@@ -80,6 +80,10 @@ class UserServiceImpl : UserServiceProtocol{
     }
     
     func updateUser(user: User) async throws -> User{
+        
+        guard let token = try? keychain.get("jwtToken") else{
+            throw RequestError.authError
+        }
         // this one checks if there is an actual int and not nil
         guard let userId: Int = user.id else{
             throw RequestError.missingData
@@ -92,6 +96,7 @@ class UserServiceImpl : UserServiceProtocol{
         //define the url
         var request = URLRequest(url: url)
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         request.httpMethod = "PATCH"
         
         //encode the data to patch

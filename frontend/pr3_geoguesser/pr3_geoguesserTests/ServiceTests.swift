@@ -92,9 +92,10 @@ class ServiceTest: XCTestCase {
     
     func testUpdateUser() async throws {
             let userService = Factory.createUserService()
+            try await userService.logIn(email: "Peter", password: "1234")
             let newUser = User(
                 id: nil,
-                email: "userEmail",
+                email: "uniqueEmail",
                 userName: "LouisIsG",
                 password: "password",
                 highestScore: 0,
@@ -104,7 +105,6 @@ class ServiceTest: XCTestCase {
             )
             do {
                 var user = try await userService.insertUser(user: newUser)
-                user.email = "updatedEmail"
                 user.userName = "updatedUserName"
                 print("LOOK HERE1")
                 let updatedUser = try await userService.updateUser(user: user)

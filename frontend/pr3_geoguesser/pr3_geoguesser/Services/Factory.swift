@@ -10,10 +10,11 @@ let keychain = Keychain(service: "com.geoguesser.service")
 
 class Factory {
     static func createUserService() -> UserServiceProtocol {
-        return UserServiceImpl(keychain: <#T##Keychain#>)
+        return UserServiceImpl(keychain: keychain)
     }
+
     static func createChallengeService() -> ChallengeServiceProtocol {
-        return ChallengeServiceImpl(keychain: <#T##Keychain#>)
+        return ChallengeServiceImpl(keychain: keychain)
     }
 }
 

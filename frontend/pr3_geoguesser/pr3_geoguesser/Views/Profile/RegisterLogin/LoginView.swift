@@ -5,7 +5,7 @@ struct LoginView: View {
     @State private var password: String = ""
     @State private var loginStatus: String = ""
     
-    private let userService = UserServiceImpl()
+    private let userService = Factory.createUserService()
     
     @EnvironmentObject var accessControlManager: AccessControlManager
     
