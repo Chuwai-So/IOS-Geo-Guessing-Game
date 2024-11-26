@@ -183,7 +183,7 @@ struct AdminChallengeView_Previews: PreviewProvider {
         AdminChallengeView(
             viewModel: ProfileViewModel(),
             accessControl: AccessControlManager(),
-            challengeId: 18
+            challengeId: 21
         )
     }
 }
