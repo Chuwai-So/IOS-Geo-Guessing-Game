@@ -6,6 +6,7 @@ struct LeaderboardView: View {
     @ObservedObject var viewModel: ProfileViewModel
     
     let highlightUsername = "aisojoiqwjd"
+    let loggedUserScore = 100
     
     var body: some View {
         NavigationView {
@@ -17,7 +18,7 @@ struct LeaderboardView: View {
                     .padding(.top, 40)
                     .padding(.bottom, 20)
                     .textCase(.uppercase)
-                Text("Your Highscore: 100")
+                Text("Your Highscore: \(loggedUserScore)")
                     .font(.headline)
                     .foregroundColor(.white)
                     .padding(.top, -20)
@@ -33,7 +34,7 @@ struct LeaderboardView: View {
                             Text(items[index].userName)
                                 .foregroundColor(.white)
                             Spacer()
-                            Text("100")
+                            Text("\(items[index].highestScore)")
                                 .foregroundColor(.white)
                         }
                         .padding()
@@ -70,6 +71,7 @@ struct LeaderboardView: View {
         .onAppear {
             Task {
                 items = try await Factory.createUserService().getUsers()
+                items.sort {$0.highestScore > $1.highestScore}
             }
         }
     }
