@@ -265,6 +265,23 @@ struct GameView: View {
                                     .frame(width: CGFloat(hpScore) / CGFloat(100) * 145, height: 20)
                             }
                             .padding(.leading, -1)
+                            
+                            Spacer()
+                            if showMap {
+                                if !showChallengeResult {
+                                    Button(action: {
+                                        showMap = false
+                                        showChallenge = true
+                                        selectedLocation = nil
+                                    }) {
+                                        Image(systemName: "photo.fill")
+                                            .resizable()
+                                            .scaledToFit()
+                                            .frame(width: 35, height: 35)
+                                            .foregroundColor(.black)
+                                    }
+                                }
+                            }
                         }
                         .padding(20)
                         Spacer()

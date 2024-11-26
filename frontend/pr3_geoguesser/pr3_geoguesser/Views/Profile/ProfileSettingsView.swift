@@ -19,13 +19,12 @@ struct ProfileSettingsView: View {
                 .edgesIgnoringSafeArea(.all)
                 
                 VStack(spacing: 20) {
-                    Spacer().frame(height: 80)
                     
                     // Profile Picture
                     VStack {
-                        ProfileSettingsImage(uiImage: viewModel.profileImage, frameSize: 150)
+                        ProfileSettingsImage(uiImage: viewModel.profileImage, frameSize: 200)
                         
-                        Spacer().frame(height: 130)
+                        Spacer().frame(height: 50)
                         
                         Button(action: {
                             showActionSheet = true
@@ -36,7 +35,7 @@ struct ProfileSettingsView: View {
                     }
                     .frame(height: 280)
                     
-                    Spacer().frame(height: 50)
+                    Spacer().frame(height: 10)
                     
                     VStack {
                         // High Score
@@ -49,7 +48,7 @@ struct ProfileSettingsView: View {
                             Text("12345") // Replace with dynamic value
                                 .foregroundColor(.white)
                         }
-                        .frame(height: 80)
+                        .frame(height: 60)
                         .padding(.horizontal, 40)
                         
                         // Username
@@ -71,7 +70,7 @@ struct ProfileSettingsView: View {
                     }
                     .frame(width: 350)
                     
-                    Spacer()
+                    Spacer().frame(height: 20)
                     
                     // Buttons at the bottom
                     VStack(spacing: 15) {

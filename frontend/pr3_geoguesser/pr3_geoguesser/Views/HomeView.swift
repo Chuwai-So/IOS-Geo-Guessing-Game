@@ -2,7 +2,7 @@ import SwiftUI
 
 struct HomeView: View {
     @ObservedObject var viewModel: ProfileViewModel
-    @ObservedObject var accessControl = AccessControlManager() // Provide an instance of AccessControlManager
+    @ObservedObject var accessControl = AccessControlManager()
 
     var body: some View {
         NavigationView {
@@ -26,11 +26,11 @@ struct HomeView: View {
                         }
                     }
 
-                    Spacer().frame(height: 50)
+                    Spacer().frame(height: 90)
 
-                    LogoView(image: Image("Image")).scaleEffect(1)
+                    LogoView(image: Image("Image"))
 
-                    Spacer().frame(height: 100)
+                    Spacer().frame(height: 80)
 
                     NavigationLink(destination: GameView(viewModel: viewModel)) {
                         Text("Play Game")
@@ -50,7 +50,7 @@ struct HomeView: View {
                     .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor))
                     .padding(.bottom, 5.0)
 
-                    Spacer().frame(height: 150)
+                    Spacer().frame(height: 100)
 
                     HStack {
                         NavigationLink(destination: LoginView()) {
@@ -60,7 +60,7 @@ struct HomeView: View {
                         .padding(.bottom, 1.0)
                         .padding(.horizontal, 10)
 
-                        NavigationLink(destination: AdminMenuView(viewModel: viewModel, accessControl: accessControl)
+                        NavigationLink(destination: ChallengeRow(viewModel: viewModel, accessControl: accessControl)
                                 .navigationBarBackButtonHidden(true)) {
                                 Text("Admin").bold().textCase(.uppercase)
                                     .foregroundColor(.white)

@@ -1,6 +1,10 @@
 import SwiftUI
 
 struct AdminChallengeView: View {
+    
+    @ObservedObject var viewModel: ProfileViewModel
+    @ObservedObject var accessControl: AccessControlManager
+    
     let challengeId: Int
     @State private var challenge: Challenge?
     @State private var isLoading: Bool = true
@@ -9,7 +13,6 @@ struct AdminChallengeView: View {
     
     var body: some View {
         NavigationView {
-            
             ZStack {
                 LinearGradient(
                     gradient: Gradient(colors: [ColorsEnum.purpleColor, ColorsEnum.aquaColor]),
@@ -32,7 +35,6 @@ struct AdminChallengeView: View {
                         Spacer().frame(height: 10)
                         
                         ChallengeImageView(imageUrl: challenge.imageUrl)
-                        
                         
                         HStack {
                             Text("Added by:")
@@ -67,14 +69,14 @@ struct AdminChallengeView: View {
                         HStack(spacing: 20) {
                             Button(action: {
                                 Task {
-                                            do {
-                                                guard let challengeId = challenge.id else { return }
-                                                let updatedChallenge = try await approveChallenge(challengeId: challengeId)
-                                                print("Challenge approved: \(updatedChallenge)")
-                                            } catch {
-                                                print("Failed to approve challenge: \(error.localizedDescription)")
-                                            }
-                                        }
+                                    do {
+                                        guard let challengeId = challenge.id else { return }
+                                        let updatedChallenge = try await approveChallenge(challengeId: challengeId)
+                                        print("Challenge approved: \(updatedChallenge)")
+                                    } catch {
+                                        print("Failed to approve challenge: \(error.localizedDescription)")
+                                    }
+                                }
                             }) {
                                 Text("Accept")
                             }
@@ -82,7 +84,9 @@ struct AdminChallengeView: View {
                             .opacity(0.9)
                             
                             Button(action: {
-                                // Implement decline button
+                                Task {
+                                    await declineChallenge()
+                                }
                             }) {
                                 Text("Decline")
                             }
@@ -91,7 +95,7 @@ struct AdminChallengeView: View {
                         }
                         .padding(.bottom, 30)
                         
-                        NavigationLink(destination: ChallengeRow()) {
+                        NavigationLink(destination: ChallengeRow(viewModel: viewModel, accessControl: accessControl)) {
                             Text("Back to panel")
                         }
                         .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.coolWhiteColor))
@@ -117,7 +121,6 @@ struct AdminChallengeView: View {
             self.error = error.localizedDescription
             isLoading = false
         }
-        print("hahaa")
     }
     
     private func getUser(for userId: Int) async throws -> User {
@@ -132,12 +135,24 @@ struct AdminChallengeView: View {
         }
     }
 
+    private func declineChallenge() async {
+        do {
+            guard let challengeId = challenge?.id else {
+                print("Challenge ID not found.")
+                return
+            }
+            try await Factory.createChallengeService().deleteChallenge(idToDelete: challengeId)
+            print("Challenge successfully declined and deleted.")
+            // Clear the challenge state or navigate away if needed
+           // self.challenge = nil
+        } catch {
+            print("Failed to decline challenge: \(error.localizedDescription)")
+            self.error = "Failed to decline the challenge."
+        }
     }
-    
-
+}
 
 struct UIGameButton2: ButtonStyle {
-    
     let backgroundColor: Color
     
     func makeBody(configuration: Configuration) -> some View {
@@ -155,32 +170,20 @@ struct UIGameButton2: ButtonStyle {
 }
 
 func approveChallenge(challengeId: Int) async throws -> Challenge {
-        // Step 1: Retrieve the challenge by its ID
     var challenge = try await Factory.createChallengeService()
         .getChallengeById(challengeId: challengeId)
-        
-        // Step 2: Update the isApproved property
-        challenge.isApproved = true
-        
-        // Step 3: Update the challenge using the updateChallenge method
-        let updatedChallenge = try await
-        Factory.createChallengeService()
-        .updateChallenge(challenge: challenge)
-        
-    let alert = await UIAlertController(title: "Success!", message: "Challenge accepted successfully", preferredStyle: .alert)
-    await alert.addAction(UIAlertAction(title: "Back to home", style: .default, handler: nil))
-    await alert.addAction(UIAlertAction(title: "Back to challenges", style: .default, handler: nil))
-
-//continue the mf alert guy bruh
-    print("doopa")
-        return updatedChallenge
-    
-    }
-
-
-#Preview {
-    AdminChallengeView(challengeId: 18)
+    challenge.isApproved = true
+    let updatedChallenge = try await Factory.createChallengeService().updateChallenge(challenge: challenge)
+    print("Challenge approved.")
+    return updatedChallenge
 }
 
-
-// continue with GPT tytuł to swift try catch block
+struct AdminChallengeView_Previews: PreviewProvider {
+    static var previews: some View {
+        AdminChallengeView(
+            viewModel: ProfileViewModel(),
+            accessControl: AccessControlManager(),
+            challengeId: 18
+        )
+    }
+}
