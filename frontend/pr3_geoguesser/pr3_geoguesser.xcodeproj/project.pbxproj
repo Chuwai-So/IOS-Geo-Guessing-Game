@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		96CC2D392CE2514F00163AEB /* ChallengeListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96CC2D382CE2514F00163AEB /* ChallengeListView.swift */; };
+		E9E1CEA42CF60218009B5E12 /* KeychainAccess in Frameworks */ = {isa = PBXBuildFile; productRef = E9E1CEA32CF60218009B5E12 /* KeychainAccess */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -57,6 +58,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E9E1CEA42CF60218009B5E12 /* KeychainAccess in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -84,6 +86,7 @@
 				82F011572CD0F6C800726353 /* pr3_geoguesser */,
 				82F011692CD0F6C900726353 /* pr3_geoguesserTests */,
 				82F011732CD0F6C900726353 /* pr3_geoguesserUITests */,
+				E9E1CEA22CF60218009B5E12 /* Frameworks */,
 				82F011562CD0F6C800726353 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -96,6 +99,13 @@
 				82F011702CD0F6C900726353 /* pr3_geoguesserUITests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		E9E1CEA22CF60218009B5E12 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -118,6 +128,7 @@
 			);
 			name = pr3_geoguesser;
 			packageProductDependencies = (
+				E9E1CEA32CF60218009B5E12 /* KeychainAccess */,
 			);
 			productName = pr3_geoguesser;
 			productReference = 82F011552CD0F6C800726353 /* pr3_geoguesser.app */;
@@ -201,6 +212,9 @@
 			);
 			mainGroup = 82F0114C2CD0F6C800726353;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				E9E1CEA12CF60125009B5E12 /* XCRemoteSwiftPackageReference "KeychainAccess" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 82F011562CD0F6C800726353 /* Products */;
 			projectDirPath = "";
@@ -602,6 +616,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		E9E1CEA12CF60125009B5E12 /* XCRemoteSwiftPackageReference "KeychainAccess" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/kishikawakatsumi/KeychainAccess.git";
+			requirement = {
+				branch = master;
+				kind = branch;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		E9E1CEA32CF60218009B5E12 /* KeychainAccess */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E9E1CEA12CF60125009B5E12 /* XCRemoteSwiftPackageReference "KeychainAccess" */;
+			productName = KeychainAccess;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 82F0114D2CD0F6C800726353 /* Project object */;
 }

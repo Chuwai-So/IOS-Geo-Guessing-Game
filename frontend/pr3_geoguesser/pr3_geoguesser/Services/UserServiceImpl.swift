@@ -1,8 +1,15 @@
 import Foundation
+import KeychainAccess
+
 
 class UserServiceImpl : UserServiceProtocol{
     
     let basicURL : String = "https://prj3-2024-ios-09-td0g.onrender.com"
+    var keychain : Keychain
+    
+    init(keychain: Keychain){
+        self.keychain = keychain
+    }
     
     func getUsers() async throws -> [User] {
         
@@ -200,6 +207,7 @@ class UserServiceImpl : UserServiceProtocol{
         
         // Decode the login response to extract the token
         let token = try JSONDecoder().decode(LoginResponse.self, from: loginData).token
+        try? keychain.set(token, key: "jwtToken")
         
         // Step 2: Call the whoAmI endpoint with the token
         guard let urlWhoAmI = URL(string: "\(basicURL)/whoami") else {
@@ -208,7 +216,7 @@ class UserServiceImpl : UserServiceProtocol{
         
         // Define the whoAmI request with the Authorization header
         var whoAmIRequest = URLRequest(url: urlWhoAmI)
-        whoAmIRequest.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+        whoAmIRequest.setValue("Bearer \(try keychain.get("jwtToken")!)", forHTTPHeaderField: "Authorization")
         whoAmIRequest.httpMethod = "GET"
         
         // Perform the whoAmI request
@@ -228,7 +236,6 @@ class UserServiceImpl : UserServiceProtocol{
         // Return the user profile or any relevant User object
         return try await getUserByEmail(email: userProfile.email)
     }
-    
     
 }
 
