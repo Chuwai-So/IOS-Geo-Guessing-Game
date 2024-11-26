@@ -1,7 +1,6 @@
 import SwiftUI
 
 struct AdminChallengeView: View {
-    
     @ObservedObject var viewModel: ProfileViewModel
     @ObservedObject var accessControl: AccessControlManager
     
@@ -10,6 +9,9 @@ struct AdminChallengeView: View {
     @State private var isLoading: Bool = true
     @State private var error: String?
     @State private var addedByUser: User?
+    @State private var showAlert: Bool = false
+    @State private var alertTitle: String = ""
+    @State private var navigateToChallengeRow: Bool = false
     
     var body: some View {
         NavigationView {
@@ -69,13 +71,7 @@ struct AdminChallengeView: View {
                         HStack(spacing: 20) {
                             Button(action: {
                                 Task {
-                                    do {
-                                        guard let challengeId = challenge.id else { return }
-                                        let updatedChallenge = try await approveChallenge(challengeId: challengeId)
-                                        print("Challenge approved: \(updatedChallenge)")
-                                    } catch {
-                                        print("Failed to approve challenge: \(error.localizedDescription)")
-                                    }
+                                    await handleAcceptChallenge()
                                 }
                             }) {
                                 Text("Accept")
@@ -85,7 +81,7 @@ struct AdminChallengeView: View {
                             
                             Button(action: {
                                 Task {
-                                    await declineChallenge()
+                                    await handleDeclineChallenge()
                                 }
                             }) {
                                 Text("Decline")
@@ -95,18 +91,23 @@ struct AdminChallengeView: View {
                         }
                         .padding(.bottom, 30)
                         
-                        NavigationLink(destination: ChallengeRow(viewModel: viewModel, accessControl: accessControl)) {
-                            Text("Back to panel")
+                        NavigationLink(destination: ChallengeRow(viewModel: viewModel, accessControl: accessControl), isActive: $navigateToChallengeRow) {
+                            EmptyView()
                         }
-                        .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.coolWhiteColor))
-                        .frame(width: 300)
-                        .padding(.bottom, 30)
+                        .hidden()
                     }
                 }
             }
             .onAppear {
                 Task {
                     await loadChallenge()
+                }
+            }
+            .alert(alertTitle, isPresented: $showAlert) {
+                Button("OK") {
+                    if alertTitle == "Challenge Accepted" || alertTitle == "Challenge Declined" {
+                        navigateToChallengeRow = true
+                    }
                 }
             }
         }
@@ -135,16 +136,24 @@ struct AdminChallengeView: View {
         }
     }
 
-    private func declineChallenge() async {
+    private func handleAcceptChallenge() async {
         do {
-            guard let challengeId = challenge?.id else {
-                print("Challenge ID not found.")
-                return
-            }
+            guard let challengeId = challenge?.id else { return }
+            try await approveChallenge(challengeId: challengeId)
+            alertTitle = "Challenge Approved"
+            showAlert = true
+        } catch {
+            print("Failed to approve challenge: \(error.localizedDescription)")
+            self.error = "Failed to approve the challenge."
+        }
+    }
+    
+    private func handleDeclineChallenge() async {
+        do {
+            guard let challengeId = challenge?.id else { return }
             try await Factory.createChallengeService().deleteChallenge(idToDelete: challengeId)
-            print("Challenge successfully declined and deleted.")
-            // Clear the challenge state or navigate away if needed
-           // self.challenge = nil
+            alertTitle = "Challenge Declined"
+            showAlert = true
         } catch {
             print("Failed to decline challenge: \(error.localizedDescription)")
             self.error = "Failed to decline the challenge."
