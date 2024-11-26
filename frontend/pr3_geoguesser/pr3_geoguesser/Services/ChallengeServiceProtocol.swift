@@ -15,4 +15,5 @@ protocol ChallengeServiceProtocol {
     func deleteChallenge(idToDelete: Int) async throws
     func updateChallenge(challenge: Challenge) async throws -> Challenge
     func getChallengeById(challengeId: Int) async throws -> Challenge
+    func translateURL(image: UIImage) throws -> String
 }
