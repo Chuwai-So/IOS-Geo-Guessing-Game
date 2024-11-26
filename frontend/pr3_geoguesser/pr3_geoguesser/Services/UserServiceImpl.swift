@@ -172,66 +172,65 @@ class UserServiceImpl : UserServiceProtocol{
         let user = try JSONDecoder().decode(User.self, from: data)
         return user
     }
-    
-    struct LoginResponse: Codable{
-        let token: String
-    }
-    struct UserProfile: Codable{
-        let email: String
-        let userName: String
-    }
-    
-    func logIn(email: String, password: String) async throws -> User?{
-        //call the login endpoint
-        guard let url = URL(string: "\(basicURL)/users/login") else{
-            throw RequestError.invalidURL
-        }
-        
-        //Define the request
-        var request = URLRequest(url: url)
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.httpMethod = "POST"
-        
-        //encode the data to post
-        let credentials = ["email": email, "password": password]
-        let encoded = try? JSONEncoder().encode(credentials)
-        request.httpBody = encoded
-        
-        //Do the request with DataTask
-        let (data, response) = try await URLSession.shared.data(for: request)
-        //if request did not work -> error
-        guard let httpResponse = response as? HTTPURLResponse else {
-            throw RequestError.httpError(statusCode: -1) // Default to a value like -1 if casting fails
-        }
 
-        guard 200..<300 ~= httpResponse.statusCode else {
-            throw RequestError.httpError(statusCode: httpResponse.statusCode)
-        }
-        
-        let token = try JSONDecoder().decode(LoginResponse.self, from: data).token
-        
-        
-        
-        //call whoAmI
-        guard let urlWhoAmI = URL(string: "\(basicURL)/whoAmI") else{
+    
+    func logIn(email: String, password: String) async throws -> UserProfile {
+        // Step 1: Call the login endpoint
+        guard let url = URL(string: "\(basicURL)/users/login") else {
             throw RequestError.invalidURL
         }
-        //do the request
-        let (dataWhoAmI, responseWhoAmI) = try await URLSession.shared.data(from: urlWhoAmI)
         
-        //if request did not work -> error
-        guard let httpResponse = responseWhoAmI as? HTTPURLResponse else {
-            throw RequestError.httpError(statusCode: -1) // Default to a value like -1 if casting fails
-        }
-        guard 200..<300 ~= httpResponse.statusCode else {
-            throw RequestError.httpError(statusCode: httpResponse.statusCode)
-        }
-        let userProfile = try JSONDecoder().decode(UserProfile.self, from: data)
+        // Define the login request
+        var loginRequest = URLRequest(url: url)
+        loginRequest.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        loginRequest.httpMethod = "POST"
         
-        print(userProfile.userName)
-        print(userProfile.email)
-        return nil;
+        // Encode the login credentials
+        let credentials = ["email": email, "password": password]
+        loginRequest.httpBody = try JSONEncoder().encode(credentials)
+        
+        // Perform the login request
+        let (loginData, loginResponse) = try await URLSession.shared.data(for: loginRequest)
+        
+        // Check login response status
+        guard let loginHttpResponse = loginResponse as? HTTPURLResponse else {
+            throw RequestError.httpError(statusCode: -1)
+        }
+        guard 200..<300 ~= loginHttpResponse.statusCode else {
+            throw RequestError.httpError(statusCode: loginHttpResponse.statusCode)
+        }
+        
+        // Decode the login response to extract the token
+        let token = try JSONDecoder().decode(LoginResponse.self, from: loginData).token
+        
+        // Step 2: Call the whoAmI endpoint with the token
+        guard let urlWhoAmI = URL(string: "\(basicURL)/whoami") else {
+            throw RequestError.invalidURL
+        }
+        
+        // Define the whoAmI request with the Authorization header
+        var whoAmIRequest = URLRequest(url: urlWhoAmI)
+        whoAmIRequest.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+        whoAmIRequest.httpMethod = "GET"
+        
+        // Perform the whoAmI request
+        let (whoAmIData, whoAmIResponse) = try await URLSession.shared.data(for: whoAmIRequest)
+        
+        // Check whoAmI response status
+        guard let whoAmIHttpResponse = whoAmIResponse as? HTTPURLResponse else {
+            throw RequestError.httpError(statusCode: -1)
+        }
+        guard 200..<300 ~= whoAmIHttpResponse.statusCode else {
+            throw RequestError.httpError(statusCode: whoAmIHttpResponse.statusCode)
+        }
+        
+        // Decode the whoAmI response to get the user profile
+        let userProfile = try JSONDecoder().decode(UserProfile.self, from: whoAmIData)
+        
+        // Return the user profile or any relevant User object
+        return userProfile
     }
+
         
     }
 
