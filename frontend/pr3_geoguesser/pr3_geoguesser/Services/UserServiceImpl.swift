@@ -226,7 +226,7 @@ class UserServiceImpl : UserServiceProtocol{
         let userProfile = try JSONDecoder().decode(UserProfile.self, from: whoAmIData)
         
         // Return the user profile or any relevant User object
-        return getUserByEmail(email: userProfile.email)
+        return try await getUserByEmail(email: userProfile.email)
     }
     
     

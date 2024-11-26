@@ -148,8 +148,8 @@ class ServiceTest: XCTestCase {
     
     func testTmp() async throws {
         let userService = Factory.createUserService()
-        let userProfile = try await userService.logIn(email: "Peter", password: "1234")
-        XCTAssertTrue(userProfile.email == "Peter")
-        XCTAssertTrue(userProfile.name == "Chris Griffen")
+        let user = try await userService.logIn(email: "Peter", password: "1234")
+        XCTAssertTrue(user.email == "Peter")
+        XCTAssertTrue(user.userName == "Chris Griffen")
     }
 }
