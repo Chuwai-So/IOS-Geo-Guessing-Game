@@ -1,6 +1,10 @@
 import SwiftUI
 
 struct AdminChallengeView: View {
+    
+    @ObservedObject var viewModel: ProfileViewModel
+    @ObservedObject var accessControl: AccessControlManager
+    
     let challengeId: Int
     @State private var challenge: Challenge?
     @State private var isLoading: Bool = true
@@ -91,7 +95,7 @@ struct AdminChallengeView: View {
                         }
                         .padding(.bottom, 30)
                         
-                        NavigationLink(destination: ChallengeRow()) {
+                        NavigationLink(destination: ChallengeRow(viewModel: viewModel, accessControl: accessControl)) {
                             Text("Back to panel")
                         }
                         .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.coolWhiteColor))
@@ -174,6 +178,12 @@ func approveChallenge(challengeId: Int) async throws -> Challenge {
     return updatedChallenge
 }
 
-#Preview {
-    AdminChallengeView(challengeId: 18)
+struct AdminChallengeView_Previews: PreviewProvider {
+    static var previews: some View {
+        AdminChallengeView(
+            viewModel: ProfileViewModel(),
+            accessControl: AccessControlManager(),
+            challengeId: 18
+        )
+    }
 }

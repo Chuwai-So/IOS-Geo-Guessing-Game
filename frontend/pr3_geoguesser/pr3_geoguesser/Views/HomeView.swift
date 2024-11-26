@@ -60,7 +60,7 @@ struct HomeView: View {
                         .padding(.bottom, 1.0)
                         .padding(.horizontal, 10)
 
-                        NavigationLink(destination: AdminMenuView(viewModel: viewModel, accessControl: accessControl)
+                        NavigationLink(destination: ChallengeRow(viewModel: viewModel, accessControl: accessControl)
                                 .navigationBarBackButtonHidden(true)) {
                                 Text("Admin").bold().textCase(.uppercase)
                                     .foregroundColor(.white)
