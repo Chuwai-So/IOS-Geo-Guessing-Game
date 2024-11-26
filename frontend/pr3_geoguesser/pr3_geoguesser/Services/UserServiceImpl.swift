@@ -109,10 +109,24 @@ class UserServiceImpl : UserServiceProtocol{
         return updatedUser
     }
     
-    
-    func updateHighScore(user: User, score: Int) async throws -> User?{
-        guard let userId: Int = user.id else{
-            throw RequestError.missingData
+        func getUserById(userId: Int) async throws -> User{
+            guard let url = URL(string: "\(basicURL)/users/\(userId)") else{
+                throw RequestError.invalidURL
+            }
+            
+            //actual request
+            let (data, response) = try await URLSession.shared.data(from: url)
+            
+            //if request did not work -> error
+            guard let httpResponse = response as? HTTPURLResponse else {
+                throw RequestError.httpError(statusCode: -1) // Default to a value like -1 if casting fails
+            }
+
+            guard 200..<300 ~= httpResponse.statusCode else {
+                throw RequestError.httpError(statusCode: httpResponse.statusCode)
+            }
+            let user = try JSONDecoder().decode(User.self, from: data)
+            return user
         }
         let oldUser = try await getUserById(userId: userId)
         if (oldUser.highestScore >= score){
@@ -172,6 +186,65 @@ class UserServiceImpl : UserServiceProtocol{
         let user = try JSONDecoder().decode(User.self, from: data)
         return user
     }
+
     
-}
+    func logIn(email: String, password: String) async throws -> UserProfile {
+        // Step 1: Call the login endpoint
+        guard let url = URL(string: "\(basicURL)/users/login") else {
+            throw RequestError.invalidURL
+        }
+        
+        // Define the login request
+        var loginRequest = URLRequest(url: url)
+        loginRequest.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        loginRequest.httpMethod = "POST"
+        
+        // Encode the login credentials
+        let credentials = ["email": email, "password": password]
+        loginRequest.httpBody = try JSONEncoder().encode(credentials)
+        
+        // Perform the login request
+        let (loginData, loginResponse) = try await URLSession.shared.data(for: loginRequest)
+        
+        // Check login response status
+        guard let loginHttpResponse = loginResponse as? HTTPURLResponse else {
+            throw RequestError.httpError(statusCode: -1)
+        }
+        guard 200..<300 ~= loginHttpResponse.statusCode else {
+            throw RequestError.httpError(statusCode: loginHttpResponse.statusCode)
+        }
+        
+        // Decode the login response to extract the token
+        let token = try JSONDecoder().decode(LoginResponse.self, from: loginData).token
+        
+        // Step 2: Call the whoAmI endpoint with the token
+        guard let urlWhoAmI = URL(string: "\(basicURL)/whoami") else {
+            throw RequestError.invalidURL
+        }
+        
+        // Define the whoAmI request with the Authorization header
+        var whoAmIRequest = URLRequest(url: urlWhoAmI)
+        whoAmIRequest.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+        whoAmIRequest.httpMethod = "GET"
+        
+        // Perform the whoAmI request
+        let (whoAmIData, whoAmIResponse) = try await URLSession.shared.data(for: whoAmIRequest)
+        
+        // Check whoAmI response status
+        guard let whoAmIHttpResponse = whoAmIResponse as? HTTPURLResponse else {
+            throw RequestError.httpError(statusCode: -1)
+        }
+        guard 200..<300 ~= whoAmIHttpResponse.statusCode else {
+            throw RequestError.httpError(statusCode: whoAmIHttpResponse.statusCode)
+        }
+        
+        // Decode the whoAmI response to get the user profile
+        let userProfile = try JSONDecoder().decode(UserProfile.self, from: whoAmIData)
+        
+        // Return the user profile or any relevant User object
+        return userProfile
+    }
+
+        
+    }
 

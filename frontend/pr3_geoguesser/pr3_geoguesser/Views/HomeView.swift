@@ -6,80 +6,108 @@ struct HomeView: View {
 
     var body: some View {
         NavigationView {
-            ZStack {
-                LinearGradient(
-                    gradient: Gradient(colors: [ColorsEnum.purpleColor, ColorsEnum.aquaColor]),
-                    startPoint: .top,
-                    endPoint: .bottom
-                )
-                .opacity(1)
-                .edgesIgnoringSafeArea(.all)
-
+            if accessControl.isNotLoggedIn {
                 VStack {
-                    HStack {
-                        Spacer()
-                        NavigationLink(destination: ProfileSettingsView(viewModel: viewModel)) {
-                            ProfileSettingsImage(uiImage: viewModel.profileImage)
-                                .frame(height: 30)
-                                .padding(.top, 10.0)
-                                .padding(.trailing, 20)
-                        }
-                    }
-
-                    Spacer().frame(height: 90)
-
-                    LogoView(image: Image("Image"))
-
-                    Spacer().frame(height: 80)
-
-                    NavigationLink(destination: GameView(viewModel: viewModel)) {
-                        Text("Play Game")
-                    }
-                    .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.redColor))
-                    .padding(.bottom, 5.0)
-
-                    NavigationLink(destination: LeaderboardView(viewModel: viewModel)) {
-                        Text("Leaderboard")
-                    }
-                    .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor))
-                    .padding(.bottom, 5.0)
-
-                    NavigationLink(destination: AddChallengeView(viewModel: viewModel)) {
-                        Text("Upload New")
-                    }
-                    .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor))
-                    .padding(.bottom, 5.0)
-
-                    Spacer().frame(height: 100)
-
-                    HStack {
-                        NavigationLink(destination: LoginView()) {
-                            Text("Log In").bold().textCase(.uppercase)
-                                .foregroundColor(.white)
-                        }
-                        .padding(.bottom, 1.0)
-                        .padding(.horizontal, 10)
-
-                        NavigationLink(destination: AdminMenuView(viewModel: viewModel, accessControl: accessControl)
-                                .navigationBarBackButtonHidden(true)) {
-                                Text("Admin").bold().textCase(.uppercase)
+                    ZStack {
+                        LinearGradient(
+                            gradient: Gradient(colors: [ColorsEnum.purpleColor, ColorsEnum.aquaColor]),
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                        .edgesIgnoringSafeArea(.all)
+                        
+                        VStack(spacing: 20) {
+                            Text("Access Denied")
+                                .font(.title)
+                                .foregroundColor(.red)
+                                .padding()
+                            
+                            NavigationLink(destination: LoginView()) {
+                                Text("Go to Log-In")
+                                    .bold()
+                                    .textCase(.uppercase)
                                     .foregroundColor(.white)
                             }
-                        .padding(.bottom, 1.0)
-                        .padding(.horizontal, 10)
-
-                        NavigationLink(destination: LoginView()) {
-                            Text("Log Out").bold().textCase(.uppercase)
-                                .foregroundColor(.white)
+                            .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor))
                         }
+                        .padding()
                     }
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
-                
+            } else {
+                ZStack {
+                    LinearGradient(
+                        gradient: Gradient(colors: [ColorsEnum.purpleColor, ColorsEnum.aquaColor]),
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                    .opacity(1)
+                    .edgesIgnoringSafeArea(.all)
+                    
+                    VStack {
+                        HStack {
+                            Spacer()
+                            NavigationLink(destination: ProfileSettingsView(viewModel: viewModel)) {
+                                ProfileSettingsImage(uiImage: viewModel.profileImage)
+                                    .frame(height: 30)
+                                    .padding(.top, 10.0)
+                                    .padding(.trailing, 20)
+                            }
+                        }
+                        
+                        Spacer().frame(height: 90)
+                        
+                        LogoView(image: Image("Image"))
+                        
+                        Spacer().frame(height: 80)
+                        
+                        NavigationLink(destination: GameView(viewModel: viewModel)) {
+                            Text("Play Game")
+                        }
+                        .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.redColor))
+                        .padding(.bottom, 5.0)
+                        
+                        NavigationLink(destination: LeaderboardView(viewModel: viewModel)) {
+                            Text("Leaderboard")
+                        }
+                        .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor))
+                        .padding(.bottom, 5.0)
+                        
+                        NavigationLink(destination: AddChallengeView(viewModel: viewModel)) {
+                            Text("Upload New")
+                        }
+                        .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor))
+                        .padding(.bottom, 5.0)
+                        
+                        Spacer().frame(height: 100)
+                        
+                        HStack {
+                            NavigationLink(destination: LoginView()) {
+                                Text("Log In").bold().textCase(.uppercase)
+                                    .foregroundColor(.white)
+                            }
+                            .padding(.bottom, 1.0)
+                            .padding(.horizontal, 10)
+                            
+                            NavigationLink(destination: ChallengeRow(viewModel: viewModel, accessControl: accessControl)
+                                .navigationBarBackButtonHidden(true)) {
+                                    Text("Admin").bold().textCase(.uppercase)
+                                        .foregroundColor(.white)
+                                }
+                                .padding(.bottom, 1.0)
+                                .padding(.horizontal, 10)
+                            
+                            NavigationLink(destination: LoginView()) {
+                                Text("Log Out").bold().textCase(.uppercase)
+                                    .foregroundColor(.white)
+                            }
+                        }
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    }
+                    
+                }
+                .navigationBarBackButtonHidden(true)
             }
-            .navigationBarBackButtonHidden(true)
-        }
-        .navigationBarBackButtonHidden(true)
+        } .navigationBarBackButtonHidden(true)
     }
 }
 
