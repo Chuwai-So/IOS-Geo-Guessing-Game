@@ -69,9 +69,6 @@ class ChallengeServiceImpl : ChallengeServiceProtocol {
         
         // Encode to base64
         let url = data.base64EncodedString()
-        print("start")
-       // print(url)
-        print("end")
         return url
     }
     private func isCoordinateInsideCity(coordinate: CLLocationCoordinate2D, polygon: MKPolygon) -> Bool {
