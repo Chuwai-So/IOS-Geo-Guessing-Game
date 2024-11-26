@@ -103,7 +103,7 @@ private func handleLogin() async{
             loginStatus = "Login successful."
             
             DispatchQueue.main.async {
-                accessControlManager.isLoggedIn = true
+                accessControlManager.isNotLoggedIn = false
                 
                 if (user.isAdmin){
                     accessControlManager.isLocked = false
