@@ -4,7 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ed981dfe-ce4f-49d7-8533-0f1e2a59291b" name="Changes" comment="changed challenge models" />
+    <list default="true" id="ed981dfe-ce4f-49d7-8533-0f1e2a59291b" name="Changes" comment="changed challenge models">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/controllers/user.controller.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/controllers/user.controller.ts" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -52,18 +55,6 @@
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
-  <component name="QodanaHighlightedReportService">
-    <option name="localRunNotPublishedPersistedInfo">
-      <LocalReportPersistedInfo>
-        <option name="path" value="/private/var/folders/sq/66qw6vgs2qn5gmzw4pl6k94w0000gn/T/qodana_output/qodana.sarif.json" />
-        <option name="reportGuid" value="8d530bb1-07fc-4429-8f96-76de7fc47fa0" />
-        <option name="reportName" value="venloguesser/qodana/2024-11-20" />
-      </LocalReportPersistedInfo>
-    </option>
-  </component>
-  <component name="QodanaIsSelectedPersistenceService">
-    <option name="selectedOrLoading" value="true" />
-  </component>
   <component name="QodanaReportsService">
     <option name="descriptions">
       <ReportDescription localRun="true" path="/private/var/folders/sq/66qw6vgs2qn5gmzw4pl6k94w0000gn/T/qodana_output/qodana.sarif.json" reportGuid="8d530bb1-07fc-4429-8f96-76de7fc47fa0" reportId="venloguesser/qodana/2024-11-20" />
@@ -92,6 +83,7 @@
       <workItem from="1731239241636" duration="1743000" />
       <workItem from="1731417667061" duration="1204000" />
       <workItem from="1731938191135" duration="33304000" />
+      <workItem from="1732628198841" duration="660000" />
     </task>
     <task id="LOCAL-00001" summary="changed challenge models">
       <option name="closed" value="true" />

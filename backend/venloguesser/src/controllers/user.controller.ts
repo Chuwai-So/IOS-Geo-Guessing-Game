@@ -75,7 +75,7 @@ export class UserController {
     return this.userRepository.count(where);
   }
 
-
+  @authenticate('jwt')
   @get('/users')
   @response(200, {
     description: 'Array of User model instances',
@@ -298,7 +298,7 @@ export class UserController {
     return {token};
   }
 
-
+  @authenticate('jwt')
   @del('/users/{id}')
   @response(204, {
     description: 'User DELETE success',

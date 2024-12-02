@@ -82,12 +82,7 @@ struct HomeView: View {
                         Spacer().frame(height: 100)
                         
                         HStack {
-                            NavigationLink(destination: LoginView()) {
-                                Text("Log In").bold().textCase(.uppercase)
-                                    .foregroundColor(.white)
-                            }
-                            .padding(.bottom, 1.0)
-                            .padding(.horizontal, 10)
+                            
                             
                             NavigationLink(destination: ChallengeRow(viewModel: viewModel, accessControl: accessControl)
                                 .navigationBarBackButtonHidden(true)) {
@@ -97,10 +92,19 @@ struct HomeView: View {
                                 .padding(.bottom, 1.0)
                                 .padding(.horizontal, 10)
                             
-                            NavigationLink(destination: LoginView()) {
-                                Text("Log Out").bold().textCase(.uppercase)
-                                    .foregroundColor(.white)
+                            Button(action: {
+                                accessControl.isNotLoggedIn = true
+                                accessControl.isLocked = true
+                                accessControl.currentUser = nil
+                            }) {
+                                NavigationLink(destination: LoginView()) {
+                                    Text("Log Out")
+                                        .bold()
+                                        .textCase(.uppercase)
+                                        .foregroundColor(.white)
+                                }
                             }
+
                         }
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                     }

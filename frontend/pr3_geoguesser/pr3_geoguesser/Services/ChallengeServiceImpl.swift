@@ -128,6 +128,7 @@ class ChallengeServiceImpl : ChallengeServiceProtocol {
         return challenge
     }
     
+    //look back into that to make it more efficient!
     func updateChallenge(challenge: Challenge) async throws -> Challenge {
         // this one checks if there is an actual int and not nil
         guard let challengeId: Int = challenge.id else{
