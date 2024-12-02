@@ -82,8 +82,6 @@ struct HomeView: View {
                         Spacer().frame(height: 100)
                         
                         HStack {
-                            
-                            
                             NavigationLink(destination: ChallengeRow(viewModel: viewModel, accessControl: accessControl)
                                 .navigationBarBackButtonHidden(true)) {
                                     Text("Admin").bold().textCase(.uppercase)
@@ -104,7 +102,6 @@ struct HomeView: View {
                                         .foregroundColor(.white)
                                 }
                             }
-                            
                         }
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                     }
