@@ -298,7 +298,7 @@ export class UserController {
     return {token};
   }
 
-
+  @authenticate('jwt')
   @del('/users/{id}')
   @response(204, {
     description: 'User DELETE success',
