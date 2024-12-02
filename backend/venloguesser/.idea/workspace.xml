@@ -48,22 +48,10 @@
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
-    "ts.external.directory.path": "/Users/chuwai/School/Sem 3/PRJ3/prj3-2024-ios-09-dev/backend/venloguesser/node_modules/typescript/lib",
+    "ts.external.directory.path": "/Users/hooleeshet/GroupRepPrj3/prj3-2024-ios-09/backend/venloguesser/node_modules/typescript/lib",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
-  <component name="QodanaHighlightedReportService">
-    <option name="localRunNotPublishedPersistedInfo">
-      <LocalReportPersistedInfo>
-        <option name="path" value="/private/var/folders/sq/66qw6vgs2qn5gmzw4pl6k94w0000gn/T/qodana_output/qodana.sarif.json" />
-        <option name="reportGuid" value="8d530bb1-07fc-4429-8f96-76de7fc47fa0" />
-        <option name="reportName" value="venloguesser/qodana/2024-11-20" />
-      </LocalReportPersistedInfo>
-    </option>
-  </component>
-  <component name="QodanaIsSelectedPersistenceService">
-    <option name="selectedOrLoading" value="true" />
-  </component>
   <component name="QodanaReportsService">
     <option name="descriptions">
       <ReportDescription localRun="true" path="/private/var/folders/sq/66qw6vgs2qn5gmzw4pl6k94w0000gn/T/qodana_output/qodana.sarif.json" reportGuid="8d530bb1-07fc-4429-8f96-76de7fc47fa0" reportId="venloguesser/qodana/2024-11-20" />
@@ -92,6 +80,7 @@
       <workItem from="1731239241636" duration="1743000" />
       <workItem from="1731417667061" duration="1204000" />
       <workItem from="1731938191135" duration="33304000" />
+      <workItem from="1732628198841" duration="660000" />
     </task>
     <task id="LOCAL-00001" summary="changed challenge models">
       <option name="closed" value="true" />

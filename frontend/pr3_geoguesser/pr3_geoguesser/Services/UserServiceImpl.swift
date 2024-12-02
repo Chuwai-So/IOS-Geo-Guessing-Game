@@ -13,6 +13,7 @@ class UserServiceImpl: UserServiceProtocol {
     
     func getUsers() async throws -> [User] {
         
+        
         guard let url = URL(string: "\(basicURL)/users") else {
             throw RequestError.invalidURL
         }
