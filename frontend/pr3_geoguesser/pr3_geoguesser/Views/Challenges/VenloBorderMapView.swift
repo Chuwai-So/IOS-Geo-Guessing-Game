@@ -213,9 +213,9 @@ class VenloBorderMapView: UIViewController, MKMapViewDelegate {
                annotation.coordinate = coordinate
                mapView.addAnnotation(annotation)
                
-               delegate?.didSelectLocation(coordinate)  // Notify delegate
+               delegate?.didSelectLocation(coordinate) 
            } else {
-               // Show a warning and do not place the annotation
+               
                let alert = UIAlertController(title: "Warning", message: "The selected location is outside the city borders.", preferredStyle: .alert)
                alert.addAction(UIAlertAction(title: "OK", style: .default, handler: nil))
                self.present(alert, animated: true, completion: nil)

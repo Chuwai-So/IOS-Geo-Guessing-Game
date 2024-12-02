@@ -8,9 +8,10 @@ struct LoginView: View {
     private let userService = Factory.createUserService()
     
     @EnvironmentObject var accessControlManager: AccessControlManager
-    
+    @State private var navigateToHome = false // Track navigation state
+
     var body: some View {
-        NavigationView {
+        NavigationStack {
             ZStack {
                 // Background Gradient
                 LinearGradient(
@@ -30,7 +31,6 @@ struct LoginView: View {
                         .foregroundColor(.white)
                     
                     LogoView(image: Image("Image"))
-                    
                         .frame(width: 280, height: 280)
                         .cornerRadius(10)
                     
@@ -38,7 +38,6 @@ struct LoginView: View {
                     Text(loginStatus)
                         .foregroundColor(.white)
                         .font(.subheadline)
-                    
                     
                     // Email & Password Login Fields
                     VStack(spacing: 15) {
@@ -56,13 +55,9 @@ struct LoginView: View {
                         
                         // Login Button
                         Button(action: {
-                            
                             Task {
                                 await handleLogin()
                             }
-                            print("Logging in with email and password")
-                            print(loginStatus)
-                            
                         }) {
                             Text("Login")
                         }
@@ -81,66 +76,68 @@ struct LoginView: View {
                         
                         NavigationLink(destination: RegisterView()) {
                             Text("Sign Up")
-                                .foregroundColor(.black) // Set color to black
+                                .foregroundColor(.black)
                                 .font(.footnote)
                         }
                     }
                     .padding(.bottom, 30)
                 }
             }
-        }.navigationBarBackButtonHidden(true)
-    }
-
-
-private func handleLogin() async{
-    guard !email.isEmpty, !password.isEmpty else {
-        loginStatus = "Please enter a valid email and password."
-        return
-    }
-    do {
-        let user = try await userService.getUserByEmail(email: email)
-        if user.password == password {
-            loginStatus = "Login successful."
-            
-            DispatchQueue.main.async {
-                accessControlManager.isNotLoggedIn = false
-                
-                if (user.isAdmin){
-                    accessControlManager.isLocked = false
-                }
-             
-            }
-        } else {
-            loginStatus = "Invalid email or password."
-            var password = user.password ?? "No password found"
-            print(password)
+            .navigationDestination(isPresented: $navigateToHome) {
+                HomeView(viewModel: ProfileViewModel())
+                    .environmentObject(accessControlManager)
+            }.navigationBarBackButtonHidden(true)
         }
-    } catch {
-        loginStatus = "Error: \(error)"
     }
-}
-}
-    
-    
-    struct Login: ButtonStyle {
-        let backgroundColor: Color
+
+    private func handleLogin() async {
+        guard !email.isEmpty, !password.isEmpty else {
+            loginStatus = "Please enter a valid email and password."
+            return
+        }
         
-        func makeBody(configuration: Configuration) -> some View {
-            configuration.label
-                .padding()
-                .frame(width: 320, height: 45)
-                .background(backgroundColor)
-                .foregroundColor(.white)
-                .cornerRadius(10)
-                .scaleEffect(configuration.isPressed ? 1.05 : 1)
-                .animation(.easeOut(duration: 0.2), value: configuration.isPressed)
+        do {
+            if let user = try? await userService.logIn(email: email, password: password) {
+                DispatchQueue.main.async {
+                    accessControlManager.isNotLoggedIn = false
+                    print("isNotLoggedIn: \(accessControlManager.isNotLoggedIn)")
+                    print("isLocked: \(accessControlManager.isLocked)")
+                    if user.isAdmin {
+                        accessControlManager.isLocked = false
+                       
+                        loginStatus = "Admin login successful."
+                    } else {
+                        loginStatus = "User login successful."
+                    }
+                    
+                    // Trigger automatic navigation to HomeView on successful login
+                    navigateToHome = true
+                }
+            } else {
+                loginStatus = "Invalid email or password."
+            }
+        } catch {
+            loginStatus = "Error: \(error)"
         }
     }
+}
 
-
-
+struct Login: ButtonStyle {
+    let backgroundColor: Color
+    
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .padding()
+            .frame(width: 320, height: 45)
+            .background(backgroundColor)
+            .foregroundColor(.white)
+            .cornerRadius(10)
+            .scaleEffect(configuration.isPressed ? 1.05 : 1)
+            .animation(.easeOut(duration: 0.2), value: configuration.isPressed)
+    }
+}
 
 #Preview {
     LoginView()
-            .environmentObject(AccessControlManager())
+        .environmentObject(AccessControlManager())
 }
