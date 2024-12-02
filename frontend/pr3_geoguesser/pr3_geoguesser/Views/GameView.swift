@@ -34,32 +34,129 @@ struct GameView: View {
     
     
     var body: some View {
-        NavigationView {
-            ZStack {
-                if showChallenge {
-                    if let challenge = currentChallenge {
-                        loadChallengeImage(from: challenge.imageUrl)
-                            .resizable()
-                            .scaledToFit()
-                    } else {
-                        Text("Loading challenges, please wait...")
-                            .font(.system(size: 20))
-                            .fontWeight(.bold)
-                            .foregroundColor(.white)
+        ZStack {
+            if showChallenge {
+                if let challenge = currentChallenge {
+                    loadChallengeImage(from: challenge.imageUrl)
+                        .resizable()
+                        .scaledToFit()
+                } else {
+                    Text("Loading challenges, please wait...")
+                        .font(.system(size: 20))
+                        .fontWeight(.bold)
+                        .foregroundColor(.white)
+                }
+                
+                VStack {
+                    Spacer()
+                    HStack {
+                        Button(action: {
+                            showChallenge = false
+                            showMap = true
+                        }) {
+                            Label("Make Guess", systemImage: "mappin")
+                                .font(.system(size: 20))
+                                .padding()
+                                .frame(width: 200, height: 70)
+                                .background(ColorsEnum.orangeColor)
+                                .foregroundColor(.white)
+                                .cornerRadius(40)
+                                .textCase(.uppercase)
+                                .bold()
+                        }
+                    }
+                }
+            }
+            else if showMap {
+                ZStack {
+                    VenloBorderMapViewWrapper(selectedLocation: $selectedLocation)
+                        .edgesIgnoringSafeArea(.all)
+                    
+                    if showChallengeResult {
+                        Color.black.opacity(0.7)
+                            .edgesIgnoringSafeArea(.all)
+                        VStack {
+                            if let challenge = currentChallenge {
+                                Text("RESULT: \(String(format: "%.2f", resultCalc))km")
+                                    .padding(.bottom, 1)
+                                    .font(.system(size: 30))
+                                    .foregroundColor(.white)
+                                    .bold()
+                                
+                                Button(action: {
+                                    showChallengeResult = false
+                                    showMap = false
+                                    showChallenge = false
+                                    selectedLocation = nil
+                                    
+                                    if let current = currentChallenge,
+                                       let index = challengesArray.firstIndex(where: { $0.id == current.id }) {
+                                        challengesArray.remove(at: index)
+                                    }
+                                    
+                                    if !challengesArray.isEmpty {
+                                        currentChallenge = challengesArray.randomElement()
+                                    } else {
+                                        print("No more challenges left!")
+                                        currentChallenge = nil
+                                    }
+                                }) {
+                                    Text("NEXT CHALLENGE")
+                                        .font(.system(size: 15))
+                                        .padding()
+                                        .background(ColorsEnum.orangeColor)
+                                        .foregroundColor(.white)
+                                        .cornerRadius(40)
+                                        .textCase(.uppercase)
+                                        .bold()
+                                }
+                            }
+                        }
                     }
                     
                     VStack {
                         Spacer()
-                        HStack {
+                        
+                        if showChallengeResult == false {
                             Button(action: {
-                                showChallenge = false
-                                showMap = true
+                                if let challenge = currentChallenge, let selectedLocation = selectedLocation {
+                                    
+                                    let challengeLatitude = Double(challenge.latitude)
+                                    let challengeLongitude = Double(challenge.longitude)
+                                    
+                                    resultCalc = haversine(lat1: selectedLocation.latitude, lon1: selectedLocation.longitude, lat2: challengeLatitude, lon2: challengeLongitude)
+                                    
+                                    withAnimation(.easeOut(duration: 1.0)) {
+                                        hpScore = hpScore - Int(resultCalc)*10
+                                    }
+                                }
+                                
+                                if hpScore > 0 {
+                                    challengeScore += 1
+                                }
+                                showChallengeResult = true
+                                countdown = 3
                             }) {
-                                Label("Make Guess", systemImage: "mappin")
+                                Text("Confirm location")
                                     .font(.system(size: 20))
                                     .padding()
-                                    .frame(width: 200, height: 70)
-                                    .background(ColorsEnum.orangeColor)
+                                    .frame(width: 250, height: 50)
+                                    .background(selectedLocation != nil ? ColorsEnum.redColor : Color.gray)
+                                    .foregroundColor(.white)
+                                    .cornerRadius(40)
+                                    .textCase(.uppercase)
+                                    .bold()
+                            }
+                            .disabled(selectedLocation == nil)
+                            .opacity(selectedLocation == nil ? 0.5 : 1.0)
+                            .contentShape(RoundedRectangle(cornerRadius: 40))
+                        } else {
+                            NavigationLink(destination: HomeView(viewModel: viewModel)) {
+                                Text("LEAVE")
+                                    .font(.system(size: 20))
+                                    .padding()
+                                    .frame(width: 250, height: 50)
+                                    .background(ColorsEnum.redColor)
                                     .foregroundColor(.white)
                                     .cornerRadius(40)
                                     .textCase(.uppercase)
@@ -68,237 +165,139 @@ struct GameView: View {
                         }
                     }
                 }
-                else if showMap {
+            }
+            else {
+                if(hpScore <= 0) {
                     ZStack {
-                        VenloBorderMapViewWrapper(selectedLocation: $selectedLocation)
+                        LinearGradient(
+                            gradient: Gradient(colors: [ColorsEnum.purpleColor, ColorsEnum.aquaColor]),
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                        .opacity(1)
+                        .edgesIgnoringSafeArea(.all)
+                        
+                        Color.black.opacity(0.4)
                             .edgesIgnoringSafeArea(.all)
                         
-                        if showChallengeResult {
-                            Color.black.opacity(0.7)
-                                .edgesIgnoringSafeArea(.all)
-                            VStack {
-                                if let challenge = currentChallenge {
-                                    Text("RESULT: \(String(format: "%.2f", resultCalc))km")
-                                        .padding(.bottom, 1)
-                                        .font(.system(size: 30))
-                                        .foregroundColor(.white)
-                                        .bold()
-                                    
-                                    Button(action: {
-                                        showChallengeResult = false
-                                        showMap = false
-                                        showChallenge = false
-                                        selectedLocation = nil
-
-                                        if let current = currentChallenge,
-                                           let index = challengesArray.firstIndex(where: { $0.id == current.id }) {
-                                            challengesArray.remove(at: index)
-                                        }
-                                        
-                                        if !challengesArray.isEmpty {
-                                            currentChallenge = challengesArray.randomElement()
-                                        } else {
-                                            print("No more challenges left!")
-                                            currentChallenge = nil
-                                        }
-                                    }) {
-                                        Text("NEXT CHALLENGE")
-                                            .font(.system(size: 15))
-                                            .padding()
-                                            .background(ColorsEnum.orangeColor)
-                                            .foregroundColor(.white)
-                                            .cornerRadius(40)
-                                            .textCase(.uppercase)
-                                            .bold()
-                                    }
-                                }
-                            }
-                        }
-                        
                         VStack {
-                            Spacer()
-                            
-                            if showChallengeResult == false {
-                                Button(action: {
-                                    if let challenge = currentChallenge, let selectedLocation = selectedLocation {
-                                        
-                                        let challengeLatitude = Double(challenge.latitude)
-                                        let challengeLongitude = Double(challenge.longitude)
-                                        
-                                        resultCalc = haversine(lat1: selectedLocation.latitude, lon1: selectedLocation.longitude, lat2: challengeLatitude, lon2: challengeLongitude)
-                                        
-                                        withAnimation(.easeOut(duration: 1.0)) {
-                                            hpScore = hpScore - Int(resultCalc)*10
-                                        }
-                                    }
-                                    
-                                    if hpScore > 0 {
-                                        challengeScore += 1
-                                    }
-                                    showChallengeResult = true
-                                    countdown = 3
-                                }) {
-                                    Text("Confirm location")
-                                        .font(.system(size: 20))
-                                        .padding()
-                                        .frame(width: 250, height: 50)
-                                        .background(selectedLocation != nil ? ColorsEnum.redColor : Color.gray)
-                                        .foregroundColor(.white)
-                                        .cornerRadius(40)
-                                        .textCase(.uppercase)
-                                        .bold()
-                                }
-                                .disabled(selectedLocation == nil)
-                                .opacity(selectedLocation == nil ? 0.5 : 1.0)
-                                .contentShape(RoundedRectangle(cornerRadius: 40))
-                            } else {
-                                NavigationLink(destination: HomeView(viewModel: viewModel)) {
-                                    Text("LEAVE")
-                                        .font(.system(size: 20))
-                                        .padding()
-                                        .frame(width: 250, height: 50)
-                                        .background(ColorsEnum.redColor)
-                                        .foregroundColor(.white)
-                                        .cornerRadius(40)
-                                        .textCase(.uppercase)
-                                        .bold()
-                                }
+                            Text("YOU DIED!")
+                                .font(.system(size: 60))
+                                .fontWeight(.bold)
+                                .foregroundColor(.white)
+                            //Text("\(deathMessages.randomElement()!)")
+                            //.font(.system(size: 15))
+                            //.fontWeight(.bold)
+                            //.foregroundColor(.white)
+                            //Spacer().frame(height: 25)
+                            HStack {
+                                Text("SCORE:")
+                                    .font(.system(size: 25))
+                                    .fontWeight(.bold)
+                                    .foregroundColor(.white)
+                                Text("\(challengeScore)")
+                                    .font(.system(size: 25))
+                                    .fontWeight(.bold)
+                                    .foregroundColor(ColorsEnum.orangeColor)
+                            }
+                            Spacer().frame(height: 40)
+                            NavigationLink(destination: HomeView(viewModel: viewModel)) {
+                                Text("LEAVE")
+                                    .font(.system(size: 20))
+                                    .padding()
+                                    .frame(width: 250, height: 50)
+                                    .background(ColorsEnum.redColor)
+                                    .foregroundColor(.white)
+                                    .cornerRadius(40)
+                                    .textCase(.uppercase)
+                                    .bold()
                             }
                         }
                     }
                 }
                 else {
-                    if(hpScore <= 0) {
-                        ZStack {
-                            LinearGradient(
-                                gradient: Gradient(colors: [ColorsEnum.purpleColor, ColorsEnum.aquaColor]),
-                                startPoint: .top,
-                                endPoint: .bottom
-                            )
-                            .opacity(1)
-                            .edgesIgnoringSafeArea(.all)
-                            
-                            Color.black.opacity(0.4)
-                                .edgesIgnoringSafeArea(.all)
-                            
-                            VStack {
-                                Text("YOU DIED!")
-                                    .font(.system(size: 60))
-                                    .fontWeight(.bold)
-                                    .foregroundColor(.white)
-                                //Text("\(deathMessages.randomElement()!)")
-                                    //.font(.system(size: 15))
-                                    //.fontWeight(.bold)
-                                    //.foregroundColor(.white)
-                                //Spacer().frame(height: 25)
-                                HStack {
-                                    Text("SCORE:")
-                                        .font(.system(size: 25))
-                                        .fontWeight(.bold)
-                                        .foregroundColor(.white)
-                                    Text("\(challengeScore)")
-                                        .font(.system(size: 25))
-                                        .fontWeight(.bold)
-                                        .foregroundColor(ColorsEnum.orangeColor)
-                                }
-                                Spacer().frame(height: 40)
-                                NavigationLink(destination: HomeView(viewModel: viewModel)) {
-                                    Text("LEAVE")
-                                        .font(.system(size: 20))
-                                        .padding()
-                                        .frame(width: 250, height: 50)
-                                        .background(ColorsEnum.redColor)
-                                        .foregroundColor(.white)
-                                        .cornerRadius(40)
-                                        .textCase(.uppercase)
-                                        .bold()
-                                }
-                            }
+                    if(challengesArray.isEmpty) {
+                        NavigationLink(destination: HomeView(viewModel: viewModel)) {
+                            Text("Loading challenges...")
+                                .foregroundColor(.white)
                         }
-                    }
-                    else {
-                        if(challengesArray.isEmpty) {
-                            NavigationLink(destination: HomeView(viewModel: viewModel)) {
-                                Text("Loading challenges...")
-                                    .foregroundColor(.white)
-                            }
-                        } else {
-                            if countdown > 0 {
-                                Text("\(countdown)")
-                                    .font(.system(size: 100))
-                                    .fontWeight(.bold)
-                                    .foregroundColor(.white)
-                                    .onAppear {
-                                        startCountdown()
-                                    }
-                            }
+                    } else {
+                        if countdown > 0 {
+                            Text("\(countdown)")
+                                .font(.system(size: 100))
+                                .fontWeight(.bold)
+                                .foregroundColor(.white)
+                                .onAppear {
+                                    startCountdown()
+                                }
                         }
                     }
                 }
-                
-                //hp-score
-                HStack {
-                    VStack {
-                        HStack {
-                            ZStack {
-                                Image(systemName: "heart.fill")
-                                    .resizable()
-                                    .scaledToFit()
-                                    .frame(width: 35, height: 35)
-                                    .foregroundColor(.black)
-                            }
-                            ZStack(alignment: .leading) {
-                                RoundedRectangle(cornerRadius: 20)
-                                    .fill(.black)
-                                    .frame(width: 150, height: 30)
-                                RoundedRectangle(cornerRadius: 20)
-                                    .fill(.red).opacity(0.3)
-                                    .frame(width: 140, height: 20)
-                                    .padding(.leading, 5)
-                                RoundedRectangle(cornerRadius: 15)
-                                    .fill(LinearGradient(
-                                        gradient: Gradient(colors: [ColorsEnum.redColor, ColorsEnum.darkRedColor]),
-                                        startPoint: .top,
-                                        endPoint: .bottom
-                                    ))
-                                    .padding(.leading, 5)
-                                    .frame(width: CGFloat(hpScore) / CGFloat(100) * 145, height: 20)
-                            }
-                            .padding(.leading, -1)
-                            
-                            Spacer()
-                            if showMap {
-                                if !showChallengeResult {
-                                    Button(action: {
-                                        showMap = false
-                                        showChallenge = true
-                                        selectedLocation = nil
-                                    }) {
-                                        Image(systemName: "photo.fill")
-                                            .resizable()
-                                            .scaledToFit()
-                                            .frame(width: 35, height: 35)
-                                            .foregroundColor(.black)
-                                    }
+            }
+            
+            //hp-score
+            HStack {
+                VStack {
+                    HStack {
+                        ZStack {
+                            Image(systemName: "heart.fill")
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: 35, height: 35)
+                                .foregroundColor(.black)
+                        }
+                        ZStack(alignment: .leading) {
+                            RoundedRectangle(cornerRadius: 20)
+                                .fill(.black)
+                                .frame(width: 150, height: 30)
+                            RoundedRectangle(cornerRadius: 20)
+                                .fill(.red).opacity(0.3)
+                                .frame(width: 140, height: 20)
+                                .padding(.leading, 5)
+                            RoundedRectangle(cornerRadius: 15)
+                                .fill(LinearGradient(
+                                    gradient: Gradient(colors: [ColorsEnum.redColor, ColorsEnum.darkRedColor]),
+                                    startPoint: .top,
+                                    endPoint: .bottom
+                                ))
+                                .padding(.leading, 5)
+                                .frame(width: CGFloat(hpScore) / CGFloat(100) * 145, height: 20)
+                        }
+                        .padding(.leading, -1)
+                        
+                        Spacer()
+                        if showMap {
+                            if !showChallengeResult {
+                                Button(action: {
+                                    showMap = false
+                                    showChallenge = true
+                                    selectedLocation = nil
+                                }) {
+                                    Image(systemName: "photo.fill")
+                                        .resizable()
+                                        .scaledToFit()
+                                        .frame(width: 35, height: 35)
+                                        .foregroundColor(.black)
                                 }
                             }
                         }
-                        .padding(20)
-                        Spacer()
                     }
+                    .padding(20)
                     Spacer()
                 }
-                
+                Spacer()
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(LinearGradient(
-                gradient: Gradient(colors: [ColorsEnum.purpleColor, ColorsEnum.aquaColor]),
-                startPoint: .top,
-                endPoint: .bottom
-            )
-                .opacity(1)
-                .edgesIgnoringSafeArea(.all))
+            
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(LinearGradient(
+            gradient: Gradient(colors: [ColorsEnum.purpleColor, ColorsEnum.aquaColor]),
+            startPoint: .top,
+            endPoint: .bottom
+        )
+            .opacity(1)
+            .edgesIgnoringSafeArea(.all))
+        
         .navigationBarBackButtonHidden(true)
         .onAppear {
             Task {

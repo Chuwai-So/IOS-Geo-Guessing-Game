@@ -7,9 +7,9 @@ struct ProfileSettingsView: View {
     @State private var showImagePicker: Bool = false
     @State private var sourceType: UIImagePickerController.SourceType = .photoLibrary
     @State private var showActionSheet: Bool = false
+    @EnvironmentObject var accessControlManager: AccessControlManager
     
     var body: some View {
-        NavigationView {
             ZStack {
                 LinearGradient(
                     gradient: Gradient(colors: [ColorsEnum.purpleColor, ColorsEnum.aquaColor]),
@@ -99,7 +99,7 @@ struct ProfileSettingsView: View {
                         }
                         .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor)).opacity(0.9)
                         
-                        NavigationLink(destination: HomeView(viewModel: viewModel)) {
+                        NavigationLink(destination: HomeView(viewModel: viewModel )) {
                             Text("Back Home")
                         }
                         .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.coolWhiteColor))
@@ -107,6 +107,7 @@ struct ProfileSettingsView: View {
                     .padding(.bottom, 30)
                 }
             }
+            .navigationBarBackButtonHidden(true)
             .sheet(isPresented: $showImagePicker) {
                 ProfileImagePicker(sourceType: sourceType, selectedImage: $viewModel.profileImage)
             }
@@ -126,8 +127,7 @@ struct ProfileSettingsView: View {
                     ]
                 )
             }
-        }
-        .navigationBarBackButtonHidden(true)
+        
     }
     
     func saveProfilePicture() async {

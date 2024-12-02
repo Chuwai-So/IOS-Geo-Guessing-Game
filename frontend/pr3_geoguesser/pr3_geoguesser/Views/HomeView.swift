@@ -4,8 +4,7 @@ struct HomeView: View {
     
     @ObservedObject var viewModel: ProfileViewModel
     @EnvironmentObject var accessControl: AccessControlManager
-
-
+    
     var body: some View {
         NavigationView {
             if accessControl.isNotLoggedIn {
@@ -105,7 +104,6 @@ struct HomeView: View {
                         }
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                     }
-                    
                 }
                 .navigationBarBackButtonHidden(true)
             }
@@ -115,7 +113,7 @@ struct HomeView: View {
 
 struct UIGameButton: ButtonStyle {
     let backgroundColor: Color
-
+    
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .padding()
