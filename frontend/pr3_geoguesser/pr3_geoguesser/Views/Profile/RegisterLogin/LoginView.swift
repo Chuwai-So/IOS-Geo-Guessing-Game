@@ -101,7 +101,10 @@ struct LoginView: View {
                 DispatchQueue.main.async {
                     accessControlManager.isNotLoggedIn = false
                     print("isNotLoggedIn: \(accessControlManager.isNotLoggedIn)")
+                  
+                    accessControlManager.currentUser = user
                     print("isLocked: \(accessControlManager.isLocked)")
+                    
                     if user.isAdmin {
                         accessControlManager.isLocked = false
                        
