@@ -10,123 +10,123 @@ struct ProfileSettingsView: View {
     @EnvironmentObject var accessControlManager: AccessControlManager
     
     var body: some View {
-            ZStack {
-                LinearGradient(
-                    gradient: Gradient(colors: [ColorsEnum.purpleColor, ColorsEnum.aquaColor]),
-                    startPoint: .top,
-                    endPoint: .bottom
-                )
-                .edgesIgnoringSafeArea(.all)
+        ZStack {
+            LinearGradient(
+                gradient: Gradient(colors: [ColorsEnum.purpleColor, ColorsEnum.aquaColor]),
+                startPoint: .top,
+                endPoint: .bottom
+            )
+            .edgesIgnoringSafeArea(.all)
+            
+            VStack(spacing: 20) {
+                Spacer().frame(height: 70)
+                // Profile Picture
+                VStack {
+                    ProfileSettingsImage(uiImage: viewModel.profileImage, frameSize: 200)
+                    
+                    Spacer().frame(height: 40)
+                    
+                    Button(action: {
+                        showActionSheet = true
+                    }) {
+                        Text("Change")
+                    }
+                    .buttonStyle(UIGameButton(backgroundColor: .black.opacity(0.1)))
+                }
+                .frame(height: 250)
+                
+                Spacer().frame(height: 60)
                 
                 VStack(spacing: 20) {
-                    Spacer().frame(height: 70)
-                    // Profile Picture
-                    VStack {
-                        ProfileSettingsImage(uiImage: viewModel.profileImage, frameSize: 200)
-                        
-                        Spacer().frame(height: 40)
-                        
+                    // High Score
+                    HStack {
+                        Text("High Score:")
+                            .font(.headline)
+                            .fontWeight(.heavy)
+                            .foregroundColor(.white)
+                        Spacer()
+                        Text("2137") // Replace with dynamic value
+                            .foregroundColor(.white)
+                    }
+                    .padding(.horizontal, 40)
+                    
+                    // Username
+                    HStack {
+                        Text("BigPapa") // replace with dynamic value
+                            .font(.headline)
+                            .fontWeight(.heavy)
+                            .foregroundColor(.white)
+                        Spacer()
                         Button(action: {
-                            showActionSheet = true
+                            print("username changed")
                         }) {
                             Text("Change")
                         }
-                        .buttonStyle(UIGameButton(backgroundColor: .black.opacity(0.1)))
+                        .buttonStyle(UISettingsButton(backgroundColor: ColorsEnum.coolWhiteColor))
+                        .frame(width: 80)
                     }
-                    .frame(height: 250)
+                    .padding(.horizontal, 40)
                     
-                    Spacer().frame(height: 60)
-                    
-                    VStack(spacing: 20) {
-                        // High Score
-                        HStack {
-                            Text("High Score:")
-                                .font(.headline)
-                                .fontWeight(.heavy)
-                                .foregroundColor(.white)
-                            Spacer()
-                            Text("2137") // Replace with dynamic value
-                                .foregroundColor(.white)
-                        }
-                        .padding(.horizontal, 40)
-                        
-                        // Username
-                        HStack {
-                            Text("BigPapa") // replace with dynamic value
-                                .font(.headline)
-                                .fontWeight(.heavy)
-                                .foregroundColor(.white)
-                            Spacer()
-                            Button(action: {
-                                print("username changed")
-                            }) {
-                                Text("Change")
-                            }
-                            .buttonStyle(UISettingsButton(backgroundColor: ColorsEnum.coolWhiteColor))
-                            .frame(width: 80)
-                        }
-                        .padding(.horizontal, 40)
-                        
-                        HStack {
-                            Text("*******")
-                                .font(.headline)
-                                .fontWeight(.heavy)
-                                .foregroundColor(.white)
-                            Spacer()
-                            Button(action: {
-                                print("password changed")
-                            }) {
-                                Text("Change")
-                            }
-                            .buttonStyle(UISettingsButton(backgroundColor: ColorsEnum.redColor))
-                            .frame(width: 80)
-                        }
-                        .padding(.horizontal, 40)
-                        
-                    }
-                    .frame(width: 350)
-                    
-                    Spacer().frame(height: 100)
-                    
-                    // Buttons at the bottom
-                    VStack(spacing: 15) {
+                    HStack {
+                        Text("*******")
+                            .font(.headline)
+                            .fontWeight(.heavy)
+                            .foregroundColor(.white)
+                        Spacer()
                         Button(action: {
-                            Task {
-                                try await saveProfilePicture()
-                            }
+                            print("password changed")
                         }) {
-                            Text("Save changes")
+                            Text("Change")
                         }
-                        .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor)).opacity(0.9)
-                        
-                        NavigationLink(destination: HomeView(viewModel: viewModel )) {
-                            Text("Back Home")
-                        }
-                        .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.coolWhiteColor))
+                        .buttonStyle(UISettingsButton(backgroundColor: ColorsEnum.redColor))
+                        .frame(width: 80)
                     }
-                    .padding(.bottom, 30)
+                    .padding(.horizontal, 40)
+                    
                 }
+                .frame(width: 350)
+                
+                Spacer().frame(height: 100)
+                
+                // Buttons at the bottom
+                VStack(spacing: 15) {
+                    Button(action: {
+                        Task {
+                            try await saveProfilePicture()
+                        }
+                    }) {
+                        Text("Save changes")
+                    }
+                    .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor)).opacity(0.9)
+                    
+                    NavigationLink(destination: HomeView(viewModel: viewModel )) {
+                        Text("Back Home")
+                    }
+                    .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.coolWhiteColor))
+                }
+                .padding(.bottom, 30)
             }
-            .navigationBarBackButtonHidden(true)
-            .sheet(isPresented: $showImagePicker) {
-                ProfileImagePicker(sourceType: sourceType, selectedImage: $viewModel.profileImage)
-            }
-            .actionSheet(isPresented: $showActionSheet) {
-                ActionSheet(
-                    title: Text("Change Profile Picture"),
-                    buttons: [
-                        .default(Text("Take Picture")) {
-                            sourceType = .camera
-                            showImagePicker = true
-                        },
-                        .default(Text("Choose from Library")) {
-                            sourceType = .photoLibrary
-                            showImagePicker = true
-                        },
-                        .cancel()
-                    ]
-                )
-            }
+        }
+        .navigationBarBackButtonHidden(true)
+        .sheet(isPresented: $showImagePicker) {
+            ProfileImagePicker(sourceType: sourceType, selectedImage: $viewModel.profileImage)
+        }
+        .actionSheet(isPresented: $showActionSheet) {
+            ActionSheet(
+                title: Text("Change Profile Picture"),
+                buttons: [
+                    .default(Text("Take Picture")) {
+                        sourceType = .camera
+                        showImagePicker = true
+                    },
+                    .default(Text("Choose from Library")) {
+                        sourceType = .photoLibrary
+                        showImagePicker = true
+                    },
+                    .cancel()
+                ]
+            )
+        }
         
     }
     
