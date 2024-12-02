@@ -4,7 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ed981dfe-ce4f-49d7-8533-0f1e2a59291b" name="Changes" comment="changed challenge models" />
+    <list default="true" id="ed981dfe-ce4f-49d7-8533-0f1e2a59291b" name="Changes" comment="changed challenge models">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/controllers/user.controller.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/controllers/user.controller.ts" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -48,7 +51,7 @@
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
-    "ts.external.directory.path": "/Users/hooleeshet/GroupRepPrj3/prj3-2024-ios-09/backend/venloguesser/node_modules/typescript/lib",
+    "ts.external.directory.path": "/Users/chuwai/School/Sem 3/PRJ3/prj3-2024-ios-09-dev/backend/venloguesser/node_modules/typescript/lib",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>

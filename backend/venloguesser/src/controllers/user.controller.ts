@@ -75,7 +75,7 @@ export class UserController {
     return this.userRepository.count(where);
   }
 
-
+  @authenticate('jwt')
   @get('/users')
   @response(200, {
     description: 'Array of User model instances',
