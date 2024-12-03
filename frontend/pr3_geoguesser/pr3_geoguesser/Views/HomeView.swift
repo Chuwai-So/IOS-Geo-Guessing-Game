@@ -94,6 +94,10 @@ struct HomeView: View {
                                 accessControl.isNotLoggedIn = true
                                 accessControl.isLocked = true
                                 accessControl.currentUser = nil
+                                Task
+                                {
+                                    try await Factory.createUserService().logOut()
+                                }
                             }) {
                                 NavigationLink(destination: LoginView()) {
                                     Text("Log Out")
