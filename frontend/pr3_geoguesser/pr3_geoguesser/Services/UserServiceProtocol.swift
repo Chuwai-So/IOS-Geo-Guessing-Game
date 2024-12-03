@@ -17,4 +17,5 @@ protocol UserServiceProtocol {
     func getUserByEmail(email: String) async throws -> User
     func logIn(email: String, password: String) async throws -> User
     func getCurrentUser() async throws -> User
+    func logOut() async throws
 }

@@ -304,5 +304,16 @@ class UserServiceImpl: UserServiceProtocol {
 
     }
     
+    func logOut() async throws {
+        // Remove the jwtToken from KeychainAccess
+        do {
+            try keychain.remove("jwtToken")
+            print("User logged out successfully.")
+        } catch let error {
+            print("Error removing token from Keychain: \(error)")
+            throw RequestError.authError
+        }
+    }
+    
 }
 
