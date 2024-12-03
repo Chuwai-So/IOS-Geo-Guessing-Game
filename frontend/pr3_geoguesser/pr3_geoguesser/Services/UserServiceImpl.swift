@@ -267,6 +267,43 @@ class UserServiceImpl: UserServiceProtocol {
         // Return the user profile or any relevant User object
         return try await getUserByEmail(email: userProfile.email)
     }
+
+    
+    func getCurrentUser() async throws -> User {
+        guard let token = try? keychain.get("jwtToken") else{
+            throw RequestError.authError
+        }
+    
+        // Call the whoAmI endpoint with the token
+        guard let urlWhoAmI = URL(string: "\(basicURL)/whoami") else {
+            throw RequestError.invalidURL
+        }
+        
+        // Define the whoAmI request with the Authorization header
+        var whoAmIRequest = URLRequest(url: urlWhoAmI)
+        
+        whoAmIRequest.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        whoAmIRequest.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+        whoAmIRequest.httpMethod = "GET"
+        
+        // Perform the whoAmI request
+        let (whoAmIData, whoAmIResponse) = try await URLSession.shared.data(for: whoAmIRequest)
+        
+        // Check whoAmI response status
+        guard let whoAmIHttpResponse = whoAmIResponse as? HTTPURLResponse else {
+            throw RequestError.httpError(statusCode: -1)
+        }
+        guard 200..<300 ~= whoAmIHttpResponse.statusCode else {
+            throw RequestError.httpError(statusCode: whoAmIHttpResponse.statusCode)
+        }
+        
+        // Decode the whoAmI response to get the user profile
+        let userProfile = try JSONDecoder().decode(UserProfile.self, from: whoAmIData)
+        
+        // Return the user profile or any relevant User object
+        return try await getUserByEmail(email: userProfile.email)
+
+    }
     
 }
 
