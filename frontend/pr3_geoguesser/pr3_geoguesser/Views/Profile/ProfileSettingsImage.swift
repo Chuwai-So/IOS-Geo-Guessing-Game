@@ -25,3 +25,4 @@ struct ProfileSettingsImage: View {
 #Preview {
     ProfileSettingsImage().environmentObject(AccessControlManager())
 }
+

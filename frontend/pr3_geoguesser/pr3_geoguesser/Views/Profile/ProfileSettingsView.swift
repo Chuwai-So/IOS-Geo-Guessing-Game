@@ -6,11 +6,14 @@ struct ProfileSettingsView: View {
     @ObservedObject var viewModel: ProfileViewModel
     @State private var showImagePicker: Bool = false
     @State private var sourceType: UIImagePickerController.SourceType = .photoLibrary
+    @State private var newUsername: String = AccessControlManager().currentUser?.userName ?? "Anon" //+ " (tap to change)"
+    @State private var newPassword: String = ""
     @State private var showActionSheet: Bool = false
     @EnvironmentObject var accessControlManager: AccessControlManager
     
     var body: some View {
         ZStack {
+        
             LinearGradient(
                 gradient: Gradient(colors: [ColorsEnum.purpleColor, ColorsEnum.aquaColor]),
                 startPoint: .top,
@@ -37,7 +40,7 @@ struct ProfileSettingsView: View {
                 
                 Spacer().frame(height: 60)
                 
-                VStack(spacing: 20) {
+                VStack(spacing: 30) {
                     // High Score
                     HStack {
                         Text("High Score:")
@@ -45,41 +48,32 @@ struct ProfileSettingsView: View {
                             .fontWeight(.heavy)
                             .foregroundColor(.white)
                         Spacer()
-                        Text("2137") // Replace with dynamic value
+                        var highscore = AccessControlManager().currentUser?.highestScore ?? -1
+                        Text("\(highscore)")
                             .foregroundColor(.white)
                     }
                     .padding(.horizontal, 40)
                     
                     // Username
                     HStack {
-                        Text("BigPapa") // replace with dynamic value
-                            .font(.headline)
+                        var username = AccessControlManager().currentUser?.userName ?? "Anon" //+ " (tap to change)"
+                        TextField("Enter new username", text: $newUsername)                            .font(.headline)
                             .fontWeight(.heavy)
                             .foregroundColor(.white)
                         Spacer()
-                        Button(action: {
-                            print("username changed")
-                        }) {
-                            Text("Change")
-                        }
-                        .buttonStyle(UISettingsButton(backgroundColor: ColorsEnum.coolWhiteColor))
-                        .frame(width: 80)
+                        Text("← Tap to change").font(.headline).fontWeight(.light).foregroundColor(.white)
                     }
                     .padding(.horizontal, 40)
                     
                     HStack {
-                        Text("*******")
+                        SecureField("*******", text: $newPassword)
+                      // Text("*******")
                             .font(.headline)
                             .fontWeight(.heavy)
                             .foregroundColor(.white)
-                        Spacer()
-                        Button(action: {
-                            print("password changed")
-                        }) {
-                            Text("Change")
-                        }
-                        .buttonStyle(UISettingsButton(backgroundColor: ColorsEnum.redColor))
-                        .frame(width: 80)
+                       // Spacer()
+                        Text("← Tap to change").font(.headline).fontWeight(.light).foregroundColor(.white)
+                        .frame(width: 126)
                     }
                     .padding(.horizontal, 40)
                     
@@ -92,7 +86,9 @@ struct ProfileSettingsView: View {
                 VStack(spacing: 15) {
                     Button(action: {
                         Task {
-                            await saveProfilePicture()
+                             await saveProfilePicture()
+                             await ChangePassword(newPassword: newPassword)
+                             await changeUsername(newUsername: newUsername)
                         }
                     }) {
                         Text("Save changes")
@@ -128,6 +124,39 @@ struct ProfileSettingsView: View {
             )
         }
         
+    }
+    func changeUsername(newUsername: String) async {
+        guard var currentUser = AccessControlManager().currentUser else {
+            print("Error: No user is currently logged in.")
+            return
+        }
+        
+        currentUser.userName = newUsername // Update the username
+        
+        do {
+            let updatedUser = try await Factory.createUserService().updateUser(user: currentUser)
+            AccessControlManager().currentUser = updatedUser // Update the current user in access control manager
+            print("Username successfully updated to \(updatedUser.userName)")
+        } catch {
+            print("Failed to update username: \(error.localizedDescription)")
+        }
+    }
+    func ChangePassword(newPassword: String) async{
+        guard var currentUser = AccessControlManager().currentUser else {
+            print("Error: No user is currently logged in.")
+            return
+        }
+        
+        currentUser.password = newPassword 
+        
+        do {
+            let updatedUser = try await Factory.createUserService().updateUser(user: currentUser)
+            AccessControlManager().currentUser = updatedUser
+            print("Password successfully updated")
+                  
+        }catch {
+                print("Failed to update password: \(error.localizedDescription)")
+            }
     }
     
     func saveProfilePicture() async {
@@ -190,6 +219,11 @@ struct ProfileImagePicker: UIViewControllerRepresentable {
         func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
             picker.dismiss(animated: true, completion: nil)
         }
+        
+        
+
+        
+        
     }
 }
 
