@@ -133,25 +133,32 @@ class UserServiceImpl: UserServiceProtocol {
         return updatedUser
     }
     
-    func getUserById(userId: Int) async throws -> User{
-        guard let url = URL(string: "\(basicURL)/users/\(userId)") else{
+    func getUserById(userId: Int) async throws -> User {
+        guard let token = try? keychain.get("jwtToken") else {
+            throw RequestError.authError
+        }
+
+        guard let url = URL(string: "\(basicURL)/users/\(userId)") else {
             throw RequestError.invalidURL
         }
-        
-        //actual request
-        let (data, response) = try await URLSession.shared.data(from: url)
-        
-        //if request did not work -> error
+
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+
+        let (data, response) = try await URLSession.shared.data(for: request)
+
         guard let httpResponse = response as? HTTPURLResponse else {
             throw RequestError.httpError(statusCode: -1) // Default to a value like -1 if casting fails
         }
-        
+
         guard 200..<300 ~= httpResponse.statusCode else {
             throw RequestError.httpError(statusCode: httpResponse.statusCode)
         }
         let user = try JSONDecoder().decode(User.self, from: data)
         return user
     }
+
     
     func updateHighScore(user: User, score: Int) async throws -> User? {
         
@@ -178,26 +185,31 @@ class UserServiceImpl: UserServiceProtocol {
         return try await updateUser(user: user)
     }
     
-    func getUserByEmail(email: String) async throws -> User{
-        guard let url = URL(string: "\(basicURL)/users/email?email=\(email)") else{
+    func getUserByEmail(email: String) async throws -> User {
+        guard let token = try? keychain.get("jwtToken") else {
+            throw RequestError.authError
+        }
+
+        guard let url = URL(string: "\(basicURL)/users/email?email=\(email)") else {
             throw RequestError.invalidURL
         }
-        
-        //actual request
-        let (data, response) = try await URLSession.shared.data(from: url)
-        
-        //if request did not work -> error
+
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+
+        let (data, response) = try await URLSession.shared.data(for: request)
+
         guard let httpResponse = response as? HTTPURLResponse else {
             throw RequestError.httpError(statusCode: -1) // Default to a value like -1 if casting fails
         }
-        
         guard 200..<300 ~= httpResponse.statusCode else {
             throw RequestError.httpError(statusCode: httpResponse.statusCode)
         }
         let user = try JSONDecoder().decode(User.self, from: data)
         return user
     }
-    
+
     func logIn(email: String, password: String) async throws -> User {
         // Step 1: Call the login endpoint
         guard let url = URL(string: "\(basicURL)/users/login") else {

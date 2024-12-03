@@ -12,6 +12,8 @@ class ChallengeServiceTests: XCTestCase {
     
     func testGetChallenge() async throws {
         let service = Factory.createChallengeService()
+        let uService = Factory.createUserService()
+        try await uService.logIn(email: "Peter", password: "1234")
         do {
             let challenges = try await service.getChallenges()
             XCTAssertFalse(challenges.isEmpty, "Challenges cannot be empty")
@@ -24,6 +26,8 @@ class ChallengeServiceTests: XCTestCase {
     
     func testInsertChallenge() async throws {
         let service = Factory.createChallengeService()
+        let uService = Factory.createUserService()
+        try await uService.logIn(email: "Peter", password: "1234")
         let userId = 3
         let longitude = 6.170062
         let latitude = 51.367772
@@ -46,9 +50,11 @@ class ChallengeServiceTests: XCTestCase {
     func testDeleteChallenge() async throws {
         //thats the part for inserting a challenge
         let service = Factory.createChallengeService()
+        let uService = Factory.createUserService()
+        try await uService.logIn(email: "Peter", password: "1234")
         let userId = 1
-        let longitude = 39.0585
-        let latitude = 125.7858
+        let longitude = 6.170062
+        let latitude = 51.367772
         
         let bundle = Bundle(for: type(of: self))
         
@@ -76,6 +82,8 @@ class ChallengeServiceTests: XCTestCase {
     
     func testUpdateChallenge() async throws {
         let service = Factory.createChallengeService()
+        let uService = Factory.createUserService()
+        try await uService.logIn(email: "Peter", password: "1234")
         let userId = 1
         let longitude = 6.170062
         let latitude = 51.367772

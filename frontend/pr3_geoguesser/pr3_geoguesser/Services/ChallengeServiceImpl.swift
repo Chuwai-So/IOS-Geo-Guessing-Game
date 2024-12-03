@@ -13,27 +13,45 @@ class ChallengeServiceImpl : ChallengeServiceProtocol {
     }
     
     func getChallenges() async throws -> [Challenge] {
-        
+        // Retrieve the JWT token from the keychain
+        guard let token = try? keychain.get("jwtToken") else {
+            throw RequestError.authError
+        }
+
+        // Construct the URL for the request
         guard let url = URL(string: "\(basicURL)/challenges") else {
             throw RequestError.invalidURL
         }
-        
-        let (data, response) = try await URLSession.shared.data(from: url)
-        
+
+        // Create the URLRequest
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+
+        // Perform the network request
+        let (data, response) = try await URLSession.shared.data(for: request)
+
+        // Ensure the response is an HTTPURLResponse
         guard let httpResponse = response as? HTTPURLResponse else {
             throw RequestError.httpError(statusCode: -1) // Default to a value like -1 if casting fails
         }
 
+        // Check for successful HTTP status codes (200-299)
         guard 200..<300 ~= httpResponse.statusCode else {
             throw RequestError.httpError(statusCode: httpResponse.statusCode)
         }
-        
+
+        // Decode the response data into an array of Challenge objects
         let challenges = try JSONDecoder().decode([Challenge].self, from: data)
-        
+
         return challenges
     }
+
     //todo: Check if the longtitude and latitude is inside venlo. if not -> throw an error
     func insertChallenge(userId: Int, longitude: Double, latitude: Double, image: UIImage) async throws -> Challenge {
+        guard let token = try? keychain.get("jwtToken") else {
+            throw RequestError.authError
+        }
         //if location is outside of venlo throw new error
         let coordinate = CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
         let polygon = createCityPolygon()
@@ -52,6 +70,7 @@ class ChallengeServiceImpl : ChallengeServiceProtocol {
         var request = URLRequest(url:url)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         request.httpBody = jsonData
         let (data, response) = try await URLSession.shared.data(for: request)
         
@@ -85,6 +104,9 @@ class ChallengeServiceImpl : ChallengeServiceProtocol {
        }
     
     func deleteChallenge(idToDelete: Int) async throws{
+        guard let token = try? keychain.get("jwtToken") else {
+            throw RequestError.authError
+        }
         let deleteUrl = "\(basicURL)/challenges/\(idToDelete)";
         
         //make sure its a valid url
@@ -95,6 +117,7 @@ class ChallengeServiceImpl : ChallengeServiceProtocol {
         //Define the request
         var request = URLRequest(url: url)
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         request.httpMethod = "DELETE"
         
         //do it
@@ -111,25 +134,45 @@ class ChallengeServiceImpl : ChallengeServiceProtocol {
     }
     
     func getChallengeById(challengeId: Int) async throws -> Challenge {
-        guard let url = URL(string: "\(basicURL)/challenges/\(challengeId)") else{
+        // Retrieve the JWT token from the keychain
+        guard let token = try? keychain.get("jwtToken") else {
+            throw RequestError.authError
+        }
+
+        // Construct the URL for the request
+        guard let url = URL(string: "\(basicURL)/challenges/\(challengeId)") else {
             throw RequestError.invalidURL
         }
-        //actual request
-        let (data, response) = try await URLSession.shared.data(from: url)
-        //if request did not work -> error
+
+        // Create the URLRequest
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+
+        // Perform the network request
+        let (data, response) = try await URLSession.shared.data(for: request)
+
+        // Ensure the response is an HTTPURLResponse
         guard let httpResponse = response as? HTTPURLResponse else {
             throw RequestError.httpError(statusCode: -1) // Default to a value like -1 if casting fails
         }
 
+        // Check for successful HTTP status codes (200-299)
         guard 200..<300 ~= httpResponse.statusCode else {
             throw RequestError.httpError(statusCode: httpResponse.statusCode)
         }
+
+        // Decode the response data into a Challenge object
         let challenge = try JSONDecoder().decode(Challenge.self, from: data)
         return challenge
     }
+
     
     //look back into that to make it more efficient!
     func updateChallenge(challenge: Challenge) async throws -> Challenge {
+        guard let token = try? keychain.get("jwtToken") else {
+            throw RequestError.authError
+        }
         // this one checks if there is an actual int and not nil
         guard let challengeId: Int = challenge.id else{
             throw RequestError.missingData
@@ -142,6 +185,7 @@ class ChallengeServiceImpl : ChallengeServiceProtocol {
         //define the url
         var request = URLRequest(url: url)
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         request.httpMethod = "PATCH"
         
         //encode the data to patch

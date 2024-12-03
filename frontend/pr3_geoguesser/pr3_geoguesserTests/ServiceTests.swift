@@ -58,8 +58,9 @@ class ServiceTest: XCTestCase {
     
     func testGetUserById() async throws {
         let userService = Factory.createUserService()
+        try await userService.logIn(email: "Peter", password: "1234")
         
-        let user = try await userService.getUserById(userId: 2)
+        let user = try await userService.getUserById(userId: 3)
         
         XCTAssertNotNil(user, "User ID should not be nil")
     }
@@ -119,6 +120,7 @@ class ServiceTest: XCTestCase {
     
     func testGetUserByEmail() async throws {
         let userService = Factory.createUserService()
+        try await userService.logIn(email: "Peter", password: "1234")
         
         let newUser = User(
             id: nil,
