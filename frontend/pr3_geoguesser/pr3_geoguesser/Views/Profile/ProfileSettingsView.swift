@@ -104,7 +104,7 @@ struct ProfileSettingsView: View {
         }
         .onAppear() {
             DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
-                print(AccessControlManager().currentUser?.userName ?? "no user found")
+                print(AccessControlManager.globalAccessManager.currentUser?.userName ?? "no user found")
             }
         }
         .navigationBarBackButtonHidden(true)
