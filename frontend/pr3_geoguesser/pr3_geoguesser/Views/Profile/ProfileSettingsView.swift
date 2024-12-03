@@ -6,7 +6,7 @@ struct ProfileSettingsView: View {
     @ObservedObject var viewModel: ProfileViewModel
     @State private var showImagePicker: Bool = false
     @State private var sourceType: UIImagePickerController.SourceType = .photoLibrary
-    @State private var newUsername: String = AccessControlManager().currentUser?.userName ?? "Anon" //+ " (tap to change)"
+    @State private var newUsername: String = AccessControlManager.globalAccessManager.currentUser?.userName ?? "Anon" //+ " (tap to change)"
     @State private var newPassword: String = ""
     @State private var showActionSheet: Bool = false
     @EnvironmentObject var accessControlManager: AccessControlManager
@@ -48,7 +48,7 @@ struct ProfileSettingsView: View {
                             .fontWeight(.heavy)
                             .foregroundColor(.white)
                         Spacer()
-                        var highscore = AccessControlManager().currentUser?.highestScore ?? -1
+                        var highscore = AccessControlManager.globalAccessManager.currentUser?.highestScore ?? -1
                         Text("\(highscore)")
                             .foregroundColor(.white)
                     }
@@ -56,7 +56,7 @@ struct ProfileSettingsView: View {
                     
                     // Username
                     HStack {
-                        var username = AccessControlManager().currentUser?.userName ?? "Anon" //+ " (tap to change)"
+                        var username = AccessControlManager.globalAccessManager.currentUser?.userName ?? "Anon" //+ " (tap to change)"
                         TextField("Enter new username", text: $newUsername)                            .font(.headline)
                             .fontWeight(.heavy)
                             .foregroundColor(.white)
@@ -126,7 +126,7 @@ struct ProfileSettingsView: View {
         
     }
     func changeUsername(newUsername: String) async {
-        guard var currentUser = AccessControlManager().currentUser else {
+        guard var currentUser = AccessControlManager.globalAccessManager.currentUser else {
             print("Error: No user is currently logged in.")
             return
         }
@@ -135,14 +135,14 @@ struct ProfileSettingsView: View {
         
         do {
             let updatedUser = try await Factory.createUserService().updateUser(user: currentUser)
-            AccessControlManager().currentUser = updatedUser // Update the current user in access control manager
+            AccessControlManager.globalAccessManager.currentUser = updatedUser // Update the current user in access control manager
             print("Username successfully updated to \(updatedUser.userName)")
         } catch {
             print("Failed to update username: \(error.localizedDescription)")
         }
     }
     func ChangePassword(newPassword: String) async{
-        guard var currentUser = AccessControlManager().currentUser else {
+        guard var currentUser = AccessControlManager.globalAccessManager.currentUser else {
             print("Error: No user is currently logged in.")
             return
         }
@@ -151,7 +151,7 @@ struct ProfileSettingsView: View {
         
         do {
             let updatedUser = try await Factory.createUserService().updateUser(user: currentUser)
-            AccessControlManager().currentUser = updatedUser
+            AccessControlManager.globalAccessManager.currentUser = updatedUser
             print("Password successfully updated")
                   
         }catch {

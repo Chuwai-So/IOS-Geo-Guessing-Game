@@ -191,7 +191,7 @@ struct AdminChallengeView_Previews: PreviewProvider {
     static var previews: some View {
         AdminChallengeView(
             viewModel: ProfileViewModel(),
-            accessControl: AccessControlManager(),
+            accessControl: AccessControlManager.globalAccessManager,
             challengeId: 21
         )
     }

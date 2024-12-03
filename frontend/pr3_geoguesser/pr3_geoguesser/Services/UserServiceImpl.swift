@@ -158,7 +158,6 @@ class UserServiceImpl: UserServiceProtocol {
         let user = try JSONDecoder().decode(User.self, from: data)
         return user
     }
-
     
     func updateHighScore(user: User, score: Int) async throws -> User? {
         

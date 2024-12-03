@@ -3,7 +3,7 @@ import SwiftUI
 
 @main
 struct YourApp: App {
-    @StateObject private var accessControlManager = AccessControlManager()
+    @StateObject private var accessControlManager = AccessControlManager.globalAccessManager
     
     var body: some Scene {
         WindowGroup {

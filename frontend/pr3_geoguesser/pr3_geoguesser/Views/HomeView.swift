@@ -134,5 +134,5 @@ struct UIGameButton: ButtonStyle {
 
 #Preview {
     HomeView(viewModel: ProfileViewModel())
-        .environmentObject(AccessControlManager())
+        .environmentObject(AccessControlManager.globalAccessManager)
 }

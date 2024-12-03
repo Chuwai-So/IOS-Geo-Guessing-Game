@@ -212,6 +212,11 @@ struct GameView: View {
                                     .textCase(.uppercase)
                                     .bold()
                             }
+                            .simultaneousGesture(TapGesture().onEnded( {
+                                print("Updating highscore..")
+                                print("Score: \(challengeScore)")
+                                updateHighScore()
+                            }))
                         }
                     }
                 }
@@ -303,6 +308,20 @@ struct GameView: View {
             Task {
                 await loadChallenges()
                 currentChallenge = challengesArray.randomElement()
+            }
+        }
+    }
+    
+    func updateHighScore() {
+        Task {
+            do {
+                let user = AccessControlManager.globalAccessManager.currentUser
+                
+                let highScore = challengeScore
+                try await Factory.createUserService().updateHighScore(user: user!, score: challengeScore)
+                print("High score updated successfully!")
+            } catch {
+                print("Failed to update high score: \(error)")
             }
         }
     }

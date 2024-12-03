@@ -134,7 +134,7 @@ struct ChallengeRow_Previews: PreviewProvider {
     static var previews: some View {
         ChallengeRow(
             viewModel: ProfileViewModel(),
-            accessControl: AccessControlManager()
+            accessControl: AccessControlManager.globalAccessManager
         )
     }
 }

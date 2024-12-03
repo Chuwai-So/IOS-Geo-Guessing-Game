@@ -114,7 +114,7 @@ struct LoginView: View {
                     
                     accessControlManager.currentUser = user
                     print("isLocked: \(accessControlManager.isLocked)")
-
+                    
                     if user.isAdmin {
                         accessControlManager.isLocked = false
                         
@@ -122,15 +122,13 @@ struct LoginView: View {
                     } else {
                         loginStatus = "User login successful."
                     }
-
+                    
                     // Trigger automatic navigation to HomeView on successful login
                     navigateToHome = true
                 }
             } else {
                 loginStatus = "Invalid email or password."
             }
-        } catch {
-            loginStatus = "Error: \(error)"
         }
     }
     
@@ -156,5 +154,5 @@ struct Login: ButtonStyle {
 
 #Preview {
     LoginView()
-        .environmentObject(AccessControlManager())
+        .environmentObject(AccessControlManager.globalAccessManager)
 }

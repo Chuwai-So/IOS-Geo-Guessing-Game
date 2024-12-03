@@ -5,8 +5,8 @@ struct LeaderboardView: View {
     @State var items: [User] = []
     @ObservedObject var viewModel: ProfileViewModel
     
-    let highlightUsername = "aisojoiqwjd"
-    let loggedUserScore = 100
+    @State var highlightUsername = ""
+    @State var loggedUserScore = 0
     
     var body: some View {
         
@@ -71,6 +71,10 @@ struct LeaderboardView: View {
             Task {
                 items = try await Factory.createUserService().getUsers()
                 items.sort {$0.highestScore > $1.highestScore}
+                
+                loggedUserScore = AccessControlManager.globalAccessManager.currentUser?.highestScore ?? 0
+                highlightUsername = AccessControlManager.globalAccessManager.currentUser?.userName ?? ""
+                print("Your highscore: \(loggedUserScore)")
             }
         }
     }
