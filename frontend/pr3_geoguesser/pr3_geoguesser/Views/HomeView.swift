@@ -4,8 +4,7 @@ struct HomeView: View {
     
     @ObservedObject var viewModel: ProfileViewModel
     @EnvironmentObject var accessControl: AccessControlManager
-
-
+    
     var body: some View {
         NavigationView {
             if accessControl.isNotLoggedIn {
@@ -83,8 +82,6 @@ struct HomeView: View {
                         Spacer().frame(height: 100)
                         
                         HStack {
-                            
-                            
                             NavigationLink(destination: ChallengeRow(viewModel: viewModel, accessControl: accessControl)
                                 .navigationBarBackButtonHidden(true)) {
                                     Text("Admin").bold().textCase(.uppercase)
@@ -93,24 +90,34 @@ struct HomeView: View {
                                 .padding(.bottom, 1.0)
                                 .padding(.horizontal, 10)
                             
-                            NavigationLink(destination: LoginView()) {
-                                Text("Log Out").bold().textCase(.uppercase)
-                                    .foregroundColor(.white)
+                            Button(action: {
+                                accessControl.isNotLoggedIn = true
+                                accessControl.isLocked = true
+                                accessControl.currentUser = nil
+                            }) {
+                                NavigationLink(destination: LoginView()) {
+                                    Text("Log Out")
+                                        .bold()
+                                        .textCase(.uppercase)
+                                        .foregroundColor(.white)
+                                }
                             }
                         }
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                     }
-                    
                 }
                 .navigationBarBackButtonHidden(true)
             }
         } .navigationBarBackButtonHidden(true)
+            .onAppear {
+                viewModel.loadImage()
+            }
     }
 }
 
 struct UIGameButton: ButtonStyle {
     let backgroundColor: Color
-
+    
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .padding()

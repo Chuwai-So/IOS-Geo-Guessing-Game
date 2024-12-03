@@ -6,8 +6,12 @@
   <component name="ChangeListManager">
     <list default="true" id="ed981dfe-ce4f-49d7-8533-0f1e2a59291b" name="Changes" comment="changed challenge models">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+<<<<<<< HEAD
       <change beforePath="$PROJECT_DIR$/../../frontend/pr3_geoguesser/pr3_geoguesser/Services/UserServiceImpl.swift" beforeDir="false" afterPath="$PROJECT_DIR$/../../frontend/pr3_geoguesser/pr3_geoguesser/Services/UserServiceImpl.swift" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../../frontend/pr3_geoguesser/pr3_geoguesserTests/ServiceTests.swift" beforeDir="false" afterPath="$PROJECT_DIR$/../../frontend/pr3_geoguesser/pr3_geoguesserTests/ServiceTests.swift" afterDir="false" />
+=======
+      <change beforePath="$PROJECT_DIR$/src/controllers/user.controller.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/controllers/user.controller.ts" afterDir="false" />
+>>>>>>> origin/dev
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -41,6 +45,7 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
+<<<<<<< HEAD
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
     &quot;Node.js.user.controller.ts.executor&quot;: &quot;Run&quot;,
@@ -54,6 +59,21 @@
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
     &quot;ts.external.directory.path&quot;: &quot;/Users/hooleeshet/GroupRepPrj3/prj3-2024-ios-09/backend/venloguesser/node_modules/typescript/lib&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+=======
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Node.js.user.controller.ts.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "git-widget-placeholder": "dev",
+    "last_opened_file_path": "/Users/chuwai/School/Sem 3/PRJ3/prj3-2024-ios-09-dev/backend/venloguesser",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "ts.external.directory.path": "/Users/chuwai/School/Sem 3/PRJ3/prj3-2024-ios-09-dev/backend/venloguesser/node_modules/typescript/lib",
+    "vue.rearranger.settings.migration": "true"
+>>>>>>> origin/dev
   }
 }</component>
   <component name="QodanaReportsService">
