@@ -1,16 +1,15 @@
 import SwiftUI
 import ImageIO
-import Photos
-import AVFoundation // Import AVFoundation for camera access
-import CoreLocation // Import Core Location for location access
+import AVFoundation
+import CoreLocation
 
 // Image picker struct (updated to include location handling)
 struct ImagePicker: UIViewControllerRepresentable {
     @Environment(\.presentationMode) private var presentationMode
-    var sourceType: UIImagePickerController.SourceType = .photoLibrary
+    var sourceType: UIImagePickerController.SourceType = .camera
     @Binding var selectedImage: UIImage
-    @Binding var buttonText: String // Binding for the button text
-    var onLocationCaptured: (CLLocation?) -> Void // Closure to return the captured location
+    @Binding var buttonText: String
+    var onLocationCaptured: (CLLocation?) -> Void
 
     func makeUIViewController(context: UIViewControllerRepresentableContext<ImagePicker>) -> UIImagePickerController {
         let imagePicker = UIImagePickerController()
@@ -36,9 +35,9 @@ struct ImagePicker: UIViewControllerRepresentable {
         func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
             if let image = info[UIImagePickerController.InfoKey.originalImage] as? UIImage {
                 parent.selectedImage = image
-                parent.buttonText = "Retake Photo" // Update the button text when a photo is taken
+                parent.buttonText = "Retake Photo"
                 
-                // Capture the location right before the image is taken
+                // Capture location before the photo is taken
                 let location = LocationManager.shared.currentLocation
                 parent.onLocationCaptured(location) // Send the captured location back
                 if let location = location {
@@ -53,27 +52,25 @@ struct ImagePicker: UIViewControllerRepresentable {
 }
 
 extension UIImage {
-    // Computed property to check if the image is empty (not selected)
     var isEmpty: Bool {
         return self.size.width == 0 && self.size.height == 0
     }
 }
 
-// LocationManager class to manage location updates
 class LocationManager: NSObject, CLLocationManagerDelegate {
     static let shared = LocationManager()
     private let locationManager = CLLocationManager()
-    var currentLocation: CLLocation? // Current location
+    var currentLocation: CLLocation?
 
     override init() {
         super.init()
         locationManager.delegate = self
         locationManager.requestWhenInUseAuthorization()
-        locationManager.startUpdatingLocation() // Start updating location
+        locationManager.startUpdatingLocation()
     }
 
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
-        currentLocation = locations.last // Get the latest location
+        currentLocation = locations.last
     }
 }
 
@@ -81,10 +78,10 @@ struct AddChallengeView: View {
     @State private var image = UIImage()
     @State private var showSheetCamera = false
     @State private var buttonText: String = "Take Photo"
-    @State private var showSaveButton: Bool = false // State variable to control the save button visibility
-    @State private var showAlert = false // State variable for alert when camera access is denied
-    @State private var location: CLLocation? // Store the captured location
-    @State private var navigateToNextView = false // State variable to control navigation
+    @State private var showSaveButton: Bool = false
+    @State private var showAlert = false
+    @State private var location: CLLocation?
+    @State private var navigateToNextView = false
     @ObservedObject var viewModel: ProfileViewModel
 
     var body: some View {
@@ -94,7 +91,7 @@ struct AddChallengeView: View {
                 startPoint: .top,
                 endPoint: .bottom
             )
-            .ignoresSafeArea() // This will make the background cover the entire screen
+            .ignoresSafeArea()
             
             VStack(spacing: 20) {
                 Image(uiImage: self.image)
@@ -105,15 +102,16 @@ struct AddChallengeView: View {
                 Button(action: {
                     requestCameraAccess { granted in
                         if granted {
-                            // Capture the latest location just before showing the camera
+                            // Capture the current location before opening the camera
                             let currentLocation = LocationManager.shared.currentLocation
                             if currentLocation != nil {
-                                showSheetCamera = true // Open the camera if location is available
+                                location = currentLocation
+                                showSheetCamera = true
                             } else {
                                 print("Waiting for location to be available.")
                             }
                         } else {
-                            showAlert = true // Show alert if access is denied
+                            showAlert = true
                         }
                     }
                 }) {
@@ -122,83 +120,76 @@ struct AddChallengeView: View {
                 .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor))
                 .padding(.horizontal, 20)
                 
-                // Show the Save Photo button only if an image has been taken
-                if !image.isEmpty { // Check if the image is not empty
+                if !image.isEmpty {
                     Button(action: {
-                        Task{
-                        // Print location when saving photo
-                        if let location = location {
-                            let lon: Double = location.coordinate.longitude;
-                            let lat: Double = location.coordinate.latitude;
-                        
-                            
-                            do{
-                                let _ = try await Factory.createChallengeService().insertChallenge(userId: 1, longitude: lon, latitude: lat, image: image);
-                                print("Photo saved successfully.")
-                                navigateToNextView = true
+                        Task {
+                            if let location = location {
+                                let lon = location.coordinate.longitude
+                                let lat = location.coordinate.latitude
                                 
-                            } catch {
-                                print("Error saving photo: \(error)")
+                                do {
+                                    let _ = try await Factory.createChallengeService().insertChallenge(userId: 1, longitude: lon, latitude: lat, image: image)
+                                    print("Photo saved successfully.")
+                                    navigateToNextView = true
+                                } catch {
+                                    print("Error saving photo: \(error)")
+                                }
+                            } else {
+                                print("No location available to save with the photo.")
                             }
-                            
-                        } else {
-                            print("No location available to save with the photo.")
                         }
-                    }
                     }) {
                         Text("Save Photo")
                     }
                     .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor))
                     .padding(.horizontal, 20)
                     .background(
-                                            NavigationLink(destination: ChallengeRequestView(viewModel: viewModel)
-                                                .navigationBarBackButtonHidden(true),
-                                                           isActive: $navigateToNextView) {
-                                                EmptyView()
-                                            }
-                                        )
+                        NavigationLink(destination: ChallengeRequestView(viewModel: viewModel)
+                            .navigationBarBackButtonHidden(true),
+                                       isActive: $navigateToNextView) {
+                            EmptyView()
+                        }
+                    )
                 }
-                // Home Button with Back Button Hidden
+                
                 NavigationLink(destination: HomeView(viewModel: viewModel).navigationBarBackButtonHidden(true)) {
                     Text("Home")
                         .font(.headline)
                         .foregroundColor(.white)
                 }
                 .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.orangeColor))
-
             }
             .padding(.horizontal, 20)
         }
         .sheet(isPresented: $showSheetCamera) {
             ImagePicker(sourceType: .camera, selectedImage: self.$image, buttonText: self.$buttonText) { location in
-                self.location = location // Capture the location when the image is taken
+                self.location = location
             }
         }
         .alert(isPresented: $showAlert) {
             Alert(title: Text("Camera Access Denied"),
                   message: Text("Please enable camera access in Settings."),
                   primaryButton: .default(Text("Settings")) {
-                    // Open app settings
                     if let url = URL(string: UIApplication.openSettingsURLString) {
                         UIApplication.shared.open(url)
                     }
                   },
                   secondaryButton: .cancel())
             
-        } .navigationBarBackButtonHidden(true)
+        }
+        .navigationBarBackButtonHidden(true)
     }
 }
 
-// Function to request camera access
 func requestCameraAccess(completion: @escaping (Bool) -> Void) {
     switch AVCaptureDevice.authorizationStatus(for: .video) {
     case .authorized:
-        completion(true) // Access granted
+        completion(true)
     case .notDetermined:
         AVCaptureDevice.requestAccess(for: .video) { granted in
-            completion(granted) // Access granted or denied
+            completion(granted)
         }
     default:
-        completion(false) // Access denied or restricted
+        completion(false)
     }
 }
