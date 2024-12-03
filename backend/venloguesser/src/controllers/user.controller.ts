@@ -159,6 +159,7 @@ export class UserController {
     await this.userRepository.replaceById(id, user);
   }
 
+  @authenticate('jwt')
   @get('/users/email')
   @response(200, {
     description: 'User model instantce matching the email',
