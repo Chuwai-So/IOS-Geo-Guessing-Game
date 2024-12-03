@@ -13,7 +13,6 @@ struct ProfileSettingsView: View {
     
     var body: some View {
         ZStack {
-        
             LinearGradient(
                 gradient: Gradient(colors: [ColorsEnum.purpleColor, ColorsEnum.aquaColor]),
                 startPoint: .top,
@@ -101,6 +100,11 @@ struct ProfileSettingsView: View {
                     .buttonStyle(UIGameButton(backgroundColor: ColorsEnum.coolWhiteColor))
                 }
                 .padding(.bottom, 30)
+            }
+        }
+        .onAppear() {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
+                print(AccessControlManager().currentUser?.userName ?? "no user found")
             }
         }
         .navigationBarBackButtonHidden(true)

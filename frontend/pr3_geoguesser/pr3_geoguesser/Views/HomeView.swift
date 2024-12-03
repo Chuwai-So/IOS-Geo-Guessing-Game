@@ -111,6 +111,7 @@ struct HomeView: View {
         } .navigationBarBackButtonHidden(true)
             .onAppear {
                 viewModel.loadImage()
+                
             }
     }
 }

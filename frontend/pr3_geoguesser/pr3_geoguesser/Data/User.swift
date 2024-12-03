@@ -1,4 +1,4 @@
-struct User : Codable{
+struct User : Codable, Equatable{
     var id: Int?
     var email: String
     var userName: String

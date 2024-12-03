@@ -131,7 +131,7 @@ class ServiceTest: XCTestCase {
             isAdmin: false,
             userChallenges: [],
             pfpUrl: ""
-        )
+            )
         
         let user = try await userService.insertUser(user: newUser)
         XCTAssertNotNil(user, "User ID should not be nil")
@@ -156,5 +156,67 @@ class ServiceTest: XCTestCase {
         let user = try await userService.logIn(email: "Peter", password: "1234")
         XCTAssertTrue(user.email == "Peter")
         XCTAssertTrue(user.userName == "Chris Griffen")
+    }
+    
+    func testGetCurrentUser() async throws {
+        let userService = Factory.createUserService()
+        
+        var newUser = User(
+            id: nil,
+            email: "123456ema2ilUs311s@test.com",
+            userName: "Louis",
+            password: "password",
+            highestScore: 0,
+            isAdmin: false,
+            userChallenges: [],
+            pfpUrl: ""
+            )
+        
+        let user = try await userService.insertUser(user: newUser)
+        XCTAssertNotNil(user, "User ID should not be nil")
+        
+        try await userService.logIn(email: newUser.email, password: newUser.password!)
+        
+        let foundUser: User = try await userService.getCurrentUser()
+        newUser.id = foundUser.id
+        newUser.password = nil
+        XCTAssertEqual(user, newUser)
+        try await userService.deleteUser(user: user)
+    }
+    
+    func testGetCurrentUserNotPossible() async throws {
+        let userService = Factory.createUserService()
+        
+        var newUser = User(
+            id: nil,
+            email: "123456ema2ilU@test.com",
+            userName: "Louis",
+            password: "password",
+            highestScore: 0,
+            isAdmin: false,
+            userChallenges: [],
+            pfpUrl: ""
+            )
+        
+        let user = try await userService.insertUser(user: newUser)
+        XCTAssertNotNil(user, "User ID should not be nil")
+        
+
+        do {
+            let user = try await userService.getCurrentUser()
+            print(user.id)
+            //try await userService.logIn(email: newUser.email, password: newUser.password!)
+            //try await userService.deleteUser(user: user)
+            XCTAssertTrue(false)
+        }catch RequestError.httpError(statusCode: 401){
+            //try await userService.logIn(email: newUser.email, password: newUser.password!)
+            //try await userService.deleteUser(user: user)
+            XCTAssertTrue(true)
+        }catch {
+            //try await userService.logIn(email: newUser.email, password: newUser.password!)
+            //try await userService.deleteUser(user: user)
+            XCTAssertTrue(false)
+        }
+    
     }
 }
