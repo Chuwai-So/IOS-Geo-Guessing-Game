@@ -135,6 +135,7 @@ struct LoginView: View {
     private func authorizeAtAppStart() async {
         do {
             let currentUser = try await userService.getCurrentUser()
+            print(currentUser)
             
             await MainActor.run {
                 accessControlManager.currentUser = currentUser
@@ -150,8 +151,6 @@ struct LoginView: View {
             }
         }
     }
-
-
 }
 
 struct Login: ButtonStyle {

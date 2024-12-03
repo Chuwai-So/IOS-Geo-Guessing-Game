@@ -16,7 +16,6 @@ class ProfileViewModel: ObservableObject {
             if let userID = accessControlManager.currentUser?.id {
                 do {
                     let user = try await Factory.createUserService().getUserById(userId: userID)
-                    print("Updating profile picture of: \(user)")
                     
                     // If pfpUrl is non-optional, no need for optional binding
                     let imageUrl = user.pfpUrl

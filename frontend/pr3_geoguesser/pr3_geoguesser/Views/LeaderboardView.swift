@@ -74,7 +74,6 @@ struct LeaderboardView: View {
                 
                 loggedUserScore = AccessControlManager.globalAccessManager.currentUser?.highestScore ?? 0
                 highlightUsername = AccessControlManager.globalAccessManager.currentUser?.userName ?? ""
-                print("Your highscore: \(loggedUserScore)")
             }
         }
     }
