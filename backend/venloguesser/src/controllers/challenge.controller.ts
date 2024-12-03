@@ -19,6 +19,7 @@ import {
 } from '@loopback/rest';
 import {Challenge} from '../models';
 import {ChallengeRepository} from '../repositories';
+import {authenticate} from '@loopback/authentication';
 
 export class ChallengeController {
   constructor(
@@ -26,6 +27,8 @@ export class ChallengeController {
     public challengeRepository : ChallengeRepository,
   ) {}
 
+
+  @authenticate('jwt')
   @post('/challenges')
   @response(200, {
     description: 'Challenge model instance',
@@ -58,6 +61,7 @@ export class ChallengeController {
     return this.challengeRepository.count(where);
   }
 
+  @authenticate('jwt')
   @get('/challenges')
   @response(200, {
     description: 'Array of Challenge model instances',
@@ -76,6 +80,7 @@ export class ChallengeController {
     return this.challengeRepository.find(filter);
   }
 
+  @authenticate('jwt')
   @patch('/challenges')
   @response(200, {
     description: 'Challenge PATCH success count',
@@ -95,6 +100,7 @@ export class ChallengeController {
     return this.challengeRepository.updateAll(challenge, where);
   }
 
+  @authenticate('jwt')
   @get('/challenges/{id}')
   @response(200, {
     description: 'Challenge model instance',
@@ -111,6 +117,7 @@ export class ChallengeController {
     return this.challengeRepository.findById(id, filter);
   }
 
+  @authenticate('jwt')
   @patch('/challenges/{id}')
   @response(204, {
     description: 'Challenge PATCH success',
@@ -129,6 +136,7 @@ export class ChallengeController {
     await this.challengeRepository.updateById(id, challenge);
   }
 
+  @authenticate('jwt')
   @put('/challenges/{id}')
   @response(204, {
     description: 'Challenge PUT success',
@@ -140,6 +148,7 @@ export class ChallengeController {
     await this.challengeRepository.replaceById(id, challenge);
   }
 
+  @authenticate('jwt')
   @del('/challenges/{id}')
   @response(204, {
     description: 'Challenge DELETE success',
