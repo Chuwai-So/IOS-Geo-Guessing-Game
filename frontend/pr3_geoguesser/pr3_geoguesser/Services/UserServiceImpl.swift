@@ -12,13 +12,20 @@ class UserServiceImpl: UserServiceProtocol {
     }
     
     func getUsers() async throws -> [User] {
-        
+        guard let token = try? keychain.get("jwtToken") else{
+            throw RequestError.authError
+        }
         
         guard let url = URL(string: "\(basicURL)/users") else {
             throw RequestError.invalidURL
         }
         
-        let (data, response) = try await URLSession.shared.data(from: url)
+        var request = URLRequest(url: url)
+            request.httpMethod = "GET"
+            request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+        
+        
+        let (data, response) = try await URLSession.shared.data(for: request)
         
         guard let httpResponse = response as? HTTPURLResponse else {
             throw RequestError.httpError(statusCode: -1) // Default to a value like -1 if casting fails
@@ -61,6 +68,10 @@ class UserServiceImpl: UserServiceProtocol {
     }
     
     func deleteUser(user: User) async throws {
+        guard let token = try? keychain.get("jwtToken") else{
+            throw RequestError.authError
+        }
+        
         guard let url = URL(string: "\(basicURL)/users/\(user.id!)")else{
             throw RequestError.invalidURL
         }
@@ -68,7 +79,9 @@ class UserServiceImpl: UserServiceProtocol {
         let jsonData = try JSONEncoder().encode(user)
         var request = URLRequest(url: url)
         request.httpMethod = "DELETE"
+        request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         request.httpBody = jsonData
+        
         let (_, response) = try await URLSession.shared.data(for: request)
         
         guard let httpResponse = response as? HTTPURLResponse else {

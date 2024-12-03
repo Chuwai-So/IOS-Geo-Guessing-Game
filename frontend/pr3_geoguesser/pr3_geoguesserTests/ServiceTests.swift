@@ -11,8 +11,10 @@ import XCTest
 class ServiceTest: XCTestCase {
 
     func testGetUsers() async throws {
+        
         // Given
         let userService = Factory.createUserService()
+        try await userService.logIn(email: "Peter", password: "1234")
         
         // When
         do {
@@ -64,9 +66,10 @@ class ServiceTest: XCTestCase {
 
   func testDeleteUser() async throws {
       let userService = Factory.createUserService()
+      try await userService.logIn(email: "Peter", password: "1234")
       let newUser = User(
           id: nil,
-          email: "userEmail",
+          email: "uishfipqeubfjdsvflibguwe",
           userName: "Chuwei",
           password: "password",
           highestScore: 0,

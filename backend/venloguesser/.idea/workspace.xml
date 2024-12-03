@@ -6,7 +6,12 @@
   <component name="ChangeListManager">
     <list default="true" id="ed981dfe-ce4f-49d7-8533-0f1e2a59291b" name="Changes" comment="changed challenge models">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+<<<<<<< HEAD
+      <change beforePath="$PROJECT_DIR$/../../frontend/pr3_geoguesser/pr3_geoguesser/Services/UserServiceImpl.swift" beforeDir="false" afterPath="$PROJECT_DIR$/../../frontend/pr3_geoguesser/pr3_geoguesser/Services/UserServiceImpl.swift" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../frontend/pr3_geoguesser/pr3_geoguesserTests/ServiceTests.swift" beforeDir="false" afterPath="$PROJECT_DIR$/../../frontend/pr3_geoguesser/pr3_geoguesserTests/ServiceTests.swift" afterDir="false" />
+=======
       <change beforePath="$PROJECT_DIR$/src/controllers/user.controller.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/controllers/user.controller.ts" afterDir="false" />
+>>>>>>> origin/dev
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -40,6 +45,21 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
+<<<<<<< HEAD
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Node.js.user.controller.ts.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;dev&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/chuwai/School/Sem 3/PRJ3/prj3-2024-ios-09-dev/backend/venloguesser&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;/Users/hooleeshet/GroupRepPrj3/prj3-2024-ios-09/backend/venloguesser/node_modules/typescript/lib&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+=======
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "Node.js.user.controller.ts.executor": "Run",
@@ -53,8 +73,9 @@
     "nodejs_package_manager_path": "npm",
     "ts.external.directory.path": "/Users/chuwai/School/Sem 3/PRJ3/prj3-2024-ios-09-dev/backend/venloguesser/node_modules/typescript/lib",
     "vue.rearranger.settings.migration": "true"
+>>>>>>> origin/dev
   }
-}]]></component>
+}</component>
   <component name="QodanaReportsService">
     <option name="descriptions">
       <ReportDescription localRun="true" path="/private/var/folders/sq/66qw6vgs2qn5gmzw4pl6k94w0000gn/T/qodana_output/qodana.sarif.json" reportGuid="8d530bb1-07fc-4429-8f96-76de7fc47fa0" reportId="venloguesser/qodana/2024-11-20" />
@@ -84,6 +105,7 @@
       <workItem from="1731417667061" duration="1204000" />
       <workItem from="1731938191135" duration="33304000" />
       <workItem from="1732628198841" duration="660000" />
+      <workItem from="1733218646288" duration="2055000" />
     </task>
     <task id="LOCAL-00001" summary="changed challenge models">
       <option name="closed" value="true" />
