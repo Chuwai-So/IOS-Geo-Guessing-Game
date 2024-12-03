@@ -46,6 +46,8 @@ struct LoginView: View {
                             .background(Color.white.opacity(0.2))
                             .cornerRadius(10)
                             .foregroundColor(.white)
+                            .autocapitalization(.none)
+                            .keyboardType(.emailAddress)
                         
                         SecureField("Password", text: $password)
                             .padding()
@@ -86,7 +88,8 @@ struct LoginView: View {
             .navigationDestination(isPresented: $navigateToHome) {
                 HomeView(viewModel: ProfileViewModel())
                     .environmentObject(accessControlManager)
-            }.navigationBarBackButtonHidden(true)
+            }
+            .navigationBarBackButtonHidden(true)
         }
     }
 
@@ -95,24 +98,24 @@ struct LoginView: View {
             loginStatus = "Please enter a valid email and password."
             return
         }
-        
+
         do {
             if let user = try? await userService.logIn(email: email, password: password) {
-                DispatchQueue.main.async {
+                
+                await MainActor.run {
                     accessControlManager.isNotLoggedIn = false
                     print("isNotLoggedIn: \(accessControlManager.isNotLoggedIn)")
-                  
+
                     accessControlManager.currentUser = user
                     print("isLocked: \(accessControlManager.isLocked)")
-                    
+
                     if user.isAdmin {
                         accessControlManager.isLocked = false
-                       
                         loginStatus = "Admin login successful."
                     } else {
                         loginStatus = "User login successful."
                     }
-                    
+
                     // Trigger automatic navigation to HomeView on successful login
                     navigateToHome = true
                 }
