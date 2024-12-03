@@ -9,7 +9,7 @@ struct LoginView: View {
     
     @EnvironmentObject var accessControlManager: AccessControlManager
     @State private var navigateToHome = false // Track navigation state
-
+    
     var body: some View {
         NavigationStack {
             ZStack {
@@ -88,8 +88,14 @@ struct LoginView: View {
                     .environmentObject(accessControlManager)
             }.navigationBarBackButtonHidden(true)
         }
+        .onAppear() {
+            //call whoami
+            Task {
+                await authorizeAtAppStart()
+            }
+        }
     }
-
+    
     private func handleLogin() async {
         guard !email.isEmpty, !password.isEmpty else {
             loginStatus = "Please enter a valid email and password."
@@ -101,13 +107,13 @@ struct LoginView: View {
                 DispatchQueue.main.async {
                     accessControlManager.isNotLoggedIn = false
                     print("isNotLoggedIn: \(accessControlManager.isNotLoggedIn)")
-                  
+                    
                     accessControlManager.currentUser = user
                     print("isLocked: \(accessControlManager.isLocked)")
                     
                     if user.isAdmin {
                         accessControlManager.isLocked = false
-                       
+                        
                         loginStatus = "Admin login successful."
                     } else {
                         loginStatus = "User login successful."
@@ -122,6 +128,10 @@ struct LoginView: View {
         } catch {
             loginStatus = "Error: \(error)"
         }
+    }
+    
+    private func authorizeAtAppStart() async {
+        //Factory.createUserService().whoami()
     }
 }
 

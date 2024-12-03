@@ -92,7 +92,7 @@ struct ProfileSettingsView: View {
                 VStack(spacing: 15) {
                     Button(action: {
                         Task {
-                            try await saveProfilePicture()
+                            await saveProfilePicture()
                         }
                     }) {
                         Text("Save changes")
@@ -136,12 +136,12 @@ struct ProfileSettingsView: View {
             return
         }
         do {
-            let imageURLString = try await Factory.createChallengeService().translateURL(image: profileImage)
+            let imageURLString = try Factory.createChallengeService().translateURL(image: profileImage)
             
             var userToChange = try await Factory.createUserService().getUserById(userId: 4)
             
-            //userToChange.pfpUrl = imageURLString
-            userToChange.pfpUrl = "insertedFromApp"
+            userToChange.pfpUrl = imageURLString
+            //userToChange.pfpUrl = "insertedFromApp"
             
             try await Factory.createUserService().updateUser(user: userToChange)
             

@@ -17,6 +17,7 @@ class AccessControlManager: ObservableObject {
 
             await MainActor.run {
                 currentUser = dummyUser
+                //print(currentUser!)
             }
         } catch {
             print("Error loading dummy user: \(error)")
