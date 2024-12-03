@@ -133,8 +133,25 @@ struct LoginView: View {
     }
     
     private func authorizeAtAppStart() async {
-        //Factory.createUserService().whoami()
+        do {
+            let currentUser = try await userService.getCurrentUser()
+            
+            await MainActor.run {
+                accessControlManager.currentUser = currentUser
+                accessControlManager.isNotLoggedIn = false
+                accessControlManager.isLocked = currentUser.isAdmin ? false : true
+                
+                navigateToHome = true
+            }
+        } catch {
+            print("Error authorizing user: \(error)")
+            await MainActor.run {
+                accessControlManager.isNotLoggedIn = true
+            }
+        }
     }
+
+
 }
 
 struct Login: ButtonStyle {
