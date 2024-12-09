@@ -5,7 +5,7 @@ import KeychainAccess
 
 class ChallengeServiceImpl : ChallengeServiceProtocol {
     
-    let basicURL : String = "https://prj3-2024-ios-09-td0g.onrender.com"
+    let basicURL : String = "https://prj3-2024-ios-09-2.onrender.com/"
     var keychain : Keychain
     
     init(keychain: Keychain){

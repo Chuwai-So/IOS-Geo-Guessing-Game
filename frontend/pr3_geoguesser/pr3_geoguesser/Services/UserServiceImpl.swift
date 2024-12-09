@@ -3,7 +3,7 @@ import KeychainAccess
 
 class UserServiceImpl: UserServiceProtocol {
     
-    let basicURL: String = "https://prj3-2024-ios-09-td0g.onrender.com"
+    let basicURL: String = "https://prj3-2024-ios-09-2.onrender.com/"
     var keychain: Keychain
     
     // Proper initializer
@@ -298,6 +298,8 @@ class UserServiceImpl: UserServiceProtocol {
         
         // Decode the whoAmI response to get the user profile
         let userProfile = try JSONDecoder().decode(UserProfile.self, from: whoAmIData)
+        
+        //test when render runs
         
         // Return the user profile or any relevant User object
         return try await getUserByEmail(email: userProfile.email)
