@@ -102,11 +102,6 @@ struct ProfileSettingsView: View {
                 .padding(.bottom, 30)
             }
         }
-        .onAppear() {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
-                print(AccessControlManager.globalAccessManager.currentUser?.userName ?? "no user found")
-            }
-        }
         .navigationBarBackButtonHidden(true)
         .sheet(isPresented: $showImagePicker) {
             ProfileImagePicker(sourceType: sourceType, selectedImage: $viewModel.profileImage)
