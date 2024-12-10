@@ -4,7 +4,13 @@ import {juggler} from '@loopback/repository';
 const config = {
   name: 'db',
   connector: 'postgresql',
-  url: 'postgresql://prj3_group9_ios_2_user:DvaJV810RzrsGLh1fSSSAAbhsGQSehYS@dpg-ctbfjnd6l47c73bedqmg-a.frankfurt-postgres.render.com:5432/prj3_group9_ios_2?ssl=true'
+  // url: 'postgresql://prj3_group9_ios_2_user:DvaJV810RzrsGLh1fSSSAAbhsGQSehYS@dpg-ctbfjnd6l47c73bedqmg-a.frankfurt-postgres.render.com:5432/prj3_group9_ios_2?ssl=true'
+  host:'db',
+  port:5432,
+  user:'postgres',
+  password:'mypassword',
+  database:'db',
+  ssl: false,
 };
 
 // Observe application's life cycle to disconnect the datasource when

@@ -1,16 +1,19 @@
-version: '3.8'
-
 services:
   app:
     build: .
     image: my-loopback-app
-    container_name:
+    container_name: my-lb4-app
     depends_on:
       - db
     environment:
       - PORT=3000
       - NODE_ENV=production
       - POSTGRES_CONNECTION_STRING=postgres://postgres:mypassword@db:5432/postgres
+      - POSTGRES_HOST=db
+      - POSTGRES_PORT=5432
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=mypassword
+      - POSTGRES_DB=db
     ports:
       - '3000:3000'
     networks:
@@ -20,7 +23,9 @@ services:
     image: postgres
     container_name: my-postgres
     environment:
+      - POSTGRES_USER=postgres
       - POSTGRES_PASSWORD=mypassword
+      - POSTGRES_DB=db
     ports:
       - '5432:5432'
     volumes:
