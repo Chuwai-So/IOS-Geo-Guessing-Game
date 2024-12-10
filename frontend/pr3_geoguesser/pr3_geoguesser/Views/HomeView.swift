@@ -90,23 +90,23 @@ struct HomeView: View {
                                 .padding(.bottom, 1.0)
                                 .padding(.horizontal, 10)
                             
-                            Button(action: {
-                                accessControl.isNotLoggedIn = true
-                                accessControl.isLocked = true
-                                accessControl.currentUser = nil
-                                Task
-                                {
-                                    try await Factory.createUserService().logOut()
-                                }
-                            }) {
-                                NavigationLink(destination: LoginView()) {
+                            NavigationLink(destination: LoginView()) {
+                                Button(action: {
+                                    accessControl.isNotLoggedIn = true
+                                    accessControl.isLocked = true
+                                    accessControl.currentUser = nil
+                                    Task
+                                    {
+                                        try await Factory.createUserService().logOut()
+                                    }
+                                }) {
                                     Text("Log Out")
                                         .bold()
                                         .textCase(.uppercase)
                                         .foregroundColor(.white)
                                 }
                             }
-                        }
+                       }
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                     }
                 }
