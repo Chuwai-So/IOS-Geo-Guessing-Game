@@ -66,13 +66,13 @@ struct ProfileSettingsView: View {
                     
                     HStack {
                         SecureField("*******", text: $newPassword)
-                      // Text("*******")
+                        // Text("*******")
                             .font(.headline)
                             .fontWeight(.heavy)
                             .foregroundColor(.white)
-                       // Spacer()
+                        // Spacer()
                         Text("← Tap to change").font(.headline).fontWeight(.light).foregroundColor(.white)
-                        .frame(width: 126)
+                            .frame(width: 126)
                     }
                     .padding(.horizontal, 40)
                     
@@ -85,9 +85,7 @@ struct ProfileSettingsView: View {
                 VStack(spacing: 15) {
                     Button(action: {
                         Task {
-                             await saveProfilePicture()
-                             await ChangePassword(newPassword: newPassword)
-                             await changeUsername(newUsername: newUsername)
+                            await saveChanges()
                         }
                     }) {
                         Text("Save changes")
@@ -124,59 +122,34 @@ struct ProfileSettingsView: View {
         }
         
     }
-    func changeUsername(newUsername: String) async {
+    
+    func saveChanges() async {
         guard var currentUser = AccessControlManager.globalAccessManager.currentUser else {
             print("Error: No user is currently logged in.")
             return
         }
         
-        currentUser.userName = newUsername // Update the username
-        
-        do {
-            let updatedUser = try await Factory.createUserService().updateUser(user: currentUser)
-            AccessControlManager.globalAccessManager.currentUser = updatedUser // Update the current user in access control manager
-            print("Username successfully updated to \(updatedUser.userName)")
-        } catch {
-            print("Failed to update username: \(error.localizedDescription)")
+        if newUsername != currentUser.userName {
+            currentUser.userName = newUsername
         }
-    }
-    func ChangePassword(newPassword: String) async{
-        guard var currentUser = AccessControlManager.globalAccessManager.currentUser else {
-            print("Error: No user is currently logged in.")
-            return
+        if !newPassword.isEmpty {
+            currentUser.password = newPassword
         }
-        
-        currentUser.password = newPassword 
-        
+        if let profileImage = viewModel.profileImage {
+            do {
+                let imageURLString = try Factory.createChallengeService().translateURL(image: profileImage)
+                currentUser.pfpUrl = imageURLString
+            } catch {
+                print("Error translating image: \(error)")
+            }
+        }
+
         do {
             let updatedUser = try await Factory.createUserService().updateUser(user: currentUser)
             AccessControlManager.globalAccessManager.currentUser = updatedUser
-            print("Password successfully updated")
-                  
-        }catch {
-                print("Failed to update password: \(error.localizedDescription)")
-            }
-    }
-    
-    func saveProfilePicture() async {
-        guard let profileImage = viewModel.profileImage else {
-            print("No profile image selected")
-            return
-        }
-        do {
-            let imageURLString = try Factory.createChallengeService().translateURL(image: profileImage)
-            
-            var userToChange = try await Factory.createUserService().getUserById(userId: 4)
-            
-            userToChange.pfpUrl = imageURLString
-            //userToChange.pfpUrl = "insertedFromApp"
-            
-            try await Factory.createUserService().updateUser(user: userToChange)
-            
-            print("Successfully updated user profile picture!")
-            
+            print("User successfully updated")
         } catch {
-            print("Error translating image: \(error)")
+            print("Failed to update user: \(error.localizedDescription)")
         }
     }
 }
@@ -218,10 +191,6 @@ struct ProfileImagePicker: UIViewControllerRepresentable {
         func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
             picker.dismiss(animated: true, completion: nil)
         }
-        
-        
-
-        
         
     }
 }
