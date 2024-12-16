@@ -64,17 +64,7 @@ struct ProfileSettingsView: View {
                     }
                     .padding(.horizontal, 40)
                     
-                    HStack {
-                        SecureField("*******", text: $newPassword)
-                      // Text("*******")
-                            .font(.headline)
-                            .fontWeight(.heavy)
-                            .foregroundColor(.white)
-                       // Spacer()
-                        Text("← Tap to change").font(.headline).fontWeight(.light).foregroundColor(.white)
-                        .frame(width: 126)
-                    }
-                    .padding(.horizontal, 40)
+                   
                     
                 }
                 .frame(width: 350)
@@ -86,7 +76,7 @@ struct ProfileSettingsView: View {
                     Button(action: {
                         Task {
                              await saveProfilePicture()
-                             await ChangePassword(newPassword: newPassword)
+                         //    await ChangePassword(newPassword: newPassword)
                              await changeUsername(newUsername: newUsername)
                         }
                     }) {
@@ -140,7 +130,7 @@ struct ProfileSettingsView: View {
             print("Failed to update username: \(error.localizedDescription)")
         }
     }
-    func ChangePassword(newPassword: String) async{
+   /* func ChangePassword(newPassword: String) async{
         guard var currentUser = AccessControlManager.globalAccessManager.currentUser else {
             print("Error: No user is currently logged in.")
             return
@@ -157,7 +147,7 @@ struct ProfileSettingsView: View {
                 print("Failed to update password: \(error.localizedDescription)")
             }
     }
-    
+    */
     func saveProfilePicture() async {
         guard let profileImage = viewModel.profileImage else {
             print("No profile image selected")
