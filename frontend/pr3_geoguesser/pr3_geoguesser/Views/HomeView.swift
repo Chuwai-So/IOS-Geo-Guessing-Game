@@ -1,9 +1,11 @@
 import SwiftUI
+import UserNotifications
 
 struct HomeView: View {
     
     @ObservedObject var viewModel: ProfileViewModel
     @EnvironmentObject var accessControl: AccessControlManager
+    private let notificationCenter = UNUserNotificationCenter.current()
     
     var body: some View {
         NavigationView {
@@ -95,8 +97,7 @@ struct HomeView: View {
                                     accessControl.isNotLoggedIn = true
                                     accessControl.isLocked = true
                                     accessControl.currentUser = nil
-                                    Task
-                                    {
+                                    Task {
                                         try await Factory.createUserService().logOut()
                                     }
                                 }) {
@@ -106,17 +107,34 @@ struct HomeView: View {
                                         .foregroundColor(.white)
                                 }
                             }
-                       }
+                        }
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                     }
                 }
                 .navigationBarBackButtonHidden(true)
             }
-        } .navigationBarBackButtonHidden(true)
-            .onAppear {
-                viewModel.loadImage()
-                
+        }
+        .navigationBarBackButtonHidden(true)
+        .onAppear {
+            viewModel.loadImage()
+            requestNotificationAccess()
+        }
+    }
+    
+    private func requestNotificationAccess() {
+        notificationCenter.getNotificationSettings { settings in
+            if settings.authorizationStatus != .authorized {
+                Task {
+                    do {
+                        try await notificationCenter.requestAuthorization(options: [.alert, .badge, .sound])
+                    } catch {
+                        print("Request authorization error")
+                    }
+                }
+            } else {
+                print("Notification access already granted")
             }
+        }
     }
 }
 
