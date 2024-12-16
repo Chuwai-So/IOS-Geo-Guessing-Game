@@ -140,14 +140,21 @@ export class UserController {
     @requestBody({
       content: {
         'application/json': {
-          schema: getModelSchemaRef(User, {partial: true}),
+          schema: getModelSchemaRef(User, {partial: true}), // Allow partial updates
         },
       },
     })
-    user: User,
+      user: Partial<User>, // Use Partial<User> to reflect partial updates
   ): Promise<void> {
+    // Remove the password field if it exists in the request body
+    if ('password' in user) {
+      delete user.password;
+    }
+
+    // Proceed with the update
     await this.userRepository.updateById(id, user);
   }
+
 
   @put('/users/{id}')
   @response(204, {
