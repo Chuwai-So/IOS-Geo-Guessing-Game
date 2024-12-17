@@ -349,8 +349,8 @@ struct GameView: View {
         print("load challenges...")
         do {
             let allChallenges = try await Factory.createChallengeService().getChallenges()
-            //challengesArray = allChallenges.filter{$0.isApproved}
-            challengesArray = allChallenges
+            challengesArray = allChallenges.filter{$0.isApproved}
+            //challengesArray = allChallenges
         } catch {
             print("Failed to load challenges: \(error)")
         }
