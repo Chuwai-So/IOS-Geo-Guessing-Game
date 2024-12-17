@@ -202,21 +202,22 @@ struct GameView: View {
                             }
                             Spacer().frame(height: 40)
                             NavigationLink(destination: HomeView(viewModel: viewModel)) {
-                                Text("LEAVE")
-                                    .font(.system(size: 20))
-                                    .padding()
-                                    .frame(width: 250, height: 50)
-                                    .background(ColorsEnum.redColor)
-                                    .foregroundColor(.white)
-                                    .cornerRadius(40)
-                                    .textCase(.uppercase)
-                                    .bold()
+                                Button(action: {
+                                    print("Updating highscore..")
+                                    print("Score: \(challengeScore)")
+                                    updateHighScore()
+                                }) {
+                                    Text("LEAVE")
+                                        .font(.system(size: 20))
+                                        .padding()
+                                        .frame(width: 250, height: 50)
+                                        .background(ColorsEnum.redColor)
+                                        .foregroundColor(.white)
+                                        .cornerRadius(40)
+                                        .textCase(.uppercase)
+                                        .bold()
+                                }
                             }
-                            .simultaneousGesture(TapGesture().onEnded( {
-                                print("Updating highscore..")
-                                print("Score: \(challengeScore)")
-                                updateHighScore()
-                            }))
                         }
                     }
                 }
@@ -317,7 +318,6 @@ struct GameView: View {
             do {
                 let user = AccessControlManager.globalAccessManager.currentUser
                 
-                let highScore = challengeScore
                 try await Factory.createUserService().updateHighScore(user: user!, score: challengeScore)
                 print("High score updated successfully!")
             } catch {
