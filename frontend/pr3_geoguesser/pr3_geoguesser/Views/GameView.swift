@@ -15,6 +15,7 @@ struct GameView: View {
     @State private var hpScore: Int = 100
     @State private var challengeScore: Int = 0
     @State private var resultCalc = 0.00
+    @State private var navigateToHome = false
     
     @State private var challengesArray: [Challenge] = []
     @State private var currentChallenge: Challenge?
@@ -206,7 +207,7 @@ struct GameView: View {
                                     print("Updating highscore..")
                                     print("Score: \(challengeScore)")
                                     updateHighScore()
-                                    HomeView(viewModel: viewModel)
+                                    navigateToHome = true
                                 }) {
                                     Text("LEAVE")
                                         .font(.system(size: 20))
@@ -306,6 +307,11 @@ struct GameView: View {
             .edgesIgnoringSafeArea(.all))
         
         .navigationBarBackButtonHidden(true)
+        
+        NavigationLink(destination: HomeView(viewModel: viewModel), isActive: $navigateToHome) {
+                EmptyView()
+            }
+        
         .onAppear {
             Task {
                 await loadChallenges()
@@ -320,7 +326,7 @@ struct GameView: View {
                 let user = AccessControlManager.globalAccessManager.currentUser
                 
                 try await Factory.createUserService().updateHighScore(user: user!, score: challengeScore)
-                print("High score updated successfully!")
+                print("High score \(challengeScore) updated successfully for user \(user!.userName)!")
             } catch {
                 print("Failed to update high score: \(error)")
             }
