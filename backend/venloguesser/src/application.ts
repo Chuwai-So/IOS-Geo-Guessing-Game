@@ -23,6 +23,7 @@ import {
 import {JWTService} from './services/jwt-service';
 import {DbDataSource} from './datasources';
 import {BcryptHasher} from './services/hash.password.bcryptjs';
+import {PushNotificationService} from './services/notification.service';
 //import {SecuritySchemeObject, ReferenceObject} from '@loopback/openapi-v3';
 
 
@@ -49,6 +50,7 @@ export class VenloguesserApplication extends BootMixin(
     this.bind(TokenServiceBindings.TOKEN_SERVICE).toClass(JWTService);
     this.bind(UserServiceBindings.USER_SERVICE).toClass(MyUserService);
     this.bind(PasswordHasherBindings.PASSWORD_HASHER).toClass(BcryptHasher);
+    this.bind('services.PushNotificationService').toClass(PushNotificationService);
 
     this.addSecuritySpec();
 
