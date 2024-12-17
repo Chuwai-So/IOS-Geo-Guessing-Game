@@ -206,6 +206,7 @@ struct GameView: View {
                                     print("Updating highscore..")
                                     print("Score: \(challengeScore)")
                                     updateHighScore()
+                                    HomeView(viewModel: viewModel)
                                 }) {
                                     Text("LEAVE")
                                         .font(.system(size: 20))
