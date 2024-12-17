@@ -87,6 +87,13 @@ struct RegisterView: View {
                     }
                     .buttonStyle(Login(backgroundColor: ColorsEnum.orangeColor))
                     .padding(.top, 10)
+                    .alert(isPresented: $showAlert) {
+                        Alert(
+                            title: Text("Registration Status"),
+                            message: Text(registrationMessage),
+                            dismissButton: .default(Text("OK"))
+                        )
+                    }
                 }
                 .padding(.horizontal, 40)
                 
