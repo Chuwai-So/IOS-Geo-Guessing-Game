@@ -4,7 +4,7 @@ import KeychainAccess
 class UserServiceImpl: UserServiceProtocol {
     
     let basicURL: String = "https://prj3-2024-ios-09-2.onrender.com/"
-   // let basicURL: String = "http://localhost:3000/"
+    //let basicURL: String = "http://localhost:3000/"
     var keychain: Keychain
     
     // Proper initializer
@@ -182,7 +182,7 @@ class UserServiceImpl: UserServiceProtocol {
             pfpUrl: oldUser.pfpUrl
         )
         
-        return try await updateUser(user: user)
+        return try await updateUser(user: newUser)
     }
     
     func getUserByEmail(email: String) async throws -> User {

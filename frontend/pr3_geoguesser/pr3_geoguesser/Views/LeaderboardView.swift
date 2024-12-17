@@ -72,7 +72,9 @@ struct LeaderboardView: View {
                 items = try await Factory.createUserService().getUsers()
                 items.sort {$0.highestScore > $1.highestScore}
                 
-                loggedUserScore = AccessControlManager.globalAccessManager.currentUser?.highestScore ?? 0
+                let user = AccessControlManager.globalAccessManager.currentUser
+                
+                loggedUserScore = user!.highestScore
                 highlightUsername = AccessControlManager.globalAccessManager.currentUser?.userName ?? ""
             }
         }

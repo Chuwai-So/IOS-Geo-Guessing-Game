@@ -139,6 +139,7 @@ struct ProfileSettingsView: View {
             do {
                 let imageURLString = try Factory.createChallengeService().translateURL(image: profileImage)
                 currentUser.pfpUrl = imageURLString
+                //currentUser.pfpUrl = "test update profile picture"
             } catch {
                 print("Error translating image: \(error)")
             }
