@@ -72,6 +72,7 @@ struct AdminChallengeView: View {
                             Button(action: {
                                 Task {
                                     await handleAcceptChallenge()
+                                    navigateToChallengeRow = true
                                 }
                             }) {
                                 Text("Accept")
@@ -192,7 +193,7 @@ struct AdminChallengeView_Previews: PreviewProvider {
         AdminChallengeView(
             viewModel: ProfileViewModel(),
             accessControl: AccessControlManager.globalAccessManager,
-            challengeId: 21
+            challengeId: 1
         )
     }
 }
