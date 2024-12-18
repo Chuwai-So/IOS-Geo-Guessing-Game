@@ -7,7 +7,12 @@ export class PushNotificationService {
   constructor() {
     this.apnProvider = new apn.Provider({
       token: {
-        key: '../keys/AuthKey_9DW4M9LV23.p8', // Path to your APNs key file
+        key: '-----BEGIN PRIVATE KEY-----\n' +
+          'MIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQgS0/JxVLpswOcYHvp\n' +
+          'AafMGgB4zBoW3X4LBkvNiWOujWCgCgYIKoZIzj0DAQehRANCAAQpjqWEN2vUnEgw\n' +
+          'FAU7cl9R/COStz4FOiEY1PLOxzAG/k/llBX9yrOp+FKSo0aI6AjYoCpdda/1GPpX\n' +
+          '0YPsVEQE\n' +
+          '-----END PRIVATE KEY-----', // Path to your APNs key file
         keyId: "9DW4M9LV23",      // Key ID from Apple Developer Portal
         teamId: "W5LPF6M2HH",    // Team ID from Apple Developer Portal
       },
