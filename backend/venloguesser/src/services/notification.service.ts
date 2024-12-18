@@ -1,5 +1,5 @@
 import apn from '@parse/node-apn'
-import * as path from 'path';
+
 
 export class PushNotificationService {
   private apnProvider: apn.Provider;
@@ -7,7 +7,7 @@ export class PushNotificationService {
   constructor() {
     this.apnProvider = new apn.Provider({
       token: {
-        key: path.resolve(__dirname, '../keys/AuthKey_9DW4M9LV23.p8'), // Path to your APNs key file
+        key: '../keys/AuthKey_9DW4M9LV23.p8', // Path to your APNs key file
         keyId: "9DW4M9LV23",      // Key ID from Apple Developer Portal
         teamId: "W5LPF6M2HH",    // Team ID from Apple Developer Portal
       },
