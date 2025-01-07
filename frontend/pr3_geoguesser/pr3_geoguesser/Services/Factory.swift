@@ -11,7 +11,7 @@ class Factory {
         if globalUserService == nil {
             globalUserService = UserServiceImpl(keychain: keychain)
         }
-        return globalUserService!
+        return globalUserService! //Singleton 
     }
     
     static func createChallengeService() -> ChallengeServiceProtocol {
