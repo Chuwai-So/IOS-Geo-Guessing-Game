@@ -41,9 +41,9 @@ struct ImagePicker: UIViewControllerRepresentable {
                 let location = LocationManager.shared.currentLocation
                 parent.onLocationCaptured(location) // Send the captured location back
                 if let location = location {
-                    print("Photo taken at location: \(location.coordinate.latitude), \(location.coordinate.longitude)")
+                    print("Photo taken at location: \(location.coordinate.latitude), \(location.coordinate.longitude)") //print location to terminal
                 } else {
-                    print("Location not available")
+                    print("Location not available") //print no location found to terminal
                 }
             }
             parent.presentationMode.wrappedValue.dismiss()
@@ -53,26 +53,28 @@ struct ImagePicker: UIViewControllerRepresentable {
 
 extension UIImage {
     var isEmpty: Bool {
-        return self.size.width == 0 && self.size.height == 0
+        return self.size.width == 0 && self.size.height == 0 //check if picture isn´t empty
     }
 }
 
-class LocationManager: NSObject, CLLocationManagerDelegate {
-    static let shared = LocationManager()
-    private let locationManager = CLLocationManager()
-    var currentLocation: CLLocation?
+class LocationManager: NSObject, CLLocationManagerDelegate {// Class following Singleton pattern to identifiy location with .currentLocation
+    static let shared = LocationManager() // ensures singleton pattern is followed
+    private let locationManager = CLLocationManager() //access location
+    var currentLocation: CLLocation? //store location
 
-    override init() {
+    override init() { //start
         super.init()
         locationManager.delegate = self
-        locationManager.requestWhenInUseAuthorization()
-        locationManager.startUpdatingLocation()
+        locationManager.requestWhenInUseAuthorization() //request location access from user
+        locationManager.startUpdatingLocation() //access location
     }
 
-    func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
-        currentLocation = locations.last
+    func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) { //locations = array of locations
+        currentLocation = locations.last // saves most recent location as current location
     }
 }
+
+
 
 struct AddChallengeView: View {
     @State private var image = UIImage()
@@ -91,7 +93,7 @@ struct AddChallengeView: View {
                 startPoint: .top,
                 endPoint: .bottom
             )
-            .ignoresSafeArea()
+            .ignoresSafeArea() //cover whole screen
             
             VStack(spacing: 20) {
                 Image(uiImage: self.image)
@@ -129,6 +131,8 @@ struct AddChallengeView: View {
                                 
                                 do {
                                     let _ = try await Factory.createChallengeService().insertChallenge(userId: 1, longitude: lon, latitude: lat, image: image)
+                                    // let _ => placeholder -> does not store method result, because only execution is desired
+                                    // await => wait until async call is completed and only then continue task
                                     print("Photo saved successfully.")
                                     navigateToNextView = true
                                 } catch {
@@ -146,8 +150,8 @@ struct AddChallengeView: View {
                     .background(
                         NavigationLink(destination: ChallengeRequestView(viewModel: viewModel)
                             .navigationBarBackButtonHidden(true),
-                                       isActive: $navigateToNextView) {
-                            EmptyView()
+                                       isActive: $navigateToNextView) { //trigger navigation when navigateToNextView = true
+                            EmptyView() // make nav trigger invisible instead of a UI-elemnt like a button
                         }
                     )
                 }
@@ -181,13 +185,14 @@ struct AddChallengeView: View {
     }
 }
 
-func requestCameraAccess(completion: @escaping (Bool) -> Void) {
-    switch AVCaptureDevice.authorizationStatus(for: .video) {
+func requestCameraAccess(completion: @escaping (Bool) -> Void) { //closure
+    // @escaping indicates that the closure will be called after function has returned -> allowing asynchronous execution
+    switch AVCaptureDevice.authorizationStatus(for: .video) { //checks different enum values of authorizationStatus
     case .authorized:
-        completion(true)
+        completion(true) //return true
     case .notDetermined:
         AVCaptureDevice.requestAccess(for: .video) { granted in
-            completion(granted)
+            completion(granted) //return true after access granted
         }
     default:
         completion(false)
