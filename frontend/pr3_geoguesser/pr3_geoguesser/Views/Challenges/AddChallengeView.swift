@@ -130,7 +130,8 @@ struct AddChallengeView: View {
                                 let lat = location.coordinate.latitude
                                 
                                 do {
-                                    let _ = try await Factory.createChallengeService().insertChallenge(userId: 1, longitude: lon, latitude: lat, image: image)
+                              
+                                    let _ = try await Factory.createChallengeService().insertChallenge(userId:       AccessControlManager.globalAccessManager.currentUser?.id ?? 1, longitude: lon, latitude: lat, image: image)
                                     // let _ => placeholder -> does not store method result, because only execution is desired
                                     // await => wait until async call is completed and only then continue task
                                     print("Photo saved successfully.")
