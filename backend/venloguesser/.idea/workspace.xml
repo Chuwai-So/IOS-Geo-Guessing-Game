@@ -4,6 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
+<<<<<<< Updated upstream
     <list default="true" id="ed981dfe-ce4f-49d7-8533-0f1e2a59291b" name="Changes" comment="changed challenge models">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
 <<<<<<< HEAD
@@ -13,6 +14,9 @@
       <change beforePath="$PROJECT_DIR$/src/controllers/user.controller.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/controllers/user.controller.ts" afterDir="false" />
 >>>>>>> origin/dev
     </list>
+=======
+    <list default="true" id="ed981dfe-ce4f-49d7-8533-0f1e2a59291b" name="Changes" comment="changed challenge models" />
+>>>>>>> Stashed changes
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -103,9 +107,13 @@
       <workItem from="1730884628741" duration="3262000" />
       <workItem from="1731239241636" duration="1743000" />
       <workItem from="1731417667061" duration="1204000" />
+<<<<<<< Updated upstream
       <workItem from="1731938191135" duration="33304000" />
       <workItem from="1732628198841" duration="660000" />
       <workItem from="1733218646288" duration="2055000" />
+=======
+      <workItem from="1731418903164" duration="3773000" />
+>>>>>>> Stashed changes
     </task>
     <task id="LOCAL-00001" summary="changed challenge models">
       <option name="closed" value="true" />

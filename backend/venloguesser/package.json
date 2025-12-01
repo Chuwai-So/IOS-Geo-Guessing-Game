@@ -57,17 +57,24 @@
     "@loopback/rest": "^14.0.7",
     "@loopback/rest-explorer": "^7.0.7",
     "@loopback/service-proxy": "^7.0.7",
+    "@parse/node-apn": "^6.2.1",
+    "apn": "^2.2.0",
     "bcryptjs": "^2.4.3",
     "loopback-connector-postgresql": "^7.1.6",
+<<<<<<< Updated upstream
     "tslib": "^2.0.0",
     "@parse/node-apn": "^6.2.1"
+=======
+    "save": "^2.9.0",
+    "tslib": "^2.0.0"
+>>>>>>> Stashed changes
   },
   "devDependencies": {
     "@loopback/build": "^11.0.6",
     "@loopback/eslint-config": "^15.0.4",
     "@loopback/testlab": "^7.0.6",
     "@types/jsonwebtoken": "^9.0.7",
-    "@types/node": "^16.18.101",
+    "@types/node": "^16.18.122",
     "eslint": "^8.57.0",
     "source-map-support": "^0.5.21",
     "typescript": "~5.2.2"
